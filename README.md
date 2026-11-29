@@ -11,3 +11,5 @@ Open [localhost:8000](http://localhost:8000/). On Windows, `python -m http.serve
 `story.json` drives the dialogue, scene routes, BB84 simulation, and Witch Handbook. Optional art goes in `assets/bg/` and `assets/sprites/` using the filenames listed in that file. The demo uses an atmospheric backdrop and portrait cards whenever images are unavailable.
 
 In a cross-examination, use Left or Right to switch statements, Press to ask for details, and Object! to present an unlocked Handbook item or choose a rebuttal. The workshop background uses `assets/bg/storage.jpg` and Miria's worried sprite uses `assets/sprites/miria_worried.png`.
+
+In the Library, tap Ema's 19:30 message five times to open the photon diagnostics. The optional Library background goes in `assets/bg/library.jpg`.

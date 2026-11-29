@@ -61,6 +61,7 @@
         backToTestimony: ["Back to Testimony", "返回证词"],
         present: ["Present Evidence / Quantum File", "出示证物 / 量子档案"],
         objectionSustained: ["OBJECTION!", "异议成立！"],
+        diagnosticUnlocked: ["Diagnostic Mode Unlocked", "隐藏光子诊断页已开启"],
         ringing: ["Ringing…", "正在呼叫…"],
         realScience: ["Real Science", "真实科学"],
         creativeLicense: ["Creative License", "戏剧设定"],
@@ -227,6 +228,10 @@
                 state.examination = firstExamination();
             }
         }
+        if (isTapAction(scene)) {
+            state.actionTaps = Number.isInteger(state.actionTaps)
+                ? Math.max(0, Math.min(state.actionTaps, scene.requiredTaps - 1)) : 0;
+        }
         return state;
     }
 
@@ -280,6 +285,7 @@
         progress.tried = [];
         progress.feedback = null;
         progress.samples = {};
+        progress.actionTaps = 0;
         progress.examination = scene.type === "cross_examination" ? firstExamination() : null;
         const updated = applySceneEffects(scene);
         if (scene.type === "dialogue" && scene.lines.length) recordLine({ lineIndex: 0 });
@@ -811,7 +817,79 @@
         return card;
     }
 
+    function isTapAction(scene) {
+        return scene.type === "action_button" && Number.isInteger(scene.requiredTaps) && scene.requiredTaps > 1;
+    }
+
+    function renderTapAction(scene) {
+        const required = scene.requiredTaps;
+        const message = scene.tapMessage;
+        const card = sceneCard(storyText(scene.prompt), "action-card tap-action-card");
+        const thread = node("div", "tap-thread");
+        const participants = [message?.sender, message?.recipient]
+            .map((id) => storyText(story.characters?.[id]?.name)).filter(Boolean);
+        if (participants.length) thread.append(node("p", "tap-participants", participants.join(" → ")));
+
+        const counter = node("span", "tap-counter");
+        counter.id = "tap-counter";
+        counter.setAttribute("role", "status");
+        const dots = node("div", "tap-dots");
+        dots.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < required; i++) dots.append(node("span", "tap-dot"));
+        function updateCounter() {
+            counter.textContent = progress.actionTaps + " / " + required;
+            Array.from(dots.children).forEach((dot, index) => {
+                dot.classList.toggle("is-filled", index < progress.actionTaps);
+            });
+        }
+
+        const control = button("", "tap-message", () => {
+            if (pendingTransition || progress.actionTaps >= required) return;
+            progress.actionTaps++;
+            playSound("click");
+            if (progress.actionTaps === required) {
+                // Entering the next scene commits completion. An interrupted unlock can be tapped again.
+                playSound("diagnostic");
+                transitionAfter(scene.nextScene, { kind: "diagnostic" }, 850);
+                return;
+            }
+            saveProgress();
+            updateCounter();
+            if (!reducedMotion.matches) {
+                control.animate([
+                    { transform: "scale(.98)", boxShadow: "0 0 0 0 #97d7ef70" },
+                    { transform: "scale(1)", boxShadow: "0 0 0 9px #97d7ef00" },
+                ], { duration: 235, easing: "ease-out" });
+            }
+        }, "tap-message");
+        control.append(node("span", "", storyText(message?.text) || storyText(scene.buttonLabel)));
+        if (message?.timestamp) {
+            const clock = node("time", "tap-timestamp", message.timestamp);
+            clock.dateTime = message.timestamp;
+            control.append(clock);
+        }
+        control.setAttribute("aria-describedby", "tap-hint tap-counter");
+        control.disabled = Boolean(pendingTransition);
+
+        const progressRow = node("div", "tap-progress");
+        const hint = node("span", "tap-hint", storyText(scene.buttonLabel));
+        hint.id = "tap-hint";
+        progressRow.append(hint, counter, dots);
+        updateCounter();
+        thread.append(control, progressRow);
+        if (pendingTransition?.kind === "diagnostic") {
+            const badge = node("p", "tap-success", t("diagnosticUnlocked"));
+            badge.id = "tap-success";
+            badge.setAttribute("role", "status");
+            control.classList.add("is-unlocked");
+            thread.append(badge);
+        }
+        card.append(thread);
+        return card;
+    }
+
     function renderAction(scene) {
+        if (isTapAction(scene)) return renderTapAction(scene);
         const card = sceneCard(storyText(scene.prompt), "action-card");
         const control = button(storyText(scene.buttonLabel), "button primary action-button", () => {
             if (pendingTransition) return;
@@ -1240,6 +1318,11 @@
     // Each tone has an offset, duration, starting/ending pitch, wave shape, and gain.
     const sounds = {
         click: [[0, .045, 590, 280, "triangle", .035]],
+        diagnostic: [
+            [.07, .14, 523.25, 523.25, "sine", .055],
+            [.15, .16, 659.25, 659.25, "sine", .052],
+            [.24, .22, 783.99, 783.99, "sine", .042],
+        ],
         error: [[0, .14, 190, 93, "square", .038], [.065, .13, 123, 64, "triangle", .04]],
         alarm: [
             [0, .19, 235, 180, "sawtooth", .06],

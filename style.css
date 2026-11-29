@@ -600,6 +600,60 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
 @keyframes call-glow { 50% { box-shadow: 0 0 30px #e1689873; } }
 @keyframes ringing { 25% { transform: rotate(2deg); } 75% { transform: rotate(-2deg); } }
 
+.tap-action-card { width: min(100%, 48rem); margin-block: clamp(8px, 6dvh, 52px); }
+.tap-thread {
+    display: grid;
+    gap: 13px;
+    width: min(100%, 32rem);
+    margin: 18px auto 0;
+    padding: clamp(12px, 3.4vw, 20px);
+    border: 1px solid #b7c1df3d;
+    border-radius: 16px;
+    background: #101320;
+}
+.tap-participants {
+    padding-bottom: 9px;
+    border-bottom: 1px solid #b7c1df3d;
+    color: var(--quiet);
+    font-size: .86rem;
+    font-weight: 600;
+}
+.tap-message {
+    justify-self: end;
+    width: min(100%, 26rem);
+    padding: 12px 14px 8px;
+    border: 1px solid #9edcfa70;
+    border-radius: 15px 15px 4px 15px;
+    color: #f4f6ff;
+    background: #26334a;
+    font-size: .96rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-align: start;
+    touch-action: manipulation;
+}
+.tap-message:hover:not(:disabled) { border-color: var(--ice); background: #303f59; }
+.tap-timestamp { display: block; margin-top: 5px; color: #b7cfed; font-size: .75rem; text-align: end; }
+.tap-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.tap-hint { color: var(--quiet); font-size: .85rem; text-align: start; }
+.tap-counter { color: var(--ice); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tap-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; grid-column: 1 / -1; }
+.tap-dot { width: 8px; height: 8px; border: 1px solid #95abcf88; border-radius: 50%; }
+.tap-dot.is-filled { border-color: var(--ice); background: var(--ice); box-shadow: 0 0 9px #9bdce46b; }
+.tap-message.is-unlocked { animation: diagnostic-message .4s ease-out; }
+.tap-success {
+    justify-self: center;
+    padding: 5px 12px;
+    border: 1px solid #8fdbcd85;
+    border-radius: 999px;
+    color: #d7fbee;
+    background: #18342f;
+    font-size: .84rem;
+    animation: diagnostic-badge .32s ease-out both;
+}
+@keyframes diagnostic-message { 35% { box-shadow: 0 0 19px #9de8d285; transform: scale(1.015); } }
+@keyframes diagnostic-badge { from { opacity: 0; transform: translateY(4px); } }
+
 .recap-card { width: min(100%, 72rem); }
 .recap-grid {
     display: grid;
