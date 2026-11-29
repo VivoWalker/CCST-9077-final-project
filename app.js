@@ -1,0 +1,1102 @@
+(() => {
+    "use strict";
+
+    // The same script runs in a worker for optional image reads. Missing files
+    // resolve to null, and the page can render its fallback without waiting.
+    if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope) {
+        self.addEventListener("message", async ({ data: url }) => {
+            let image = null;
+            try {
+                const response = await fetch(url);
+                if (response.ok) image = await response.blob();
+            } catch {
+                // The main thread already has a fallback for this image.
+            }
+            self.postMessage({ url, image });
+        });
+        return;
+    }
+
+    // Interface labels only. Narrative, records, choices and routes live in story.json.
+    const labels = {
+        language: ["Language", "语言"],
+        loading: ["Loading the case…", "正在载入案件…"],
+        loadError: ["The case couldn’t load", "无法载入案件"],
+        fileHint: ["Open this folder with a local web server so the game can read story.json.", "请通过本地网页服务器打开此文件夹，以便游戏读取 story.json。"],
+        serverHint: ["Check that story.json is in the same folder as index.html and is served as valid JSON.", "请确认 story.json 与 index.html 在同一文件夹，且服务器能读取有效的 JSON。"],
+        serverAddress: ["Then open http://localhost:8000 in your browser.", "然后在浏览器打开 http://localhost:8000。"],
+        start: ["Start Case", "开始调查"],
+        continueCase: ["Continue", "继续游戏"],
+        prologue: ["Prologue", "序章"],
+        investigation: ["Investigation", "调查"],
+        trial: ["Witch Trial", "魔女审判"],
+        epilogue: ["Epilogue", "尾声"],
+        backlog: ["Backlog", "对话记录"],
+        backlogEmpty: ["Dialogue appears here as you play.", "游玩过程中，对话会记录在这里。"],
+        mute: ["Mute SFX", "关闭音效"],
+        unmute: ["Unmute SFX", "开启音效"],
+        handbook: ["Witch Handbook", "魔女图鉴"],
+        evidence: ["Case Evidence", "案件证物"],
+        quantumFiles: ["Quantum Files", "量子档案"],
+        handbookEmpty: ["No records unlocked here yet.", "这里还没有解锁的记录。"],
+        updated: ["Witch Handbook updated", "魔女图鉴已更新"],
+        new: ["New", "新增"],
+        unread: ["unread", "条未读"],
+        restart: ["Restart", "重新开始"],
+        restartPrompt: ["Start the case over? This replaces your current progress.", "要从头调查吗？当前进度将被覆盖。"],
+        cancel: ["Cancel", "取消"],
+        close: ["Close", "关闭"],
+        next: ["Next line", "下一句"],
+        reveal: ["Reveal line", "显示完整对话"],
+        visited: ["Investigated", "已调查"],
+        leads: ["leads investigated", "条线索已调查"],
+        proceed: ["Proceed to Witch Trial", "进入魔女审判"],
+        tried: ["Tried", "已尝试"],
+        correct: ["Correct", "正确"],
+        ringing: ["Ringing…", "正在呼叫…"],
+        realScience: ["Real Science", "真实科学"],
+        creativeLicense: ["Creative License", "戏剧设定"],
+        replay: ["Replay from Start", "从头重玩"],
+        reviewHandbook: ["Review Witch Handbook", "查看魔女图鉴"],
+        photon: ["Photon", "光子"],
+        sender: ["Sender", "发送方"],
+        eve: ["Eve", "窃听者"],
+        filter: ["Filter choice", "选择滤光片"],
+        receiver: ["Receiver check", "接收端比对"],
+        measured: ["photons measured", "个光子已测量"],
+        disturbed: ["Basis mismatch", "基不匹配"],
+        match: ["Match", "相符"],
+        error: ["Detected error", "检测到误码"],
+        noComparison: ["Different bases", "未使用相同的基"],
+        errorRate: ["Error rate", "误码率"],
+        alarm: ["Q-SEAL ALARM TRIGGERED", "量子密封警报触发"],
+        tryAgain: ["Try Again", "再试一次"],
+        continueInvestigation: ["Continue Investigation", "继续调查"],
+        unknown: ["This scene could not be loaded.", "无法载入这个场景。"],
+        neutral: ["Neutral", "平静"],
+        worried: ["Worried", "担忧"],
+        determined: ["Determined", "坚定"],
+        shocked: ["Shocked", "震惊"],
+        sad: ["Sad", "悲伤"],
+        smile: ["Smiling", "微笑"],
+        quiet: ["Quiet", "沉默"],
+        nervous: ["Nervous", "紧张"],
+        defensive: ["Defensive", "辩解"],
+        panic: ["Panicked", "慌张"],
+        crying: ["Crying", "哭泣"],
+        cold: ["Cold", "冷淡"],
+        serious: ["Serious", "严肃"],
+        relieved: ["Relieved", "安心"],
+        smug: ["Smug", "得意"],
+        amused: ["Amused", "玩味"],
+    };
+
+    const handbookSections = {
+        evidence: "unlockEvidence",
+        quantumFiles: "unlockQuantumFiles",
+    };
+    const settingsKey = "ccst9077.vn.settings";
+    const saveSchema = 1;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const byId = (id) => document.getElementById(id);
+    const stage = byId("stage");
+    const playfield = byId("playfield");
+    const scenePanel = byId("scene-panel");
+    const dialogueCard = byId("dialogue-card");
+    const lineText = byId("line-text");
+    const backdrop = byId("backdrop");
+    const portrait = byId("portrait");
+    const overlay = byId("overlay");
+    const overlayBody = byId("overlay-body");
+    const toast = byId("toast");
+    const assetWorkerScript = document.currentScript.src;
+    const knownImages = new Map();
+    const pendingImages = new Map();
+    const openedHandbookEntries = new Set();
+
+    let story;
+    let progress;
+    let assetWorker;
+    let pendingTransition;
+    let overlayMode;
+    let handbookTab = "evidence";
+    let toastTimer;
+    let typingFrame;
+    let activeText = "";
+    const storedSettings = readStorage(settingsKey);
+    let language = storedSettings?.language === "zh" ? "zh" : "en";
+    let muted = storedSettings?.muted === true;
+
+    function readStorage(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key));
+        } catch {
+            return null;
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+            // Private browsing or a full quota should not prevent playing.
+        }
+    }
+
+    function t(key) {
+        return labels[key]?.[language === "zh" ? 1 : 0] ?? key;
+    }
+
+    function storyText(value) {
+        if (typeof value === "string") return value;
+        return value?.[language] ?? value?.[story?.meta.defaultLang] ?? value?.en ?? value?.zh ?? "";
+    }
+
+    function node(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+    }
+
+    function button(text, className, onClick, id) {
+        const element = node("button", className, text);
+        element.type = "button";
+        if (id) element.id = id;
+        element.addEventListener("click", onClick);
+        return element;
+    }
+
+    function color(value, fallback) {
+        return typeof value === "string" && /^#[\da-f]{6}$/i.test(value) ? value : fallback;
+    }
+
+    function currentScene() {
+        return story?.scenes[progress?.sceneId];
+    }
+
+    function handbookEntries(section) {
+        return story.handbook?.[section] ?? {};
+    }
+
+    function saveKey() {
+        return "ccst9077.vn." + story.meta.id;
+    }
+
+    function saveProgress() {
+        writeStorage(saveKey(), { schema: saveSchema, storyVersion: story.meta.version, progress });
+    }
+
+    function loadProgress() {
+        const saved = readStorage(saveKey());
+        const state = saved?.progress;
+        const scene = story.scenes[state?.sceneId];
+        if (saved?.schema !== saveSchema || saved.storyVersion !== story.meta.version || !scene) return null;
+        if (!Number.isInteger(state.lineIndex) || state.lineIndex < 0 ||
+            (scene.type === "dialogue" && state.lineIndex >= scene.lines.length) ||
+            !Array.isArray(state.flags) || !Array.isArray(state.history) || !Array.isArray(state.tried) ||
+            !state.samples || typeof state.samples !== "object") return null;
+        if (Object.keys(handbookSections).some((type) =>
+            !Array.isArray(state.unlocked?.[type]) || !Array.isArray(state.unread?.[type]))) return null;
+        return state;
+    }
+
+    function firstProgress() {
+        const sections = Object.keys(handbookSections);
+        return {
+            sceneId: null,
+            lineIndex: 0,
+            flags: [],
+            unlocked: Object.fromEntries(sections.map((type) => [type,
+                Object.keys(handbookEntries(type)).filter((id) => handbookEntries(type)[id].unlockedByDefault === true),
+            ])),
+            unread: Object.fromEntries(sections.map((type) => [type, []])),
+            history: [],
+            tried: [],
+            feedback: null,
+            samples: {},
+        };
+    }
+
+    function applySceneEffects(scene) {
+        for (const flag of scene.setFlags ?? []) {
+            if (!progress.flags.includes(flag)) progress.flags.push(flag);
+        }
+        let updated = false;
+        for (const [section, field] of Object.entries(handbookSections)) {
+            for (const id of scene[field] ?? []) {
+                if (!Object.hasOwn(handbookEntries(section), id) || progress.unlocked[section].includes(id)) continue;
+                progress.unlocked[section].push(id);
+                progress.unread[section].push(id);
+                updated = true;
+            }
+        }
+        return updated;
+    }
+
+    function recordLine(reference) {
+        progress.history.push({ sceneId: progress.sceneId, ...reference });
+    }
+
+    function enterScene(id) {
+        const scene = story.scenes[id];
+        if (!scene) return;
+        stopTransition();
+        progress.sceneId = id;
+        progress.lineIndex = 0;
+        progress.tried = [];
+        progress.feedback = null;
+        progress.samples = {};
+        const updated = applySceneEffects(scene);
+        if (scene.type === "dialogue" && scene.lines.length) recordLine({ lineIndex: 0 });
+        saveProgress();
+        renderGame({ animate: true, resetScroll: true });
+        if (!overlay.open) playfield.focus({ preventScroll: true });
+        if (updated) showHandbookToast();
+        if (overlay.open) renderOverlay();
+    }
+
+    function beginCase() {
+        stopTransition();
+        clearTimeout(toastTimer);
+        toast.hidden = true;
+        openedHandbookEntries.clear();
+        handbookTab = "evidence";
+        progress = firstProgress();
+        enterScene(story.meta.startScene);
+    }
+
+    function showHandbookToast() {
+        clearTimeout(toastTimer);
+        toast.textContent = t("updated");
+        toast.hidden = false;
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+    }
+
+    function showScreen(name) {
+        stage.dataset.screen = name;
+        for (const screen of ["loading", "title", "game"]) {
+            byId(screen + "-screen").hidden = screen !== name;
+        }
+    }
+
+    function syncLanguage() {
+        document.documentElement.lang = language === "zh" ? "zh-Hans" : "en";
+        for (const group of document.querySelectorAll("[data-language-control]")) {
+            group.setAttribute("aria-label", t("language"));
+        }
+        for (const control of document.querySelectorAll("[data-lang]")) {
+            control.setAttribute("aria-pressed", String(control.dataset.lang === language));
+            control.hidden = !["en", "zh"].includes(control.dataset.lang) ||
+                (Array.isArray(story?.meta.supportedLangs) && !story.meta.supportedLangs.includes(control.dataset.lang));
+        }
+        byId("loading-label").textContent = t("loading");
+        byId("close-overlay").textContent = t("close");
+        if (story) document.title = storyText(story.meta.title);
+    }
+
+    function renderTitle() {
+        showScreen("title");
+        syncLanguage();
+        byId("case-title").textContent = storyText(story.meta.title);
+        byId("case-subtitle").textContent = storyText(story.meta.subtitle);
+        byId("case-credits").textContent = storyText(story.meta.credits);
+        byId("start-case").textContent = t("start");
+        byId("continue-case").textContent = t("continueCase");
+        byId("continue-case").hidden = !loadProgress();
+    }
+
+    function updateHandbookBadge() {
+        const count = Object.values(progress.unread).reduce((sum, ids) => sum + ids.length, 0);
+        const badge = byId("handbook-unread");
+        badge.hidden = count === 0;
+        badge.textContent = count;
+        byId("handbook-button").setAttribute("aria-label", t("handbook") +
+            (count ? " (" + count + " " + t("unread") + ")" : ""));
+    }
+
+    function updateMuteButton() {
+        const control = byId("sound-button");
+        control.textContent = t(muted ? "unmute" : "mute");
+        control.setAttribute("aria-pressed", String(muted));
+    }
+
+    function renderHud(scene) {
+        byId("act-label").textContent = typeof scene.act === "string" ? t(scene.act) : storyText(scene.act);
+        const location = story.backgrounds?.[scene.bg];
+        const locationLabel = byId("location-label");
+        locationLabel.textContent = storyText(location?.label);
+        locationLabel.hidden = !locationLabel.textContent;
+        byId("backlog-button").textContent = t("backlog");
+        byId("handbook-label").textContent = t("handbook");
+        byId("restart-case").textContent = t("restart");
+        toast.textContent = t("updated");
+        updateMuteButton();
+        updateHandbookBadge();
+    }
+
+    function assetUrl(path) {
+        if (!path) return "";
+        try {
+            const url = new URL(path, document.baseURI);
+            return url.origin === location.origin && ["http:", "https:"].includes(url.protocol) ? url.href : "";
+        } catch {
+            return "";
+        }
+    }
+
+    function decodableImage(url) {
+        return new Promise((resolve) => {
+            const image = new Image();
+            image.onload = () => resolve(url);
+            image.onerror = () => resolve(null);
+            image.src = url;
+        });
+    }
+
+    function getAssetWorker() {
+        if (assetWorker !== undefined) return assetWorker;
+        assetWorker = null;
+        try {
+            const worker = new Worker(assetWorkerScript);
+            worker.addEventListener("message", async ({ data: { url, image } }) => {
+                const resolve = pendingImages.get(url);
+                if (!resolve) return;
+                pendingImages.delete(url);
+                const objectUrl = image ? URL.createObjectURL(image) : null;
+                const source = objectUrl ? await decodableImage(objectUrl) : null;
+                if (objectUrl && !source) URL.revokeObjectURL(objectUrl);
+                resolve(source);
+            });
+            worker.addEventListener("error", (event) => {
+                event.preventDefault();
+                worker.terminate();
+                assetWorker = null;
+                for (const [url, resolve] of pendingImages) resolve(decodableImage(url));
+                pendingImages.clear();
+            });
+            assetWorker = worker;
+        } catch {
+            // A static host can disable workers. The image loader still works there.
+        }
+        return assetWorker;
+    }
+
+    function loadImage(url) {
+        if (!knownImages.has(url)) {
+            const worker = getAssetWorker();
+            const source = worker ? new Promise((resolve) => {
+                pendingImages.set(url, resolve);
+                worker.postMessage(url);
+            }) : decodableImage(url);
+            knownImages.set(url, source);
+        }
+        return knownImages.get(url);
+    }
+
+    function setImage(image, path, setVisible) {
+        const url = assetUrl(path);
+        if (image.dataset.source === url) return;
+        image.dataset.source = url;
+        image.hidden = true;
+        image.removeAttribute("src");
+        setVisible(false);
+        if (!url) return;
+        loadImage(url).then((source) => {
+            // A later line may have changed the image while this request was in flight.
+            if (image.dataset.source !== url || !source) return;
+            image.src = source;
+            image.hidden = false;
+            setVisible(true);
+        });
+    }
+
+    function renderBackground(bg) {
+        const location = story.backgrounds?.[bg];
+        backdrop.style.setProperty("--location-color", color(location?.fallbackColor, "#151628"));
+        setImage(byId("background-image"), location?.asset, (visible) => {
+            backdrop.dataset.image = String(visible);
+        });
+    }
+
+    function initials(name) {
+        if (/\p{Script=Han}/u.test(name)) return Array.from(name).slice(0, 2).join("");
+        return name.split(/\s+/u).slice(0, 2).map((part) => Array.from(part)[0]).join("").toUpperCase();
+    }
+
+    function renderPortrait(line) {
+        const speaker = story.characters?.[line?.speaker];
+        const name = storyText(speaker?.name);
+        portrait.hidden = !name;
+        playfield.dataset.hasPortrait = String(Boolean(name));
+        if (!name) {
+            setImage(byId("sprite-image"), null, () => {});
+            return;
+        }
+        const picture = byId("sprite-image");
+        const placeholder = byId("portrait-placeholder");
+        const expression = line.sprite ?? "neutral";
+        picture.alt = name;
+        placeholder.setAttribute("aria-label", name + ", " + t(expression));
+        portrait.style.setProperty("--speaker-color", color(speaker.color, "#9bdce4"));
+        byId("portrait-initials").textContent = initials(name);
+        byId("portrait-role").textContent = storyText(speaker.role);
+        byId("portrait-expression").textContent = t(expression);
+        setImage(picture, speaker.sprites?.[expression], (visible) => { placeholder.hidden = visible; });
+        placeholder.hidden = !picture.hidden;
+    }
+
+    function stopTyping() {
+        if (typingFrame) cancelAnimationFrame(typingFrame);
+        typingFrame = null;
+    }
+
+    function syncAdvance() {
+        const available = !dialogueCard.hidden && (Boolean(typingFrame) || currentScene()?.type === "dialogue");
+        dialogueCard.dataset.advancing = String(available);
+        dialogueCard.dataset.typing = String(Boolean(typingFrame));
+        const arrow = byId("advance-line");
+        arrow.hidden = !available;
+        arrow.setAttribute("aria-label", t(typingFrame ? "reveal" : "next"));
+    }
+
+    function finishTyping() {
+        stopTyping();
+        lineText.textContent = activeText;
+        syncAdvance();
+    }
+
+    function displayLine(line, animate) {
+        stopTyping();
+        renderPortrait(line);
+        dialogueCard.hidden = !line;
+        if (!line) {
+            byId("line-announcement").textContent = "";
+            syncAdvance();
+            return;
+        }
+        const character = story.characters?.[line.speaker];
+        const name = storyText(character?.name);
+        const speakerPlate = byId("speaker-plate");
+        speakerPlate.textContent = name;
+        speakerPlate.hidden = !name;
+        dialogueCard.style.setProperty("--speaker-color", color(character?.color, "#9bdce4"));
+        activeText = storyText(line.text);
+        byId("line-announcement").textContent = name ? name + ". " + activeText : activeText;
+        lineText.scrollTop = 0;
+        if (!animate || reducedMotion.matches || !activeText) {
+            finishTyping();
+            return;
+        }
+
+        const segments = typeof Intl.Segmenter === "function"
+            ? Array.from(new Intl.Segmenter(language, { granularity: "grapheme" }).segment(activeText), (part) => part.segment)
+            : Array.from(activeText);
+        const started = performance.now();
+        lineText.textContent = segments.slice(0, 3).join("");
+        function tick(time) {
+            const length = 3 + Math.floor((time - started) / 16);
+            if (length >= segments.length) {
+                finishTyping();
+                return;
+            }
+            lineText.textContent = segments.slice(0, length).join("");
+            typingFrame = requestAnimationFrame(tick);
+        }
+        typingFrame = requestAnimationFrame(tick);
+        syncAdvance();
+    }
+
+    function advance() {
+        if (!progress || overlay.open || pendingTransition || dialogueCard.hidden) return;
+        if (typingFrame) {
+            finishTyping();
+            return;
+        }
+        const scene = currentScene();
+        if (scene.type !== "dialogue") return;
+        playSound("click");
+        if (progress.lineIndex + 1 < scene.lines.length) {
+            progress.lineIndex++;
+            recordLine({ lineIndex: progress.lineIndex });
+            saveProgress();
+            displayLine(scene.lines[progress.lineIndex], true);
+        } else if (scene.next) {
+            enterScene(scene.next);
+        }
+    }
+
+    function sceneCard(title, extraClass = "") {
+        const card = node("div", "scene-card " + extraClass);
+        card.append(node("h2", "", title));
+        return card;
+    }
+
+    function renderHub(scene) {
+        const card = sceneCard(storyText(scene.prompt));
+        const leads = node("div", "leads");
+        for (const hotspot of scene.hotspots) {
+            const label = storyText(hotspot.label);
+            const lead = button("", "button secondary lead-button", () => {
+                playSound("click");
+                enterScene(hotspot.targetScene);
+            });
+            lead.dataset.hotspot = hotspot.id;
+            lead.append(node("span", "", label));
+            if (progress.flags.includes(hotspot.flag)) {
+                lead.append(node("span", "", "✓"));
+                lead.setAttribute("aria-label", label + " (" + t("visited") + ")");
+            }
+            leads.append(lead);
+        }
+        const required = scene.requiredFlags ?? [];
+        const found = required.filter((flag) => progress.flags.includes(flag)).length;
+        const footer = node("div", "scene-foot");
+        footer.append(node("p", "", found + "/" + required.length + " " + t("leads")));
+        if (found === required.length) {
+            footer.append(button(t("proceed"), "button primary", () => {
+                playSound("click");
+                enterScene(scene.onAllCompleteScene);
+            }, "proceed-trial"));
+        }
+        card.append(leads, footer);
+        return card;
+    }
+
+    function stopTransition() {
+        if (pendingTransition) clearTimeout(pendingTransition.timer);
+        pendingTransition = null;
+    }
+
+    function transitionAfter(next, feedback, time) {
+        pendingTransition = { ...feedback, timer: setTimeout(() => enterScene(next), time) };
+        renderGame();
+    }
+
+    function choose(option) {
+        if (pendingTransition) return;
+        if (option.isCorrect) {
+            playSound("impact");
+            progress.feedback = null;
+            transitionAfter(option.nextScene, { kind: "correct", optionId: option.id }, 330);
+            return;
+        }
+        playSound("click");
+        if (!progress.tried.includes(option.id)) progress.tried.push(option.id);
+        progress.feedback = option.id;
+        if (option.feedback) recordLine({ choiceId: option.id });
+        saveProgress();
+        renderGame({ animate: true });
+        playfield.focus({ preventScroll: true });
+    }
+
+    function renderChoice(scene) {
+        const card = sceneCard(storyText(scene.prompt));
+        const choices = node("div", "choices");
+        for (const option of scene.choices) {
+            const control = button("", "button secondary choice-option", () => choose(option));
+            control.dataset.choice = option.id;
+            control.disabled = Boolean(pendingTransition);
+            control.append(node("span", "", storyText(option.label)));
+            if (pendingTransition?.optionId === option.id) {
+                control.classList.add("is-correct");
+                control.append(node("span", "option-status", "✓ " + t("correct")));
+            } else if (progress.tried.includes(option.id)) {
+                control.classList.add("is-tried");
+                control.append(node("span", "option-status", t("tried")));
+            }
+            choices.append(control);
+        }
+        card.append(choices);
+        return card;
+    }
+
+    function renderAction(scene) {
+        const card = sceneCard(storyText(scene.prompt), "action-card");
+        const control = button(storyText(scene.buttonLabel), "button primary action-button", () => {
+            if (pendingTransition) return;
+            playSound("ring");
+            transitionAfter(scene.nextScene, { kind: "ringing" }, 1150);
+        }, "trial-action");
+        control.disabled = Boolean(pendingTransition);
+        card.append(control);
+        if (pendingTransition?.kind === "ringing") {
+            control.classList.add("is-ringing");
+            const status = node("p", "ringing-status", t("ringing"));
+            status.setAttribute("role", "status");
+            card.append(status);
+        }
+        return card;
+    }
+
+    function renderRecap(scene) {
+        const card = sceneCard(storyText(scene.title), "recap-card");
+        card.append(node("p", "", storyText(scene.intro)));
+        const comparison = node("div", "recap-grid");
+        for (const [key, itemTitle] of [["realScience", "concept"], ["creativeLicense", "item"]]) {
+            const section = node("section", "recap-section");
+            section.append(node("h3", "", t(key)));
+            for (const entry of scene[key]) {
+                const item = node("article", "recap-entry");
+                item.append(node("h4", "", storyText(entry[itemTitle])), node("p", "", storyText(entry.detail)));
+                section.append(item);
+            }
+            comparison.append(section);
+        }
+        const controls = node("div", "button-row");
+        controls.append(
+            button(t("replay"), "button primary", () => openOverlay("restart"), "replay-case"),
+            button(t("reviewHandbook"), "button secondary", () => openOverlay("handbook"), "recap-handbook"),
+        );
+        card.append(comparison, controls);
+        return card;
+    }
+
+    const basis = (value) => value === "×" ? "x" : value;
+    const basisGlyph = (value) => basis(value) === "x" ? "×" : value;
+    const randomBit = () => Math.random() < 0.5 ? 0 : 1;
+
+    function comparable(photon) {
+        return basis(photon.senderBasis) === basis(photon.receiverBasis);
+    }
+
+    function detectedError(photon, sample) {
+        return comparable(photon) && sample.received !== photon.bit;
+    }
+
+    function measurePhoton(game, photon, selectedBasis) {
+        if (Object.hasOwn(progress.samples, photon.id)) return;
+        const disturbed = selectedBasis !== basis(photon.senderBasis);
+        const readout = disturbed ? randomBit() : photon.bit;
+        const received = basis(photon.receiverBasis) === selectedBasis ? readout : randomBit();
+        progress.samples[photon.id] = { basis: selectedBasis, disturbed, readout, received };
+
+        const complete = game.photons.every((item) => Object.hasOwn(progress.samples, item.id));
+        if (complete) {
+            // Reveal the receiver results together, so the tutorial safeguard never changes a visible bit.
+            const mismatches = game.photons.filter((item) => comparable(item) && progress.samples[item.id].disturbed);
+            if (mismatches.length >= 2 && !mismatches.some((item) => detectedError(item, progress.samples[item.id]))) {
+                const correctedSample = mismatches[Math.floor(Math.random() * mismatches.length)];
+                progress.samples[correctedSample.id].received = 1 - correctedSample.bit;
+            }
+            const alarm = game.photons.some((item) => progress.samples[item.id].disturbed);
+            playSound(alarm ? "alarm" : "click");
+        } else {
+            playSound("click");
+        }
+
+        saveProgress();
+        renderGame();
+        if (complete) {
+            const outcome = byId("simulation-outcome");
+            outcome?.scrollIntoView({ block: "nearest" });
+            outcome?.focus({ preventScroll: true });
+        } else {
+            scenePanel.querySelector("[data-photon]")?.focus({ preventScroll: true });
+        }
+    }
+
+    function photonValue(bit, filter) {
+        return node("span", "photon-value", String(bit) + " (" + basisGlyph(filter) + ")");
+    }
+
+    function pipelineHeader(name, role, arrow) {
+        const cell = node("th");
+        cell.scope = "col";
+        cell.append(node("span", "pipeline-name", name));
+        if (arrow) {
+            const flow = node("span", "pipeline-arrow", "→");
+            flow.setAttribute("aria-hidden", "true");
+            cell.append(flow);
+        }
+        cell.append(node("small", "", role));
+        return cell;
+    }
+
+    function renderPhoton(game, photon, complete) {
+        const sample = progress.samples[photon.id];
+        const row = node("tr", "photon-row");
+        row.dataset.row = photon.id;
+        row.dataset.measured = String(Boolean(sample));
+        row.dataset.disturbed = String(Boolean(sample?.disturbed));
+        row.dataset.error = String(Boolean(complete && sample && detectedError(photon, sample)));
+        const number = node("th", "", "#" + photon.id);
+        number.scope = "row";
+        const sender = node("td");
+        const eve = node("td");
+        const receiver = node("td");
+        sender.append(complete ? photonValue(photon.bit, photon.senderBasis) : node("span", "sealed-photon", "◇"));
+        if (sample) {
+            eve.append(photonValue(sample.readout, sample.basis));
+            if (sample.disturbed) eve.append(node("small", "disturbance", t("disturbed")));
+        } else {
+            const options = node("div", "basis-options");
+            for (const filter of ["+", "x"]) {
+                const control = button(basisGlyph(filter), "basis-button", () => measurePhoton(game, photon, filter));
+                control.dataset.photon = photon.id;
+                control.dataset.basis = filter;
+                control.setAttribute("aria-label", t("photon") + " " + photon.id + ", " + basisGlyph(filter));
+                options.append(control);
+            }
+            eve.append(options);
+        }
+        if (complete && sample) {
+            const status = !comparable(photon) ? "noComparison" : detectedError(photon, sample) ? "error" : "match";
+            receiver.append(photonValue(sample.received, photon.receiverBasis), node("small", status, t(status)));
+        } else {
+            receiver.textContent = "—";
+        }
+        row.append(number, sender, eve, receiver);
+        return row;
+    }
+
+    function renderSimulationOutcome(game) {
+        const outcome = node("div", "simulation-outcome");
+        outcome.id = "simulation-outcome";
+        outcome.tabIndex = -1;
+        const disturbed = game.photons.some((photon) => progress.samples[photon.id].disturbed);
+        const compared = game.photons.filter(comparable);
+        const errors = compared.filter((photon) => detectedError(photon, progress.samples[photon.id])).length;
+        const rate = compared.length ? new Intl.NumberFormat(language, {
+            style: "percent", maximumFractionDigits: 1,
+        }).format(errors / compared.length) : "—";
+
+        if (disturbed) {
+            const alarm = node("div", "alarm-banner", t("alarm"));
+            alarm.setAttribute("role", "status");
+            outcome.append(alarm);
+        }
+        const score = node("p", "error-rate", t("errorRate") + " " + rate + " (" + errors + "/" + compared.length + ")");
+        score.id = "error-rate";
+        const resultText = disturbed ? game.onSuccessOrComplete?.alertText : game.onSuccessOrComplete?.luckyNote;
+        const controls = node("div", "button-row");
+        controls.append(
+            button(t("tryAgain"), "button secondary", () => {
+                playSound("click");
+                progress.samples = {};
+                saveProgress();
+                renderGame({ resetScroll: true });
+                scenePanel.querySelector("[data-photon]")?.focus({ preventScroll: true });
+            }, "minigame-retry"),
+            button(t("continueInvestigation"), "button primary", () => {
+                playSound("click");
+                enterScene(game.nextScene);
+            }, "minigame-continue"),
+        );
+        outcome.append(score, node("p", "", storyText(resultText)), controls);
+        return outcome;
+    }
+
+    function renderMinigame(scene) {
+        const game = story.minigames?.[scene.minigameId];
+        if (game?.type !== "bb84_eavesdrop") return sceneCard(t("unknown"));
+        const card = sceneCard(storyText(game.title), "simulation");
+        const measured = game.photons.filter((photon) => Object.hasOwn(progress.samples, photon.id)).length;
+        const complete = measured === game.photons.length;
+        const progressLabel = node("p", "simulation-progress", measured + "/" + game.photons.length + " " + t("measured"));
+        progressLabel.setAttribute("role", "status");
+        card.append(node("p", "", storyText(game.subtitle)), node("p", "simulation-instructions", storyText(game.instructions)), progressLabel);
+
+        const scroll = node("div", "photon-scroll");
+        const table = node("table", "photon-table");
+        table.setAttribute("aria-label", storyText(game.title));
+        const header = node("thead");
+        const titles = node("tr");
+        const photonTitle = node("th", "", t("photon"));
+        photonTitle.scope = "col";
+        // The current scenario supplies the names in its character catalogue.
+        const sender = storyText(story.characters?.[game.sender ?? "ema"]?.name) || t("sender");
+        const receiver = storyText(story.characters?.[game.receiver ?? "miria"]?.name) || t("receiver");
+        titles.append(photonTitle, pipelineHeader(sender, t("sender"), true),
+            pipelineHeader(t("eve"), t("filter"), true), pipelineHeader(receiver, t("receiver"), false));
+        header.append(titles);
+        const body = node("tbody");
+        for (const photon of game.photons) body.append(renderPhoton(game, photon, complete));
+        table.append(header, body);
+        scroll.append(table);
+        card.append(scroll);
+        if (complete) card.append(renderSimulationOutcome(game));
+        return card;
+    }
+
+    const sceneRenderers = {
+        investigation_hub: renderHub,
+        minigame: renderMinigame,
+        choice: renderChoice,
+        action_button: renderAction,
+        recap_card: renderRecap,
+    };
+
+    function feedbackLine(scene, choiceId) {
+        return scene?.choices?.find((option) => option.id === choiceId)?.feedback;
+    }
+
+    function renderGame({ animate = false, resetScroll = false } = {}) {
+        showScreen("game");
+        syncLanguage();
+        const scene = currentScene();
+        playfield.dataset.scene = progress.sceneId;
+        playfield.dataset.type = scene.type;
+        renderHud(scene);
+        renderBackground(scene.bg);
+
+        const scroll = resetScroll ? 0 : scenePanel.scrollTop;
+        scenePanel.hidden = scene.type === "dialogue";
+        const line = scene.type === "dialogue" ? scene.lines[progress.lineIndex] : feedbackLine(scene, progress.feedback);
+        displayLine(line, animate);
+        if (!scenePanel.hidden) {
+            const renderer = sceneRenderers[scene.type];
+            scenePanel.replaceChildren(renderer ? renderer(scene) : sceneCard(t("unknown")));
+            scenePanel.scrollTop = scroll;
+        } else {
+            scenePanel.replaceChildren();
+        }
+    }
+
+    function renderHandbook() {
+        const body = node("div");
+        const tabs = node("div", "handbook-tabs");
+        for (const section of Object.keys(handbookSections)) {
+            const count = progress.unread[section].length;
+            const tab = button(t(section) + (count ? " (" + count + ")" : ""), "button secondary", () => {
+                playSound("click");
+                handbookTab = section;
+                renderOverlay();
+                overlayBody.querySelector('[data-handbook-tab="' + section + '"]')?.focus();
+            });
+            tab.dataset.handbookTab = section;
+            tab.setAttribute("aria-pressed", String(handbookTab === section));
+            tabs.append(tab);
+        }
+        const list = node("div", "handbook-items");
+        for (const [id, entry] of Object.entries(handbookEntries(handbookTab))) {
+            if (!progress.unlocked[handbookTab].includes(id)) continue;
+            const section = handbookTab;
+            const details = node("details", "handbook-item");
+            details.dataset.entry = id;
+            details.open = openedHandbookEntries.has(id);
+            const summary = node("summary", "", storyText(entry.title));
+            if (entry.lectureRef) summary.append(node("span", "lecture-badge", storyText(entry.lectureRef)));
+            const newLabel = node("span", "new-label", t("new"));
+            if (progress.unread[section].includes(id)) {
+                details.classList.add("is-new");
+                summary.append(newLabel);
+            }
+            details.append(summary, node("p", "", storyText(entry.summary)));
+            details.addEventListener("toggle", () => {
+                if (!details.isConnected) return;
+                if (!details.open) {
+                    openedHandbookEntries.delete(id);
+                    return;
+                }
+                openedHandbookEntries.add(id);
+                const unread = progress.unread[section];
+                if (!unread.includes(id)) return;
+                progress.unread[section] = unread.filter((item) => item !== id);
+                details.classList.remove("is-new");
+                newLabel.remove();
+                const sectionLabel = tabs.querySelector('[data-handbook-tab="' + section + '"]');
+                const remaining = progress.unread[section].length;
+                sectionLabel.textContent = t(section) + (remaining ? " (" + remaining + ")" : "");
+                updateHandbookBadge();
+                saveProgress();
+            });
+            list.append(details);
+        }
+        if (!list.children.length) list.append(node("p", "", t("handbookEmpty")));
+        body.append(tabs, list);
+        return body;
+    }
+
+    function renderBacklog() {
+        const list = node("ol", "backlog-list");
+        // Keeping references rather than copies makes the full backlog switch languages too.
+        for (const reference of progress.history) {
+            const scene = story.scenes[reference.sceneId];
+            const line = reference.choiceId ? feedbackLine(scene, reference.choiceId) : scene?.lines?.[reference.lineIndex];
+            if (!line) continue;
+            const speaker = story.characters?.[line.speaker];
+            const item = node("li");
+            item.style.setProperty("--speaker-color", color(speaker?.color, "#9bdce4"));
+            const name = storyText(speaker?.name) || storyText(speaker?.role);
+            if (name) item.append(node("strong", "", name));
+            item.append(node("p", "", storyText(line.text)));
+            list.append(item);
+        }
+        return list.children.length ? list : node("p", "", t("backlogEmpty"));
+    }
+
+    function renderRestart() {
+        const body = node("div");
+        const actions = node("div", "button-row");
+        actions.append(
+            button(t("cancel"), "button secondary", () => overlay.close(), "cancel-restart"),
+            button(t("restart"), "button primary", () => {
+                playSound("click");
+                overlay.close();
+                beginCase();
+            }, "confirm-restart"),
+        );
+        body.append(node("p", "", t("restartPrompt")), actions);
+        return body;
+    }
+
+    function renderOverlay() {
+        byId("overlay-title").textContent = t(overlayMode);
+        const scroll = overlayBody.scrollTop;
+        const content = overlayMode === "handbook" ? renderHandbook()
+            : overlayMode === "backlog" ? renderBacklog() : renderRestart();
+        overlayBody.replaceChildren(content);
+        overlayBody.scrollTop = scroll;
+    }
+
+    function openOverlay(mode) {
+        playSound("click");
+        overlayMode = mode;
+        renderOverlay();
+        if (!overlay.open) overlay.showModal();
+        overlayBody.scrollTop = mode === "backlog" ? overlayBody.scrollHeight : 0;
+    }
+
+    let audioContext;
+    let audioOutput;
+    // Each tone has an offset, duration, starting/ending pitch, wave shape, and gain.
+    const sounds = {
+        click: [[0, .045, 590, 280, "triangle", .035]],
+        alarm: [
+            [0, .19, 235, 180, "sawtooth", .06],
+            [.25, .19, 235, 180, "sawtooth", .06],
+            [.50, .26, 268, 145, "sawtooth", .065],
+        ],
+        ring: [0, .19, .59, .78].flatMap((offset) => [
+            [offset, .14, 440, 440, "sine", .052],
+            [offset, .14, 480, 480, "sine", .04],
+        ]),
+        impact: [[0, .22, 125, 37, "triangle", .14], [0, .058, 310, 85, "sine", .08]],
+    };
+
+    function playSound(name) {
+        if (muted) return;
+        const AudioEngine = window.AudioContext ?? window.webkitAudioContext;
+        if (!AudioEngine) return;
+        try {
+            if (!audioContext) {
+                audioContext = new AudioEngine();
+                audioOutput = audioContext.createGain();
+                audioOutput.gain.value = .65;
+                audioOutput.connect(audioContext.destination);
+            }
+            if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+            const start = audioContext.currentTime + .012;
+            for (const [offset, duration, frequency, endFrequency, wave, volume] of sounds[name]) {
+                const time = start + offset;
+                const oscillator = audioContext.createOscillator();
+                const envelope = audioContext.createGain();
+                oscillator.type = wave;
+                oscillator.frequency.setValueAtTime(frequency, time);
+                oscillator.frequency.exponentialRampToValueAtTime(endFrequency, time + duration);
+                envelope.gain.setValueAtTime(.001, time);
+                envelope.gain.linearRampToValueAtTime(volume, time + .008);
+                envelope.gain.exponentialRampToValueAtTime(.001, time + duration);
+                oscillator.connect(envelope);
+                envelope.connect(audioOutput);
+                oscillator.onended = () => {
+                    oscillator.disconnect();
+                    envelope.disconnect();
+                };
+                oscillator.start(time);
+                oscillator.stop(time + duration + .003);
+            }
+        } catch {
+            // A disabled or unavailable audio device should leave the game playable.
+        }
+    }
+
+    function setLanguage(next) {
+        if (!["en", "zh"].includes(next) || next === language) return;
+        language = next;
+        writeStorage(settingsKey, { language, muted });
+        playSound("click");
+        if (stage.dataset.screen === "game") renderGame();
+        else renderTitle();
+        if (overlay.open) renderOverlay();
+    }
+
+    function loadFailed(hint) {
+        showScreen("loading");
+        byId("loading-label").hidden = true;
+        byId("load-error-title").textContent = t("loadError");
+        byId("load-error-detail").textContent = t(hint);
+        byId("server-address").textContent = t("serverAddress");
+        byId("load-error").hidden = false;
+    }
+
+    async function boot() {
+        syncLanguage();
+        // A classic script can show this hint even when file URLs cannot fetch JSON.
+        if (location.protocol === "file:") {
+            loadFailed("fileHint");
+            return;
+        }
+        try {
+            const response = await fetch("./story.json");
+            if (!response.ok) throw new Error("Could not fetch story.json");
+            const loaded = await response.json();
+            if (!loaded.meta?.id || !loaded.scenes?.[loaded.meta.startScene]) {
+                throw new Error("story.json has no start scene");
+            }
+            story = loaded;
+            if (!storedSettings || !story.meta.supportedLangs?.includes(language)) {
+                language = story.meta.defaultLang === "zh" ? "zh" : "en";
+            }
+            renderTitle();
+        } catch {
+            loadFailed("serverHint");
+        }
+    }
+
+    document.querySelectorAll("[data-lang]").forEach((control) => {
+        control.addEventListener("click", () => setLanguage(control.dataset.lang));
+    });
+    byId("start-case").addEventListener("click", () => {
+        if (loadProgress()) openOverlay("restart");
+        else {
+            playSound("click");
+            beginCase();
+        }
+    });
+    byId("continue-case").addEventListener("click", () => {
+        progress = loadProgress();
+        if (!progress) {
+            renderTitle();
+            return;
+        }
+        playSound("click");
+        renderGame({ resetScroll: true });
+        playfield.focus({ preventScroll: true });
+    });
+    byId("backlog-button").addEventListener("click", () => openOverlay("backlog"));
+    byId("handbook-button").addEventListener("click", () => openOverlay("handbook"));
+    byId("restart-case").addEventListener("click", () => openOverlay("restart"));
+    byId("sound-button").addEventListener("click", () => {
+        muted = !muted;
+        if (audioOutput) audioOutput.gain.setTargetAtTime(muted ? 0 : .65, audioContext.currentTime, .012);
+        writeStorage(settingsKey, { language, muted });
+        updateMuteButton();
+        if (!muted) playSound("click");
+    });
+    byId("close-overlay").addEventListener("click", () => overlay.close());
+    overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) overlay.close();
+    });
+    dialogueCard.addEventListener("click", advance);
+    document.addEventListener("keydown", (event) => {
+        if (event.defaultPrevented || overlay.open || dialogueCard.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (![" ", "Enter"].includes(event.key) || event.target.closest?.("button, summary, input, textarea, select, a")) return;
+        if (currentScene()?.type !== "dialogue" && !typingFrame) return;
+        event.preventDefault();
+        if (!event.repeat) advance();
+    });
+
+    boot();
+})();

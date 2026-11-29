@@ -1,0 +1,1648 @@
+{
+  "meta": {
+    "id": "quantum_witch_trial_ch2_demo",
+    "title": {
+      "en": "Quantum Witch Trial: The Unclonable Testimony",
+      "zh": "量子魔女审判：不可复制的证言"
+    },
+    "subtitle": {
+      "en": "An Interactive Quantum Information Mystery (CCST9077 Final Project)",
+      "zh": "互动量子信息悬疑推理 Demo（CCST9077 期末项目）"
+    },
+    "version": "1.0.0",
+    "defaultLang": "en",
+    "supportedLangs": [
+      "en",
+      "zh"
+    ],
+    "estimatedMinutes": 15,
+    "startScene": "prologue_01",
+    "credits": {
+      "en": "Original educational reimagining inspired by 'Magical Girl Witch Trials'. Created for CCST9077 (Quantum Information) to convey core quantum principles without formulas.",
+      "zh": "原创科普改编作品，灵感源自《魔法少女的魔女审判》。为 CCST9077 课程制作，旨在以零公式的互动推理传达量子信息核心直觉。"
+    }
+  },
+  "backgrounds": {
+    "black": {
+      "label": {
+        "en": "Darkness",
+        "zh": "黑暗"
+      },
+      "asset": "assets/bg/black.jpg",
+      "fallbackColor": "#0b0d14"
+    },
+    "lounge": {
+      "label": {
+        "en": "Prison Lounge",
+        "zh": "监牢会客厅"
+      },
+      "asset": "assets/bg/lounge.jpg",
+      "fallbackColor": "#1c1f2e"
+    },
+    "corridor": {
+      "label": {
+        "en": "Underground Corridor",
+        "zh": "地下走廊"
+      },
+      "asset": "assets/bg/corridor.jpg",
+      "fallbackColor": "#171a24"
+    },
+    "punishment_cell": {
+      "label": {
+        "en": "Punishment Cell",
+        "zh": "惩罚室"
+      },
+      "asset": "assets/bg/punishment_cell.jpg",
+      "fallbackColor": "#24161a"
+    },
+    "courtroom": {
+      "label": {
+        "en": "Witch Trial Courtroom",
+        "zh": "魔女审判庭"
+      },
+      "asset": "assets/bg/courtroom.jpg",
+      "fallbackColor": "#1b1426"
+    }
+  },
+  "characters": {
+    "narrator": {
+      "name": {
+        "en": "",
+        "zh": ""
+      },
+      "color": "#cbd5e1",
+      "role": {
+        "en": "Narration",
+        "zh": "旁白"
+      }
+    },
+    "ema": {
+      "name": {
+        "en": "Ema Sakuraba",
+        "zh": "樱羽艾玛"
+      },
+      "color": "#f472b6",
+      "role": {
+        "en": "Protagonist (You)",
+        "zh": "主角（玩家视角）"
+      },
+      "sprites": {
+        "neutral": "assets/sprites/ema_neutral.png",
+        "worried": "assets/sprites/ema_worried.png",
+        "determined": "assets/sprites/ema_determined.png",
+        "shocked": "assets/sprites/ema_shocked.png",
+        "sad": "assets/sprites/ema_sad.png"
+      }
+    },
+    "miria": {
+      "name": {
+        "en": "Miria Saeki",
+        "zh": "佐伯米莉亚"
+      },
+      "color": "#fbbf24",
+      "role": {
+        "en": "Victim",
+        "zh": "被害人"
+      },
+      "sprites": {
+        "smile": "assets/sprites/miria_smile.png",
+        "sad": "assets/sprites/miria_sad.png"
+      }
+    },
+    "anan": {
+      "name": {
+        "en": "An-an Natsume",
+        "zh": "夏目安安"
+      },
+      "color": "#a78bfa",
+      "role": {
+        "en": "Fellow Prisoner",
+        "zh": "同牢少女"
+      },
+      "sprites": {
+        "quiet": "assets/sprites/anan_quiet.png",
+        "nervous": "assets/sprites/anan_nervous.png",
+        "defensive": "assets/sprites/anan_defensive.png",
+        "panic": "assets/sprites/anan_panic.png",
+        "crying": "assets/sprites/anan_crying.png"
+      }
+    },
+    "nanoka": {
+      "name": {
+        "en": "Nanoka Kurobe",
+        "zh": "黑部奈叶香"
+      },
+      "color": "#60a5fa",
+      "role": {
+        "en": "First Discoverer",
+        "zh": "第一发现人"
+      },
+      "sprites": {
+        "cold": "assets/sprites/nanoka_cold.png",
+        "serious": "assets/sprites/nanoka_serious.png",
+        "relieved": "assets/sprites/nanoka_relieved.png"
+      }
+    },
+    "hanna": {
+      "name": {
+        "en": "Hanna Tono",
+        "zh": "远野汉娜"
+      },
+      "color": "#34d399",
+      "role": {
+        "en": "Witness",
+        "zh": "目击证人"
+      },
+      "sprites": {
+        "neutral": "assets/sprites/hanna_neutral.png",
+        "worried": "assets/sprites/hanna_worried.png",
+        "shocked": "assets/sprites/hanna_shocked.png"
+      }
+    },
+    "warden": {
+      "name": {
+        "en": "Warden",
+        "zh": "典狱长"
+      },
+      "color": "#f87171",
+      "role": {
+        "en": "Facility Overseer",
+        "zh": "监牢管理者"
+      },
+      "sprites": {
+        "smug": "assets/sprites/warden_smug.png",
+        "amused": "assets/sprites/warden_amused.png"
+      }
+    }
+  },
+  "handbook": {
+    "evidence": {
+      "ev_qphone": {
+        "title": {
+          "en": "Facility Q-Phone",
+          "zh": "监牢量子终端（Q-Phone）"
+        },
+        "unlockedByDefault": true,
+        "summary": {
+          "en": "Issued to every prisoner. Makes internal calls and stores regular voice memos (classical data: easy to copy or replay). Also includes a 'Quantum Seal' channel and a unique hardware Quantum ID that cannot be cloned.",
+          "zh": "监牢人手一部的终端。支持内部通话和普通语音备忘录（经典信息：可随意复制、重播）；同时内置“量子密封信道”和无法被复制的硬件量子身份密钥。"
+        }
+      },
+      "ev_key_nanoka": {
+        "title": {
+          "en": "Punishment Cell Key & 20:15 Testimony",
+          "zh": "惩罚室钥匙与 20:15 证词"
+        },
+        "unlockedByDefault": false,
+        "summary": {
+          "en": "Nanoka entered the unlocked punishment cell at 20:15 and found Miria already dead and cold. She picked up the cell key from the floor and locked the door from outside to protect the crime scene.",
+          "zh": "奈叶香在 20:15 推开未上锁的惩罚室，发现米莉亚早已遇害且身体发凉。她捡起地上的钥匙，为保护现场从门外反锁了铁门。"
+        }
+      },
+      "ev_scream_2005": {
+        "title": {
+          "en": "20:05 Scream Through the Door",
+          "zh": "20:05 的隔门惨叫"
+        },
+        "unlockedByDefault": false,
+        "summary": {
+          "en": "Hanna walked to the punishment cell with An-an at 20:05. Through the thick iron door, they heard Miria screaming in pain. Terrified, they left without peeking through the tiny window.",
+          "zh": "20:05，汉娜与安安一同来到惩罚室门外，隔着厚重铁门听到屋内传来米莉亚痛苦的惨叫。两人惊慌离开，没有透过小窗往里看。"
+        }
+      },
+      "ev_wiped_phone": {
+        "title": {
+          "en": "Wiped Q-Phone Beside the Body",
+          "zh": "尸体旁被清空的异常终端"
+        },
+        "unlockedByDefault": false,
+        "summary": {
+          "en": "The phone found beside Miria's body was factory-reset. However, scanning its hardware Quantum ID reveals it does NOT belong to Miria Saeki.",
+          "zh": "米莉亚身旁发现的终端已被恢复出厂设置。但扫描其底层量子身份标签时，系统提示：该设备并非佐伯米莉亚本机。"
+        }
+      },
+      "ev_qseal_log": {
+        "title": {
+          "en": "19:40 Q-Seal Breach Alert",
+          "zh": "19:40 量子窃听警报日志"
+        },
+        "unlockedByDefault": false,
+        "summary": {
+          "en": "At 19:30, Ema sent Miria a Q-Sealed message. At 19:40, the channel spiked with errors and tripped an eavesdropping alarm—meaning someone tried to read the quantum message without authorization and disturbed its photons.",
+          "zh": "19:30 艾玛向米莉亚发出量子密信；19:40 信道误码率骤升并触发窃听熔断警报——说明当时有人在米莉亚终端旁强行偷看密信，破坏了光子状态。"
+        }
+      },
+      "ev_draft_msg": {
+        "title": {
+          "en": "Ema's 19:30 Sealed Message",
+          "zh": "19:30 未被读完的密信"
+        },
+        "unlockedByDefault": false,
+        "summary": {
+          "en": "The message Ema sent Miria before the murder: reassuring her that nobody would be left behind, and promising to make sure An-an felt safe too.",
+          "zh": "案发前艾玛发给米莉亚的安慰密信，里面承诺绝不会丢下任何人，也特别提到要好好照顾不安的安安。"
+        }
+      }
+    },
+    "quantumFiles": {
+      "qf_classical_vs_quantum": {
+        "title": {
+          "en": "Classical vs. Quantum Information",
+          "zh": "经典信息 vs. 量子信息"
+        },
+        "lectureRef": "L1 / L2",
+        "unlockedByDefault": true,
+        "summary": {
+          "en": "Classical data (like an MP3 recording or text file) is made of 0s and 1s you can read silently and copy endlessly. Quantum information is carried by fragile quantum states (like single photons)—peeking at them changes them, and unknown states cannot be copied.",
+          "zh": "经典信息（如语音录音、普通文本）由 0 和 1 构成，可以无声偷看、无限复制和重播。量子信息由脆弱的微观量子态（如单光子）承载——只要偷看就会改变其状态，而且未知量子态绝对无法复制。"
+        }
+      },
+      "qf_measurement_disturbance": {
+        "title": {
+          "en": "Measurement Disturbs the State (QKD / BB84)",
+          "zh": "测量即扰动（量子密码 / BB84 直觉）"
+        },
+        "lectureRef": "L4 / L5",
+        "unlockedByDefault": false,
+        "summary": {
+          "en": "In quantum key distribution (like BB84), each photon is prepared in one of two bases (+ or x). An eavesdropper who doesn't know which filter was used has to guess. Guessing wrong alters the photon, leaving telltale errors when sender and receiver compare a sample.",
+          "zh": "在量子密钥分发（如 BB84 协议）中，每个光子都按“十字（+）”或“斜叉（×）”两种方式之一编码。不知道编码方式的窃听者只能盲猜滤光片；只要猜错就会改变光子状态，通信双方一抽样比对就会立刻发现异常错误。"
+        }
+      },
+      "qf_no_cloning": {
+        "title": {
+          "en": "The No-Cloning Theorem",
+          "zh": "量子不可克隆定理"
+        },
+        "lectureRef": "L2",
+        "unlockedByDefault": false,
+        "summary": {
+          "en": "Physics forbids making a perfect copy of an unknown quantum state. Unlike a classical password you can copy-paste onto another phone, an unknown quantum key cannot be duplicated without destroying or altering the original.",
+          "zh": "物理定律从根本上禁止完美复制一个未知的量子态。普通密码可以复制粘贴到另一台手机上，但未知的量子身份密钥不可能被原样克隆到第二台设备里。"
+        }
+      },
+      "qf_decoherence_cat": {
+        "title": {
+          "en": "Decoherence & The 'Schrödinger's Cat' Myth",
+          "zh": "退相干与“薛定谔的猫”误区"
+        },
+        "lectureRef": "L3 / L8",
+        "unlockedByDefault": false,
+        "summary": {
+          "en": "Schrödinger's cat was a thought experiment criticizing naive extensions of quantum rules to everyday objects. Real macroscopic objects constantly interact with air, light, and heat—causing instant decoherence. And in physics, 'measurement' is a physical interaction, not human consciousness looking inside a room.",
+          "zh": "“薛定谔的猫”原本是用来质疑把微观规则生搬硬套到宏观世界的思想实验。现实中的宏观物体时刻与空气、光线和热量碰撞，会瞬间发生“退相干”，不可能维持既死又活的叠加态。而且物理学里的“观测”是客观物理相互作用，绝不是人类睁眼看一眼。"
+        }
+      }
+    }
+  },
+  "minigames": {
+    "mg_bb84_eavesdrop": {
+      "type": "bb84_eavesdrop",
+      "title": {
+        "en": "Q-Seal Simulation: Try to Eavesdrop",
+        "zh": "量子密封模拟：尝试偷看密信"
+      },
+      "subtitle": {
+        "en": "Play as the eavesdropper. Pick a filter (+ or x) for each of the 6 photons Ema sent to Miria. Can you read them without leaving a trace?",
+        "zh": "扮演偷窥者，为艾玛发给米莉亚的 6 个光子分别选择滤光片（+ 或 ×）。你能神不知鬼不觉地偷看吗？"
+      },
+      "instructions": {
+        "en": "Each photon uses either a '+' (vertical/horizontal) or 'x' (diagonal) filter. If your guess doesn't match Ema's filter, you disturb the photon—and Miria's phone will detect the error!",
+        "zh": "每个光子都用“+”或“×”其中一种滤光片发出。如果你猜错了滤光片，光子状态会被当场改变——接收端比对样本时就会拉响红灯！"
+      },
+      "photons": [
+        {
+          "id": 1,
+          "senderBasis": "+",
+          "bit": 1,
+          "receiverBasis": "+"
+        },
+        {
+          "id": 2,
+          "senderBasis": "x",
+          "bit": 0,
+          "receiverBasis": "x"
+        },
+        {
+          "id": 3,
+          "senderBasis": "+",
+          "bit": 0,
+          "receiverBasis": "+"
+        },
+        {
+          "id": 4,
+          "senderBasis": "x",
+          "bit": 1,
+          "receiverBasis": "x"
+        },
+        {
+          "id": 5,
+          "senderBasis": "x",
+          "bit": 0,
+          "receiverBasis": "x"
+        },
+        {
+          "id": 6,
+          "senderBasis": "+",
+          "bit": 1,
+          "receiverBasis": "+"
+        }
+      ],
+      "onSuccessOrComplete": {
+        "alertText": {
+          "en": "Q-SEAL ALERT TRIGGERED! Even if you got lucky on a few photons, guessing wrong on others scrambled their states. With real keys using thousands of photons, an eavesdropper is practically guaranteed to be caught!",
+          "zh": "量子窃听警报触发！就算偶尔猜对几个光子，猜错的那几个也会彻底暴露行踪。现实中的密钥动辄包含成千上万个光子，偷窥者几乎百分之百会被物理定律抓包！"
+        },
+        "luckyNote": {
+          "en": "Whoa—you actually guessed all 6 filters right (a 1-in-64 fluke)! Now imagine trying that on a real key of 1,000 photons: the odds of staying hidden drop below 1 in 10^300. At 19:40, whoever peeked wasn't so lucky—they tripped the alarm!",
+          "zh": "哇，你竟然 6 个全蒙对了（1/64 的极小运气）！但想象一下现实中 1000 个光子的密钥：蒙混过关的概率低到几乎为零。19:40 的偷窥者显然没这么好运——警报当场炸响了！"
+        }
+      },
+      "nextScene": "inv_post_minigame"
+    }
+  },
+  "scenes": {
+    "prologue_01": {
+      "act": "prologue",
+      "bg": "lounge",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "An old stone manor sealed off from the outside world. Five teenage girls trapped inside—and one cruel rule enforced by the facility's Warden.",
+            "zh": "一座与外界彻底隔绝的古老石砌监牢。五名被囚禁于此的少女——以及由典狱长强行执行的残酷规则。"
+          }
+        },
+        {
+          "speaker": "warden",
+          "sprite": "smug",
+          "text": {
+            "en": "Hoo-hoo~ Just a quick reminder for any forgetful little witches! If a murder happens, you must identify the culprit in a Witch Trial. Vote wrong... and everyone gets executed!",
+            "zh": "咕咕～再给健忘的小魔女们复习一下规则吧！一旦发生命案，你们必须在魔女审判中找出真凶。要是投错了人……全员都要一起受刑哦！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "(I still can't believe this is real. None of us want to hurt each other... we just want to get out of here.)",
+            "zh": "（我还是不敢相信这一切是真的。大家明明都不想伤害彼此……我们只是想逃出去而已。）"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Every prisoner was issued a single device: a Warden-modified smartphone called a Q-Phone. No outside signal—only internal calls, voice memos, a shared Handbook app, and one unusual feature.",
+            "zh": "每个囚犯都领到了一部由典狱长改装的专用手机——【量子终端（Q-Phone）】。它没有外界信号，只能内部通话、录音、查看《魔女图鉴》，外加一项奇特的功能。"
+          }
+        },
+        {
+          "speaker": "miria",
+          "sprite": "smile",
+          "text": {
+            "en": "Hey, Ema. Look at this 'Quantum Seal' chat mode on our phones. Normal voice notes can be copied and replayed all day, right? But this mode uses single photons—if someone peeks in, the seal breaks automatically.",
+            "zh": "呐，艾玛。你看手机里这个“量子密封”聊天功能。普通语音备忘录可以随便复制重播对吧？但这个模式用单个光子加密——只要有人偷看，封条就会自动报警破坏。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "neutral",
+          "text": {
+            "en": "Wait, really? So nobody can secretly eavesdrop—not even the guards?",
+            "zh": "真的吗？那也就是说，谁都没办法神不知鬼不觉地偷看——连看守也不行？"
+          }
+        },
+        {
+          "speaker": "miria",
+          "sprite": "smile",
+          "text": {
+            "en": "Yup! And each phone has a hardware Quantum ID baked in. You can't copy-paste it onto another phone either. Pretty fancy for a creepy dungeon, huh?",
+            "zh": "没错！而且每部手机里都绑着独一无二的量子身份密钥，想抄也抄不到别的手机上。阴森森的地牢里居然配这种高科技，还挺奇怪的吧？"
+          }
+        }
+      ],
+      "next": "prologue_02"
+    },
+    "prologue_02": {
+      "act": "prologue",
+      "bg": "lounge",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Over the past few days, we had been secretly gathering scrap cloth and rope to try to escape. Almost everyone was on board—except one quiet girl in the corner.",
+            "zh": "这几天，大家一直在暗中收集废布和绳索，计划逃出这里。几乎所有人都赞成——除了缩在角落里的那名少女。"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "quiet",
+          "text": {
+            "en": "...Why do you all insist on leaving? It's quiet here. Nobody screams at you. Nobody throws you away...",
+            "zh": "……为什么你们非要离开这里不可？这里很安静。没人会对你大吼大叫，也没人会抛弃你……"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "An-an... I know you're scared of what's outside. We won't force you, okay? We'll figure it out together.",
+            "zh": "安安……我知道你害怕外面的世界。我们不会勉强你的，好吗？大家一起想办法。"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "nervous",
+          "text": {
+            "en": "Sure. That's what people always say right before they leave you behind.",
+            "zh": "是吗。人们在把别人丢下之前，嘴上都是这么说的。"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "That evening, things went wrong. A patrol guard caught Miria moving hidden escape supplies and dragged her down to the basement Punishment Cell.",
+            "zh": "当天傍晚，意外发生了。巡逻看守抓住了正在搬运越狱物资的米莉亚，将她押送到了地下室的惩罚室。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "sad",
+          "text": {
+            "en": "(At 19:30, I couldn't sit still. I opened the Q-Seal channel on my phone and sent Miria a private message—promising we wouldn't abandon her, and that we'd make sure An-an was okay too.)",
+            "zh": "（19:30，我实在坐立难安。我打开手机的量子密封信道，给米莉亚发了条私信——承诺我们绝不会丢下她，也一定会照顾好不安的安安。）"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "She never replied. And just over an hour later, at 20:45, the facility's red alarm tore through the silence.",
+            "zh": "她始终没有回复。一个多小时后的 20:45，监牢刺耳的红色警报撕裂了寂静。"
+          }
+        }
+      ],
+      "next": "prologue_03"
+    },
+    "prologue_03": {
+      "act": "prologue",
+      "bg": "punishment_cell",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "warden",
+          "sprite": "amused",
+          "text": {
+            "en": "Attention, everyone! A body has been discovered in the basement Punishment Cell! Please report downstairs immediately—your Witch Trial begins in twenty minutes!",
+            "zh": "各位注意！地下惩罚室发现了一具尸体！请立刻前往地下一层——魔女审判将在二十分钟后正式开庭！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "We rushed downstairs. The heavy iron door of the Punishment Cell was locked from the outside. When the guard unlocked it, the metallic smell of blood hit us instantly.",
+            "zh": "我们冲下楼梯。惩罚室厚重的铁门从外侧紧锁着。当看守拧开门锁的那一刻，浓烈的血腥味扑面而来。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "shocked",
+          "text": {
+            "en": "M-Miria...?! No... no way...!",
+            "zh": "米、米莉亚……？！不……怎么会这样……！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Miria Saeki was slumped motionless in her restraints, fatally stabbed with a small utility blade kept in the room. Next to her lay a Q-Phone with a blank screen.",
+            "zh": "佐伯米莉亚无力地垂在拘束架上，胸腹被室内的备用品小刀刺中，早已停止呼吸。她身旁静静躺着一部黑屏的量子终端。"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "crying",
+          "text": {
+            "en": "Miria...!! Why did this happen...?!",
+            "zh": "米莉亚……！！为什么会变成这样……？！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "An-an lunged forward beside the body in tears, her hands shaking violently. A moment later, Nanoka stepped out from the shadows by the doorway, her face unreadable.",
+            "zh": "安安哭喊着扑到尸体旁，双手剧烈颤抖。片刻后，站在门口阴影里的奈叶香冷着脸走了出来。"
+          }
+        },
+        {
+          "speaker": "nanoka",
+          "sprite": "cold",
+          "text": {
+            "en": "Stop panicking. If we don't find the real killer, we all die. Start investigating—now.",
+            "zh": "别慌了。找不到真凶，我们全都得死。现在就开始搜证。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "(Right... I have to pull myself together. Let's check every clue in the cell, talk to everyone, and check my Q-Phone log before the trial starts!)",
+            "zh": "（对……我必须振作起来。在审判开始前，把惩罚室、走廊目击证词还有我自己的终端日志全部查清楚！）"
+          }
+        }
+      ],
+      "next": "inv_hub"
+    },
+    "inv_hub": {
+      "act": "investigation",
+      "bg": "punishment_cell",
+      "type": "investigation_hub",
+      "prompt": {
+        "en": "Investigate all 4 leads before the Witch Trial begins. (You can open the Witch Handbook anytime in the top-right.)",
+        "zh": "在魔女审判开始前，调查全部 4 条线索。（随时可点击右上角打开【魔女图鉴】查看证物与量子档案。）"
+      },
+      "hotspots": [
+        {
+          "id": "hs_door_key",
+          "label": {
+            "en": "1. Locked Iron Door & Talk to Nanoka",
+            "zh": "1. 调查惩罚室铁门并与奈叶香交谈"
+          },
+          "flag": "checked_door_key",
+          "targetScene": "inv_door_key"
+        },
+        {
+          "id": "hs_hanna",
+          "label": {
+            "en": "2. Corridor Outside & Talk to Hanna",
+            "zh": "2. 调查门外走廊并询问汉娜"
+          },
+          "flag": "checked_hanna",
+          "targetScene": "inv_hanna"
+        },
+        {
+          "id": "hs_body_phone",
+          "label": {
+            "en": "3. Inspect the Q-Phone Beside Miria",
+            "zh": "3. 检查米莉亚身旁的量子终端"
+          },
+          "flag": "checked_body_phone",
+          "targetScene": "inv_body_phone"
+        },
+        {
+          "id": "hs_qseal_log",
+          "label": {
+            "en": "4. Check Ema's 19:30 Q-Seal Delivery Log",
+            "zh": "4. 查看艾玛 19:30 的量子密信日志"
+          },
+          "flag": "checked_qseal_log",
+          "targetScene": "inv_qseal_check"
+        }
+      ],
+      "requiredFlags": [
+        "checked_door_key",
+        "checked_hanna",
+        "checked_body_phone",
+        "checked_qseal_log"
+      ],
+      "onAllCompleteScene": "inv_complete"
+    },
+    "inv_door_key": {
+      "act": "investigation",
+      "bg": "punishment_cell",
+      "type": "dialogue",
+      "setFlags": [
+        "checked_door_key"
+      ],
+      "unlockEvidence": [
+        "ev_key_nanoka"
+      ],
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "Nanoka... the door was locked from the outside when we got here. How did the killer even lock it?",
+            "zh": "奈叶香……我们赶到时铁门是从外面反锁的。凶手到底是怎么锁门的？"
+          }
+        },
+        {
+          "speaker": "nanoka",
+          "sprite": "serious",
+          "text": {
+            "en": "...I locked it.",
+            "zh": "……是我锁的。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "shocked",
+          "text": {
+            "en": "Wait—WHAT?!",
+            "zh": "欸——什么？！"
+          }
+        },
+        {
+          "speaker": "nanoka",
+          "sprite": "cold",
+          "text": {
+            "en": "Listen carefully. I came down here at 20:15 right after I saw Hanna and An-an leave the corridor. The door was unlocked. When I stepped inside, Miria was already dead—and her skin was already turning cold.",
+            "zh": "听清楚。20:15，我看到汉娜和安安离开走廊后才过来的。当时门根本没锁。我走进去时，米莉亚早已断气——身体都已经开始发凉了。"
+          }
+        },
+        {
+          "speaker": "nanoka",
+          "sprite": "serious",
+          "text": {
+            "en": "I found this Punishment Cell key lying on the floor. Only guards are supposed to have it, so I thought management did it. I locked the door from outside to keep anyone from tampering with the scene, then went to trigger the alarm.",
+            "zh": "我在地上捡到了这把惩罚室钥匙。按理说只有看守才有钥匙，我以为是运营方干的。为了防止有人破坏现场，我从门外锁了门，再去拉的警报。"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "[Witch Handbook Updated: 'Punishment Cell Key & 20:15 Testimony' added.]",
+            "zh": "【魔女图鉴已更新：获得证物《惩罚室钥匙与 20:15 证词》】"
+          }
+        }
+      ],
+      "next": "inv_hub"
+    },
+    "inv_hanna": {
+      "act": "investigation",
+      "bg": "corridor",
+      "type": "dialogue",
+      "setFlags": [
+        "checked_hanna"
+      ],
+      "unlockEvidence": [
+        "ev_scream_2005"
+      ],
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "neutral",
+          "text": {
+            "en": "Hanna, Nanoka said she saw you and An-an outside the punishment cell earlier. What happened?",
+            "zh": "汉娜，奈叶香说她之前看到你和安安来过惩罚室门外。当时发生了什么？"
+          }
+        },
+        {
+          "speaker": "hanna",
+          "sprite": "worried",
+          "text": {
+            "en": "Y-yeah... Around 20:05, An-an bumped into me in the hallway and said we should check on Miria. So we walked down together.",
+            "zh": "是、是的……大概 20:05 左右，安安在走廊碰见我，说一起去看看米莉亚的情况。我们就一起下来了。"
+          }
+        },
+        {
+          "speaker": "hanna",
+          "sprite": "shocked",
+          "text": {
+            "en": "Right as we stood outside the iron door, we heard Miria screaming inside! It sounded awful—like she was in terrible pain!",
+            "zh": "我们刚走到铁门外，就听见里面传来米莉亚的惨叫！声音听起来好痛苦、好吓人！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "Did either of you look through the little window on the door?",
+            "zh": "你们有透过门上的小窗往里看吗？"
+          }
+        },
+        {
+          "speaker": "hanna",
+          "sprite": "worried",
+          "text": {
+            "en": "N-no! An-an grabbed my arm and said the guards might be punishing her right now and we'd get executed too if we peeked. So we ran straight back to the infirmary... Wait—that means Miria was definitely still alive at 20:05, right?!",
+            "zh": "没、没有！安安死死拉住我，说看守可能正在里面行刑，偷看的话我们也会被处死。于是我们赶紧跑回医务室了……等等，这么说 20:05 的时候米莉亚肯定还活着吧？！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "[Witch Handbook Updated: '20:05 Scream Through the Door' added.]",
+            "zh": "【魔女图鉴已更新：获得证物《20:05 的隔门惨叫》】"
+          }
+        }
+      ],
+      "next": "inv_hub"
+    },
+    "inv_body_phone": {
+      "act": "investigation",
+      "bg": "punishment_cell",
+      "type": "dialogue",
+      "setFlags": [
+        "checked_body_phone"
+      ],
+      "unlockEvidence": [
+        "ev_wiped_phone"
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "I crouched down carefully to inspect the Q-Phone resting on the floor beside Miria.",
+            "zh": "我小心翼翼地蹲下身，查看掉落在米莉亚身旁地上的那部量子终端。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "Huh? The screen just says 'Welcome—Device Reset'. All messages, call history, and voice memos have been completely wiped...",
+            "zh": "咦？屏幕上只显示“欢迎使用——设备已重置”。所有聊天记录、通话记录和语音备忘录全被清空了……"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "shocked",
+          "text": {
+            "en": "Wait a second! Look at the hardware diagnostics tab at the bottom—the built-in Quantum ID scanner!",
+            "zh": "等一下！看底部的硬件诊断栏——内置的量子身份 ID 扫描结果！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "A small system banner blinked on the wiped screen: [Hardware Q-ID Verified: Active. Owner Mismatch — NOT Registered to Miria Saeki.]",
+            "zh": "空白屏幕上跳出一行系统提示：【硬件量子身份密钥校验通过。所有者不匹配——非佐伯米莉亚本机。】"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "(Hold on... Why would someone wipe a Q-Phone and leave a phone that isn't even Miria's next to her body?! I definitely need to save this.)",
+            "zh": "（等等……为什么会有人清空一部手机，而且把一部根本不是米莉亚本机的终端放在尸体旁边？！这绝对是关键线索。）"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "[Witch Handbook Updated: 'Wiped Q-Phone Beside the Body' added.]",
+            "zh": "【魔女图鉴已更新：获得证物《尸体旁被清空的异常终端》】"
+          }
+        }
+      ],
+      "next": "inv_hub"
+    },
+    "inv_qseal_check": {
+      "act": "investigation",
+      "bg": "punishment_cell",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "Wait—let me check my own Q-Phone. I sent Miria a Q-Sealed message at 19:30. Did it ever go through?",
+            "zh": "等等——我看看我自己的量子终端。19:30 我给米莉亚发了条量子密信，它到底发成功没有？"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "As soon as I opened the Q-Seal log, a bright red warning banner flashed across my screen: [19:40 — EAVESDROPPING DETECTED! PHOTON ERROR RATE SPIKED. CHANNEL ABORTED.]",
+            "zh": "我刚点开量子密封日志，屏幕立刻弹出一条刺眼的红色警告：【19:40——检测到非法窃听！光子误码率骤升，信道已自动熔断。】"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "shocked",
+          "text": {
+            "en": "19:40?! Wait... how does the phone even know somebody tried to peek at 19:40 instead of it just being bad reception?",
+            "zh": "19:40？！等等……手机怎么知道 19:40 是有人在偷看，而不是普通的信号不好呢？"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "I tapped the 'How Q-Seal Works' interactive guide on the phone. Let's test it myself—if I try to play the eavesdropper, can I read the photons without getting caught?",
+            "zh": "我点开了手机附带的“量子密封原理演示”。亲手试一下吧——如果由我来扮演偷窥者，能神不知鬼不觉地偷看光子而不被发现吗？"
+          }
+        }
+      ],
+      "next": "inv_minigame"
+    },
+    "inv_minigame": {
+      "act": "investigation",
+      "bg": "punishment_cell",
+      "type": "minigame",
+      "minigameId": "mg_bb84_eavesdrop"
+    },
+    "inv_post_minigame": {
+      "act": "investigation",
+      "bg": "punishment_cell",
+      "type": "dialogue",
+      "setFlags": [
+        "checked_qseal_log"
+      ],
+      "unlockEvidence": [
+        "ev_qseal_log"
+      ],
+      "unlockQuantumFiles": [
+        "qf_measurement_disturbance"
+      ],
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Oh!! I get it now! With normal radio signals, you can listen silently. But with single photons, measuring them with the wrong filter actually changes them!",
+            "zh": "啊！！我明白了！普通无线电信号可以悄悄偷听不留痕迹，但单个光子只要用错滤光片去测，状态就会当场被改写！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "That means at 19:40, someone didn't just walk past—they actively tried to intercept or read my Q-Sealed message on Miria's terminal and tripped the physics alarm!",
+            "zh": "也就是说，19:40 的时候，有人不只是路过——而是真的试图在米莉亚的终端上强行偷看我发的密信，结果被物理定律当场抓包、触发了警报！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "[Witch Handbook Updated: Evidence '19:40 Q-Seal Breach Alert' & Quantum File 'Measurement Disturbs the State' unlocked!]",
+            "zh": "【魔女图鉴已更新：解锁证物《19:40 量子窃听警报日志》与量子档案《测量即扰动》！】"
+          }
+        }
+      ],
+      "next": "inv_hub"
+    },
+    "inv_complete": {
+      "act": "investigation",
+      "bg": "corridor",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "A heavy bell tolled across the stone halls. Every Q-Phone buzzed simultaneously.",
+            "zh": "沉重的钟声在石砌走廊里回荡。所有人的量子终端同时震动起来。"
+          }
+        },
+        {
+          "speaker": "warden",
+          "sprite": "smug",
+          "text": {
+            "en": "Time's up, little detectives! Everyone report to the Witch Trial Courtroom immediately!",
+            "zh": "时间到啦，小侦探们！请全员立刻前往魔女审判庭！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "(I have all the clues. Time to find out who really killed Miria.)",
+            "zh": "（所有线索都收集齐了。该去查明杀害米莉亚的真正凶手了。）"
+          }
+        }
+      ],
+      "next": "trial_intro"
+    },
+    "trial_intro": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "warden",
+          "sprite": "smug",
+          "text": {
+            "en": "Welcome to the Witch Trial! Four survivors stand at the podiums—and one of you killed Miria Saeki. Let the debate begin!",
+            "zh": "欢迎来到魔女审判！四名幸存者站在证言台前——你们之中就藏着杀害佐伯米莉亚的凶手。辩论正式开始！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "defensive",
+          "text": {
+            "en": "Why are we even wasting time debating? The culprit is obviously Nanoka!",
+            "zh": "我们还有必要浪费时间讨论吗？凶手明摆着就是奈叶香！"
+          }
+        },
+        {
+          "speaker": "nanoka",
+          "sprite": "cold",
+          "text": {
+            "en": "Careful with your accusations, An-an. Back it up.",
+            "zh": "指控别人前先动动脑子，安安。拿出证据来。"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "defensive",
+          "text": {
+            "en": "Hanna can back me up! At 20:05, Hanna and I stood right outside the punishment cell and heard Miria screaming! She was alive at 20:05!",
+            "zh": "汉娜可以给我作证！20:05 的时候，我和汉娜就站在惩罚室门外，亲耳听到米莉亚在惨叫！20:05 她明明还活着！"
+          }
+        },
+        {
+          "speaker": "hanna",
+          "sprite": "worried",
+          "text": {
+            "en": "Th-that's true... We definitely heard Miria's voice through the door at 20:05...",
+            "zh": "那、那是真的……20:05 的时候，我们确实隔着门听到了米莉亚的声音……"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "defensive",
+          "text": {
+            "en": "And ten minutes later, at 20:15, Nanoka walked in alone—and she's the one holding the cell key! Nobody else could have done it between 20:05 and 20:15!",
+            "zh": "而十分钟后的 20:15，奈叶香一个人进了房间——而且惩罚室的钥匙就在她手里！20:05 到 20:15 之间，除了她根本不可能是别人！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "(Wait a minute! Something in An-an's timeline doesn't add up at all! Which piece of evidence proves something went wrong BEFORE 20:05?)",
+            "zh": "（等一下！安安的时间线里有个巨大的漏洞！哪一件证物能证明早在 20:05 之前就已经出事了？）"
+          }
+        }
+      ],
+      "next": "trial_r1_present_evidence"
+    },
+    "trial_r1_present_evidence": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "choice",
+      "prompt": {
+        "en": "[ROUND 1A — BREAK THE 20:05 TIMELINE] Present the evidence showing trouble started before 20:05:",
+        "zh": "【回合 1A — 打破 20:05 时间线】出示能证明 20:05 之前就已出事的证物："
+      },
+      "choices": [
+        {
+          "id": "r1a_opt_log",
+          "label": {
+            "en": "Present: 19:40 Q-Seal Breach Alert",
+            "zh": "出示：《19:40 量子窃听警报日志》"
+          },
+          "isCorrect": true,
+          "nextScene": "trial_r1_log_hit"
+        },
+        {
+          "id": "r1a_opt_key",
+          "label": {
+            "en": "Present: Punishment Cell Key & 20:15 Testimony",
+            "zh": "出示：《惩罚室钥匙与 20:15 证词》"
+          },
+          "isCorrect": false,
+          "feedback": {
+            "speaker": "anan",
+            "sprite": "defensive",
+            "text": {
+              "en": "That key only proves Nanoka was there at 20:15! It doesn't contradict Hanna hearing Miria alive at 20:05 at all!",
+              "zh": "那把钥匙只能证明奈叶香 20:15 去过现场！根本推翻不了汉娜 20:05 听到米莉亚惨叫的事实！"
+            }
+          }
+        },
+        {
+          "id": "r1a_opt_wiped",
+          "label": {
+            "en": "Present: Wiped Q-Phone Beside the Body",
+            "zh": "出示：《尸体旁被清空的异常终端》"
+          },
+          "isCorrect": false,
+          "feedback": {
+            "speaker": "nanoka",
+            "sprite": "cold",
+            "text": {
+              "en": "A wiped phone is suspicious, Ema, but it doesn't give us an earlier timestamp. Think—do we have a timestamped record from before 20:05?",
+              "zh": "手机被清空确实可疑，艾玛，但它没有给出更早的时间点。再想想——我们手里有没有记录着 20:05 之前异常事件的日志？"
+            }
+          }
+        }
+      ]
+    },
+    "trial_r1_log_hit": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Hold on! Nanoka said Miria's body was already turning cold at 20:15—and my Q-Phone proves trouble started way earlier than 20:05!",
+            "zh": "等一下！奈叶香说 20:15 米莉亚的身体已经开始发凉了——而且我的量子终端证明，早在 20:05 之前就已经出事了！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "At 19:30, I sent Miria a Q-Sealed message. At 19:40, the channel threw a red eavesdropping alert! Because measuring quantum photons with the wrong filter disturbs their state, nobody can peek silently. Someone was in that cell messing with Miria's phone at 19:40!",
+            "zh": "19:30 我给米莉亚发了量子密信，19:40 信道就拉响了窃听红灯！因为用错滤光片去测光子会直接破坏它的状态，谁都没法无声偷看。19:40 就有人进了惩罚室动米莉亚的手机！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "nervous",
+          "text": {
+            "en": "Ngh—! S-so what?! Even if someone touched her phone at 19:40, Hanna and I BOTH heard Miria screaming at 20:05! You can't explain away a living person's voice!",
+            "zh": "唔——！那、那又怎样？！就算 19:40 有人碰了她手机，20:05 我和汉娜可是亲耳听到米莉亚惨叫了！大活人的声音你怎么解释？！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "(Wait... Hanna didn't look through the door window. She only heard a sound through thick iron. Think about the difference between quantum signals and ordinary classical audio!)",
+            "zh": "（等等……汉娜根本没透过小窗往里看，她只是隔着厚铁门听到了声音。想想量子信号和普通经典音频的区别！）"
+          }
+        }
+      ],
+      "next": "trial_r1_explain_scream"
+    },
+    "trial_r1_explain_scream": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "choice",
+      "prompt": {
+        "en": "[ROUND 1B — EXPLAIN THE 20:05 SCREAM] How could Hanna hear Miria scream at 20:05 if Miria was already dead around 19:45?",
+        "zh": "【回合 1B — 拆穿 20:05 的惨叫】如果米莉亚在 19:45 左右就已遇害，汉娜为什么会在 20:05 听到惨叫？"
+      },
+      "choices": [
+        {
+          "id": "r1b_opt_ringtone",
+          "label": {
+            "en": "Voice audio is classical data—it can be copied, set as a ringtone, and triggered by a phone call from outside!",
+            "zh": "语音属于经典信息——可以被复制、设为来电铃声，由门外的人掐点拨号重播！"
+          },
+          "isCorrect": true,
+          "nextScene": "trial_r1_resolved"
+        },
+        {
+          "id": "r1b_opt_teleport",
+          "label": {
+            "en": "The killer used quantum entanglement to teleport a scream from the past into 20:05.",
+            "zh": "凶手利用量子纠缠把过去的惨叫声瞬间传送到了 20:05。"
+          },
+          "isCorrect": false,
+          "feedback": {
+            "speaker": "nanoka",
+            "sprite": "cold",
+            "text": {
+              "en": "That's sci-fi nonsense, Ema. Entanglement can't send messages through time—and Q-Phones already have a much simpler classical feature for playing sounds.",
+              "zh": "别说科幻胡话了，艾玛。量子纠缠根本不能跨时间传话——而且手机本身就有简单得多的经典音频功能。"
+            }
+          }
+        },
+        {
+          "id": "r1b_opt_hanna_lied",
+          "label": {
+            "en": "Hanna made the whole thing up and is working as Nanoka's accomplice.",
+            "zh": "汉娜在撒谎，她是奈叶香的共犯。"
+          },
+          "isCorrect": false,
+          "feedback": {
+            "speaker": "hanna",
+            "sprite": "shocked",
+            "text": {
+              "en": "Wh-what?! I swear I really heard Miria's voice! I wouldn't lie about something like that!",
+              "zh": "什、什么？！我发誓我真的听见米莉亚的声音了！我怎么可能拿这种事撒谎！"
+            }
+          }
+        }
+      ]
+    },
+    "trial_r1_resolved": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "That's the exact contrast between quantum and classical information! A quantum seal breaks the moment you peek—you can't fake it. But an ordinary audio file? That's classical data. You can copy it and replay it as many times as you want!",
+            "zh": "这正是量子信息和经典信息的本质区别！量子封条只要一偷看就会破坏报警，根本没法造假；可普通的语音文件只是经典信息，想复制多少次、重播多少次都可以！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "If the killer set an old voice clip of Miria screaming as her Q-Phone's ringtone, then stood outside with Hanna at 20:05 and secretly called Miria's phone—",
+            "zh": "只要凶手把米莉亚手机里的一段尖叫语音设为来电铃声，然后在 20:05 拉着汉娜站在门外，偷偷拨通米莉亚的手机——"
+          }
+        },
+        {
+          "speaker": "hanna",
+          "sprite": "shocked",
+          "text": {
+            "en": "W-wait...! An-an was standing right next to me with her hand in her pocket! And she stopped me from looking through the window!",
+            "zh": "等、等等……！当时安安就站在我旁边，手一直插在口袋里！而且就是她死活不让我往小窗里看的！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "panic",
+          "text": {
+            "en": "Th-that's pure speculation!! If Miria's phone had a fake ringtone on it, then show it to me! We checked the phone next to her body—it was completely wiped!",
+            "zh": "那、那全是你的臆测！！如果米莉亚的手机里真设了什么惨叫铃声，那你拿出来啊！大家刚才都看见尸体旁的手机了——里面明明被清空得干干净净！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Funny you mention that phone, An-an. Because I scanned its hardware Quantum ID. That wiped phone next to the body... doesn't belong to Miria Saeki!",
+            "zh": "你提那部手机正好，安安。因为我扫描了它的硬件量子身份 ID。尸体旁那部被清空的手机……根本就不是佐伯米莉亚的本机！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "panic",
+          "text": {
+            "en": "W-well... maybe the real killer just copied Miria's quantum identity key onto a blank phone—or cloned her encrypted data to frame me! How do you know it wasn't cloned?!",
+            "zh": "那、那说不定……是真凶偷偷把米莉亚的量子身份密钥复制到一部空白手机上了，或者克隆了她的加密数据来嫁祸我！你怎么证明那不是克隆出来的？！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "(Aha! She walked straight into a fundamental law of quantum physics!)",
+            "zh": "（抓到你了！你正好撞在了量子物理的一条铁律上！）"
+          }
+        }
+      ],
+      "next": "trial_r2_rebut_cloning"
+    },
+    "trial_r2_rebut_cloning": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "choice",
+      "prompt": {
+        "en": "[ROUND 2A — REFUTE THE CLONING EXCUSE] Why couldn't anyone copy Miria's quantum identity key onto another phone?",
+        "zh": "【回合 2A — 击破“克隆密钥”诡辩】为什么任何人都不可能把米莉亚的量子身份密钥复制到另一部手机上？"
+      },
+      "choices": [
+        {
+          "id": "r2a_opt_nocloning",
+          "label": {
+            "en": "The No-Cloning Theorem: unknown quantum states physically cannot be copied without disturbing them!",
+            "zh": "量子不可克隆定理：物理定律禁止完美复制未知量子态，一读取就会破坏原态！"
+          },
+          "isCorrect": true,
+          "nextScene": "trial_r2_nocloning_hit"
+        },
+        {
+          "id": "r2a_opt_password",
+          "label": {
+            "en": "Because the Warden disabled the Bluetooth copy-paste menu on our phones.",
+            "zh": "因为典狱长把手机里的蓝牙复制粘贴菜单给禁用了。"
+          },
+          "isCorrect": false,
+          "feedback": {
+            "speaker": "anan",
+            "sprite": "defensive",
+            "text": {
+              "en": "A software restriction? Someone clever could bypass a menu lock! That doesn't prove it's impossible!",
+              "zh": "只是软件禁用？懂技术的人总有办法绕过菜单锁吧！这根本证明不了不可能复制！"
+            }
+          }
+        },
+        {
+          "id": "r2a_opt_soul",
+          "label": {
+            "en": "Because human souls are made of quantum particles and cannot be cloned.",
+            "zh": "因为人类的灵魂是由量子粒子构成的，所以无法克隆。"
+          },
+          "isCorrect": false,
+          "feedback": {
+            "speaker": "nanoka",
+            "sprite": "cold",
+            "text": {
+              "en": "Don't mix mysticism into physics, Ema. We're talking about the hardware quantum key inside the phone, not souls.",
+              "zh": "别把神秘学和物理混为一谈，艾玛。我们说的是手机里的硬件量子密钥，不是灵魂。"
+            }
+          }
+        }
+      ]
+    },
+    "trial_r2_nocloning_hit": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "unlockQuantumFiles": [
+        "qf_no_cloning"
+      ],
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Because of the No-Cloning Theorem! You can copy-paste a normal password all day, sure. But an unknown quantum state cannot be duplicated—not by any machine, not by any trick. To copy it you'd have to measure it first, and measuring it changes it!",
+            "zh": "因为【量子不可克隆定理】！普通密码当然可以随便复制粘贴，但未知的量子态在物理上绝对无法复制——不管什么机器、什么黑客手段都做不到。因为想复制就得先读取，一读取原态就被破坏了！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "[Witch Handbook Updated: Quantum File 'The No-Cloning Theorem' unlocked!]",
+            "zh": "【魔女图鉴已更新：解锁量子档案《量子不可克隆定理》！】"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Since nobody can clone Miria's Quantum ID onto another device, there's only one way an unrelated wiped phone ended up beside her body: the killer SWAPPED their own wiped phone for Miria's during the chaos!",
+            "zh": "既然谁都没办法把米莉亚的量子身份克隆到另一部手机上，那尸体旁出现别人的空白手机就只有一种解释——凶手趁着大家发现尸体混乱的时候，把提前清空的自己手机和米莉亚的手机【掉包】了！"
+          }
+        },
+        {
+          "speaker": "nanoka",
+          "sprite": "serious",
+          "text": {
+            "en": "When we entered the cell, An-an was the first one to throw herself right beside Miria's body.",
+            "zh": "刚才推开门时，第一个扑到米莉亚尸体旁边的人，就是安安。"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "panic",
+          "text": {
+            "en": "N-no!! I was crying! You have zero proof I'm holding Miria's phone!",
+            "zh": "不、不是！！我只是太难过了！你根本没有证据证明米莉亚的手机在我身上！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Actually, I can prove it right now in one second. If the phone in your pocket really has Miria's unclonable Quantum ID—and that fake scream ringtone—let's see what happens when I dial her!",
+            "zh": "其实我一秒钟就能证明。如果你口袋里那部手机真的带着米莉亚无法复制的量子 ID——还设着那段惨叫铃声——我只要现在拨打她的号码就知道了！"
+          }
+        }
+      ],
+      "next": "trial_r2_action_call"
+    },
+    "trial_r2_action_call": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "action_button",
+      "prompt": {
+        "en": "[ROUND 2B — DECISIVE PROOF] Dial Miria Saeki's unique Quantum ID right now!",
+        "zh": "【回合 2B — 决胜一击】立刻拨打佐伯米莉亚的唯一量子身份 ID！"
+      },
+      "buttonLabel": {
+        "en": "📞 Dial Miria Saeki's Q-ID",
+        "zh": "📞 拨打佐伯米莉亚的终端 ID"
+      },
+      "nextScene": "trial_r2_ring"
+    },
+    "trial_r2_ring": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "I pressed Call. For one breathless second, the courtroom was dead silent.",
+            "zh": "我按下了拨号键。审判庭陷入了令人窒息的一秒死寂。"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Then—straight from the pocket of An-an's cardigan—a tinny, agonizing recording of Miria's voice blasted into the hall: 'STOP! PLEASE, IT HURTS—!!'",
+            "zh": "紧接着——就在夏目安安的外套口袋里，骤然炸响了一段失真而凄厉的录音：“住手！求求你，好痛——！！”"
+          }
+        },
+        {
+          "speaker": "hanna",
+          "sprite": "shocked",
+          "text": {
+            "en": "Th-that's the exact scream I heard outside the door at 20:05!!",
+            "zh": "那、那就是我 20:05 在门外听到的惨叫声！！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "crying",
+          "text": {
+            "en": "Turn it off...!! Stop it...!! Please, turn it off...!!",
+            "zh": "关掉……！！别放了……！！求求你别放了……！！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "sad",
+          "text": {
+            "en": "I'm hanging up... An-an, why didn't you delete the recording after swapping phones?",
+            "zh": "我挂掉了……安安，掉包手机之后，你为什么没有把录音也删掉？"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "crying",
+          "text": {
+            "en": "...Because I couldn't bring myself to erase her voice... even after what I did...",
+            "zh": "……因为我下不了手……就算我做出了那种事，我还是没法亲手删掉她的声音……"
+          }
+        }
+      ],
+      "next": "trial_r3_warden_trap"
+    },
+    "trial_r3_warden_trap": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "warden",
+          "sprite": "amused",
+          "text": {
+            "en": "My, my! What a tearjerker~ Oh, wait just one tiny second before we vote! Since you love quantum physics so much, Ema, allow me to raise a scientific objection!",
+            "zh": "哎呀呀！真是感人肺腑呢～不过在投票前请稍等一下！既然艾玛你这么喜欢讲量子物理，那我也来提一个“科学异议”吧！"
+          }
+        },
+        {
+          "speaker": "warden",
+          "sprite": "smug",
+          "text": {
+            "en": "That Punishment Cell was a sealed, opaque box! Just like the famous 'Schrödinger's Cat', until Nanoka opened the door and OBSERVED inside at 20:15, wasn't Miria both dead AND alive in superposition? Doesn't that mean Nanoka's eyes collapsed her into being dead?!",
+            "zh": "那间惩罚室可是个封闭不透光的盒子哦！就像大名鼎鼎的“薛定谔的猫”一样，在奈叶香 20:15 推开门“观测”之前，里面的米莉亚难道不是处于“既死又活”的叠加态吗？这么说，真正把她看死的人，难道不是推门观测的奈叶香吗？！"
+          }
+        },
+        {
+          "speaker": "hanna",
+          "sprite": "shocked",
+          "text": {
+            "en": "H-huh?! Wait, is that actually how quantum physics works?!",
+            "zh": "欸——？！等等，量子物理真的是这么回事吗？！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "(Hold everything! That's one of the biggest pop-science myths out there! Don't let the Warden twist physics to blur who's responsible!)",
+            "zh": "（千万别上当！这是流行文化里最常见的伪科学误解！绝不能让典狱长歪曲物理来混淆真凶的责任！）"
+          }
+        }
+      ],
+      "next": "trial_r3_choice"
+    },
+    "trial_r3_choice": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "choice",
+      "prompt": {
+        "en": "[ROUND 3 — DEBUNK THE PSEUDOSCIENCE] Refute the Warden's 'Schrödinger's Cat' claim:",
+        "zh": "【回合 3 — 戳破伪科学诡辩】反驳典狱长关于“薛定谔的猫”的歪理："
+      },
+      "choices": [
+        {
+          "id": "r3_opt_cat_only",
+          "label": {
+            "en": "That's wrong because Miria is a human—Schrödinger's Cat only works on cats.",
+            "zh": "不对，因为米莉亚是人类——“薛定谔的猫”只对猫有效。"
+          },
+          "isCorrect": false,
+          "feedback": {
+            "speaker": "warden",
+            "sprite": "amused",
+            "text": {
+              "en": "Hoo-hoo, nice try! Physics doesn't care whether you're a cat or a human—it cares about size and interaction with the environment. Try again!",
+              "zh": "咕咕，想得美！物理定律才不在乎你是猫还是人呢——关键在于宏观尺度和环境相互作用。再想想吧！"
+            }
+          }
+        },
+        {
+          "id": "r3_opt_decoherence",
+          "label": {
+            "en": "Macroscopic bodies instantly lose superposition via decoherence, and 'observation' in physics means physical interaction—not human eyes!",
+            "zh": "宏观物体会因“退相干”瞬间失去叠加态，而且物理学里的“观测”是客观物理相互作用，不是人类睁眼看一眼！"
+          },
+          "isCorrect": true,
+          "nextScene": "trial_r3_resolved"
+        },
+        {
+          "id": "r3_opt_mind",
+          "label": {
+            "en": "No! I kept believing Miria was alive, so my conscious mind kept her in the 'alive' state!",
+            "zh": "才不是！我一直坚信米莉亚活着，所以我的主观意识维持了她的生命状态！"
+          },
+          "isCorrect": false,
+          "feedback": {
+            "speaker": "nanoka",
+            "sprite": "cold",
+            "text": {
+              "en": "Ema, stop. That's the exact same pseudoscience the Warden is using. Human thoughts and beliefs do not control physical reality.",
+              "zh": "打住，艾玛。你这说法跟典狱长用的是同一种伪科学。人类的主观想法和信念根本控制不了物理现实。"
+            }
+          }
+        }
+      ]
+    },
+    "trial_r3_resolved": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "unlockQuantumFiles": [
+        "qf_decoherence_cat"
+      ],
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Quit twisting pop science, Warden! Schrödinger actually invented that cat thought experiment to show how absurd it is to pretend everyday big objects stay in quantum superposition!",
+            "zh": "少拿伪科学忽悠人了，典狱长！薛定谔当年提出那只猫的思想实验，本来就是为了说明把微观叠加态生搬硬套到日常宏观物体上有多荒唐！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Inside that room, trillions of air molecules, light, and heat were constantly bumping into everything—causing instant decoherence. And in physics, 'measurement' just means physical interaction, NOT a person opening a door and looking! Miria's fate was decided by a real physical crime at 19:45, not by Nanoka's eyes!",
+            "zh": "在那间屋子里，数以亿计的空气分子、光线和热量时刻都在碰撞——宏观状态早就瞬间发生了“退相干”。而且物理学里的“观测”指的是客观的物理相互作用，绝不是人类推门看一眼！米莉亚的死，是由 19:45 那场真实的物理行凶决定的，不是奈叶香看死的！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "[Witch Handbook Updated: Quantum File 'Decoherence & The Schrödinger's Cat Myth' unlocked!]",
+            "zh": "【魔女图鉴已更新：解锁量子档案《退相干与“薛定谔的猫”误区》！】"
+          }
+        },
+        {
+          "speaker": "warden",
+          "sprite": "amused",
+          "text": {
+            "en": "Hoo-hoo... well said, Ema! No sneaking pseudoscience past this courtroom, huh? Very well—the debate is closed. The verdict is unanimous: An-an Natsume is the culprit.",
+            "zh": "咕咕……说得漂亮，艾玛！看来在这间法庭里没法拿伪科学蒙混过关呢。好吧——辩论结束。全票通过：真凶就是夏目安安。"
+          }
+        }
+      ],
+      "next": "epilogue_confession"
+    },
+    "epilogue_confession": {
+      "act": "epilogue",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "An-an sank to her knees beside her podium, clutching Miria's Q-Phone tightly against her chest.",
+            "zh": "安安无力地跪倒在证言台旁，把米莉亚的量子终端死死抱在胸口。"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "crying",
+          "text": {
+            "en": "...I didn't mean to kill her. I swear I didn't... I tricked a guard into handing me the key because I just wanted to see what you and Miria were plotting behind my back.",
+            "zh": "……我没想杀她的。我发誓我本来没想杀她……我骗看守拿到了钥匙，只是想看看你和米莉亚背着我到底在密谋什么。"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "crying",
+          "text": {
+            "en": "When I snuck in at 19:40 and tried to read your sealed message on her phone, that stupid red alarm went off... Miria woke up. She saw how terrified and angry I was—how much I resented you for trying to drag us out of the only safe place I've ever had...",
+            "zh": "19:40 我潜进去想偷看你发给她的密信，结果那台破机器突然响起了红色警报……米莉亚惊醒了。她看出我有多害怕、多愤怒——看出我有多恨你非要拖着大家离开我唯一觉得安全的地方……"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "crying",
+          "text": {
+            "en": "And then Miria started provoking me—saying it was ALL her idea, that she was the one ruining everything, telling me to hate her instead of you... I panicked, grabbed the knife next to the rack, and... I ruined everything...",
+            "zh": "然后米莉亚突然开始激怒我——说越狱全都是她一个人的主意，说毁掉这一切的人是她，让我要恨就恨她、别去恨你……我脑子一片空白，抓起架子旁的小刀……我把一切都毁了……"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "sad",
+          "text": {
+            "en": "Miria... she realized you were aiming your fear at me... so she pulled all of it onto herself to protect me...",
+            "zh": "米莉亚……她察觉到你的恨意冲着我来……所以故意把所有矛头都揽到自己身上，就是为了保护我……"
+          }
+        }
+      ],
+      "next": "epilogue_message"
+    },
+    "epilogue_message": {
+      "act": "epilogue",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "unlockEvidence": [
+        "ev_draft_msg"
+      ],
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "sad",
+          "text": {
+            "en": "An-an... you never actually got to read the message that triggered that 19:40 alarm. Here—look at my sent copy.",
+            "zh": "安安……你刚才其实根本没能读到那条触发 19:40 警报的密信吧。你看——这是我手机里的发件备份。"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "I turned my screen toward her. On it sat the short note I had typed at 19:30: 'Hang in there, Miria. We're not leaving anyone behind—and once we get out, let's make sure An-an has a quiet, safe home where she never has to be scared again.'",
+            "zh": "我把屏幕转向她。上面显示着我 19:30 亲手敲下的短短几行字：“撑住啊，米莉亚。我们绝不会丢下任何人——等逃出去以后，我们一起给安安找一个安静又安全的家，让她再也不用害怕了。”"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "crying",
+          "text": {
+            "en": "...No... you weren't going to leave me behind...? Miria... I'm sorry... I'm so sorry...!!",
+            "zh": "……怎么会……你们本来就没有打算丢下我吗……？米莉亚……对不起……真的对不起……！！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "The gears beneath the courtroom began to turn. Quantum laws had exposed every lie in the room—leaving behind only the quiet tragedy of fear, mistrust, and a kindness delivered too late.",
+            "zh": "审判庭地下的齿轮缓缓转动。量子物理的铁律揭穿了屋里的每一句谎言——最终留下的，唯有关于恐惧、猜忌，以及那份来得太迟的温柔的静默悲剧。"
+          }
+        }
+      ],
+      "next": "science_vs_fiction"
+    },
+    "science_vs_fiction": {
+      "act": "epilogue",
+      "bg": "black",
+      "type": "recap_card",
+      "title": {
+        "en": "Case Closed — Real Physics vs. Creative License",
+        "zh": "结案复盘 — 真实物理 vs. 戏剧设定"
+      },
+      "intro": {
+        "en": "Good science popularization should clearly separate real physics from storytelling shortcuts. Here is what in this mystery is real quantum information science—and what was simplified for the game:",
+        "zh": "好的科普应当坦诚区分“真实物理”与“戏剧简化”。以下是本案中严格符合量子信息科学的部分，以及为服务悬疑叙事所做的艺术加工："
+      },
+      "realScience": [
+        {
+          "concept": {
+            "en": "Measurement Disturbs Unknown States (BB84 / QKD)",
+            "zh": "测量即扰动（BB84 量子密钥分发原理）"
+          },
+          "detail": {
+            "en": "Real! In protocols like BB84, an eavesdropper who guesses the wrong polarization basis alters the photon's state, creating detectable errors when Alice and Bob compare a sample.",
+            "zh": "真实物理！在 BB84 等协议中，不知道编码基的窃听者只要猜错偏振方向，就会改变光子状态，并在收发双方抽样比对时留下可检测的错误率。"
+          }
+        },
+        {
+          "concept": {
+            "en": "The No-Cloning Theorem",
+            "zh": "量子不可克隆定理"
+          },
+          "detail": {
+            "en": "Real! Proven in 1982 (Wootters & Zurek; Dieks), the laws of quantum mechanics strictly forbid making an exact copy of an arbitrary unknown quantum state.",
+            "zh": "真实物理！1982 年由物理学家严格证明，量子力学的基本规律禁止完美复制任意未知的量子态。"
+          }
+        },
+        {
+          "concept": {
+            "en": "Decoherence & Debunking 'Consciousness Causes Collapse'",
+            "zh": "退相干与破除“人类意识导致坍缩”误区"
+          },
+          "detail": {
+            "en": "Real! Macroscopic objects decohere virtually instantaneously through environmental interactions. 'Observation' in physics means physical interaction, never human thoughts or eyeballs.",
+            "zh": "真实物理！宏观物体与环境的持续相互作用会使其瞬间退相干。物理学中的“观测”指的是客观物理相互作用，绝非人类意识或肉眼观看。"
+          }
+        }
+      ],
+      "creativeLicense": [
+        {
+          "item": {
+            "en": "Pocket-Sized 'Q-Phones'",
+            "zh": "掌上“量子终端（Q-Phone）”"
+          },
+          "detail": {
+            "en": "Artistic simplification. Today's quantum key distribution systems require optical fibers or line-of-sight laser/satellite links and specialized detectors—they can't yet fit inside an everyday smartphone.",
+            "zh": "艺术简化。现实中的量子密钥分发仍需专用光纤或视距激光/卫星链路与精密单光子探测器，目前尚未微型化到可以塞进日常智能手机里。"
+          }
+        },
+        {
+          "item": {
+            "en": "Instant 6-Photon Demo vs. Real Security",
+            "zh": "6 光子小实验 vs. 现实加密规模"
+          },
+          "detail": {
+            "en": "In our mini-game you test 6 photons so it takes 30 seconds. Real QKD exchanges thousands to millions of photons so the probability of an eavesdropper getting lucky is practically zero.",
+            "zh": "小游戏为了控制在 30 秒内只模拟了 6 个光子。现实中的 QKD 协议会传输成千上万个光子，使窃听者靠运气蒙混过关的概率趋近于零。"
+          }
+        }
+      ],
+      "next": null
+    }
+  }
+}

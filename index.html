@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d101a">
+    <title>Visual Novel</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main id="stage" class="stage" data-screen="loading">
+        <div id="backdrop" class="backdrop" aria-hidden="true">
+            <img id="background-image" alt="" hidden>
+        </div>
+
+        <section id="loading-screen" class="loading-screen">
+            <p id="loading-label" role="status">Loading…</p>
+            <div id="load-error" class="load-error" hidden>
+                <h1 id="load-error-title"></h1>
+                <p id="load-error-detail"></p>
+                <code id="server-command">python3 -m http.server 8000</code>
+                <p id="server-address"></p>
+            </div>
+        </section>
+
+        <section id="title-screen" class="title-screen" aria-labelledby="case-title" hidden>
+            <div class="title-orbit" aria-hidden="true"><span></span><i></i></div>
+            <div class="title-content">
+                <div class="language-control" data-language-control role="group">
+                    <button type="button" data-lang="en">EN</button>
+                    <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+                </div>
+                <h1 id="case-title"></h1>
+                <p id="case-subtitle" class="case-subtitle"></p>
+                <div class="button-row title-actions">
+                    <button type="button" id="start-case" class="button primary"></button>
+                    <button type="button" id="continue-case" class="button secondary" hidden></button>
+                </div>
+                <p id="case-credits" class="case-credits"></p>
+            </div>
+        </section>
+
+        <section id="game-screen" class="game-screen" hidden>
+            <header class="hud">
+                <div class="scene-heading">
+                    <span id="act-label" class="act-label"></span>
+                    <span id="location-label" class="location-label"></span>
+                </div>
+                <div class="hud-controls">
+                    <div class="language-control" data-language-control role="group">
+                        <button type="button" data-lang="en">EN</button>
+                        <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+                    </div>
+                    <button type="button" id="backlog-button" class="hud-button" aria-haspopup="dialog"></button>
+                    <button type="button" id="sound-button" class="hud-button"></button>
+                    <button type="button" id="handbook-button" class="hud-button handbook-button" aria-haspopup="dialog">
+                        <span id="handbook-label"></span>
+                        <span id="handbook-unread" class="unread-badge" aria-hidden="true" hidden></span>
+                    </button>
+                    <button type="button" id="restart-case" class="hud-button" aria-haspopup="dialog"></button>
+                </div>
+            </header>
+
+            <div id="playfield" class="playfield" tabindex="-1">
+                <div id="toast" class="toast" role="status" hidden></div>
+                <div id="portrait" class="portrait" hidden>
+                    <img id="sprite-image" alt="" hidden>
+                    <div id="portrait-placeholder" class="portrait-placeholder">
+                        <div id="portrait-initials" class="portrait-initials" aria-hidden="true"></div>
+                        <p id="portrait-role" class="portrait-role"></p>
+                        <span id="portrait-expression" class="portrait-expression"></span>
+                    </div>
+                </div>
+                <section id="scene-panel" class="scene-panel" tabindex="-1" hidden></section>
+                <section id="dialogue-card" class="dialogue-card" hidden>
+                    <div id="speaker-plate" class="speaker-plate" hidden></div>
+                    <p id="line-text" class="line-text" aria-hidden="true"></p>
+                    <p id="line-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+                    <button id="advance-line" class="advance-line" type="button">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="overlay" class="overlay" aria-labelledby="overlay-title">
+        <div class="overlay-frame">
+            <header class="overlay-header">
+                <h2 id="overlay-title"></h2>
+                <div class="overlay-controls">
+                    <div class="language-control" data-language-control role="group">
+                        <button type="button" data-lang="en">EN</button>
+                        <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+                    </div>
+                    <button id="close-overlay" type="button" class="hud-button" autofocus></button>
+                </div>
+            </header>
+            <div id="overlay-body" class="overlay-body"></div>
+        </div>
+    </dialog>
+</body>
+</html>
