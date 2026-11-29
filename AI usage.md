@@ -70,3 +70,57 @@ Build a complete, playable, data-driven visual novel web demo in vanilla HTML, C
 - Keep code modular, clean, and well-commented (`index.html`, `style.css`, `app.js`).
 - Add a concise `README.md` explaining how to run locally, where to drop optional custom images under `assets/bg/` and `assets/sprites/`, and noting that `story.json` drives all dialogue and logic.
 - Verify that every scene from `prologue_01` through `science_vs_fiction` is reachable with zero console errors.
+
+---
+
+Commit [`4206e33`](https://github.com/VivoWalker/CCST-9077-final-project/commit/4206e3395486dfbf9ca7e45c273c48128456f247) was created with AI assistance.
+
+## Prompt
+
+I have already replaced `story.json` in this repo with v2.0.0. Please inspect the existing `index.html`, `style.css`, `app.js`, and the updated `story.json`, then incrementally upgrade the engine to support the new v2.0.0 schema WITHOUT breaking any existing features (`dialogue`, `investigation_hub`, `minigame`, `choice`, `action_button`, `recap_card`, live `EN / 中文` toggle, Witch Handbook, backlog, and Web Audio SFX).
+
+### What Changed in `story.json` (v2.0.0)
+1. **New Scene Type: `"cross_examination"`**
+   Used in `trial_ce1_timeline`, `trial_ce2_cloning`, and `trial_ce3_warden_cat`. (Note: `"choice"` is still used in `trial_r1_scream_deduction`, so keep `"choice"` intact.)
+2. **New Assets / Keys**
+   - `backgrounds` now includes `"storage"`.
+   - `characters.miria.sprites` now includes `"worried"`.
+   - Some old trial scene IDs from v1.0.0 were replaced.
+
+### Required Engine Updates
+
+#### 1. Save-State Safety (`localStorage`)
+- Store `story.meta.version` alongside saved progress.
+- If an older v1 save exists or the saved `sceneId` no longer exists in `story.scenes`, discard the stale save cleanly instead of crashing on load.
+
+#### 2. Implement `"cross_examination"` Scene Type
+Read these exact fields from `story.json`:
+- `title` (`{en, zh}`), `instruction` (`{en, zh}`)
+- `statements`: array of 4 items, each with:
+  - `id`, `speaker`, `sprite`, `text` (`{en, zh}`)
+  - `pressFeedback`: `{speaker, sprite, text}`
+  - `isContradiction` (`boolean`)
+  - `wrongObjectionFeedback`: `{speaker, sprite, text}` (present when `isContradiction` is `false`)
+- `resolutionType`: `"present_handbook"` OR `"rebuttal_choice"`
+  - For `"present_handbook"`: `presentPrompt`, `acceptedItemIds` (array of valid IDs from `handbook.evidence` or `handbook.quantumFiles`), `wrongEvidenceFeedback` (`{speaker, sprite, text}`).
+  - For `"rebuttal_choice"`: `rebuttalPrompt`, `rebuttalChoices` (array of `{id, label, isCorrect, feedback?}`).
+- `nextScene`: target scene ID on success.
+
+**Gameplay & UI Behavior:**
+- **Testimony Stage**: Display a distinct courtroom banner (`title` + `instruction`), clickable statement indicator pills (`1`–`4`) with `< Prev` / `Next >` buttons (plus Left/Right arrow key support), and render the current statement's speaker sprite, nameplate, and text in the main VN stage.
+- **Action Controls on Each Statement**:
+  - **`Press` / `追问`**: Show `statement.pressFeedback` (temporarily displaying that speaker/sprite/text in the dialogue box or an overlay panel) with a `Back to Testimony` / `返回证词` button. Do not advance the scene.
+  - **`Object!` / `指出矛盾`**:
+    - If `statement.isContradiction === false`: trigger a brief screen shake + error SFX, show `statement.wrongObjectionFeedback`, and let the player return to the testimony statements to try another one.
+    - If `statement.isContradiction === true`:
+      - If `resolutionType === "present_handbook"`: open a focused **"Present Evidence / Quantum File"** modal showing `presentPrompt` and two tabs for the player's currently unlocked **Case Evidence** and **Quantum Files** (plus a `Cancel / Back` button).
+        - Clicking an item in `acceptedItemIds`: close modal, trigger a dramatic `"OBJECTION! / 异议成立！"` animated banner + impact SFX, then jump to `nextScene`.
+        - Clicking any other item: show `wrongEvidenceFeedback` and let the player pick again.
+      - If `resolutionType === "rebuttal_choice"`: show `rebuttalPrompt` and buttons for `rebuttalChoices` (plus a `Cancel / Back` button).
+        - Clicking `isCorrect === true`: trigger the `"OBJECTION! / 异议成立！"` banner + impact SFX, then jump to `nextScene`.
+        - Clicking a wrong choice: show that choice's `feedback`, mark it tried, and let the player retry.
+
+#### 3. Live Bilingual Sync & Verification
+- Ensure switching `EN / 中文` updates all active `cross_examination` UI elements immediately (banner, current statement, press feedback, present modal, rebuttal choices) without losing the player's position.
+- Update `README.md` if needed to mention the new `storage` background and `miria_worried` sprite asset paths.
+- Run a quick sanity check verifying all scenes from `prologue_01` through `science_vs_fiction` resolve cleanly with zero console errors.
