@@ -9,3 +9,5 @@ python3 -m http.server 8000
 Open [localhost:8000](http://localhost:8000/). On Windows, `python -m http.server 8000` works if Python is installed as `python`. Click the dialogue or press Space or Enter to play. Progress and preferences are saved in the browser.
 
 `story.json` drives the dialogue, scene routes, BB84 simulation, and Witch Handbook. Optional art goes in `assets/bg/` and `assets/sprites/` using the filenames listed in that file. The demo uses an atmospheric backdrop and portrait cards whenever images are unavailable.
+
+In a cross-examination, use Left or Right to switch statements, Press to ask for details, and Object! to present an unlocked Handbook item or choose a rebuttal. The workshop background uses `assets/bg/storage.jpg` and Miria's worried sprite uses `assets/sprites/miria_worried.png`.

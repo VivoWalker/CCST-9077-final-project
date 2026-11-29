@@ -434,6 +434,75 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
 .playfield[data-type="choice"] .portrait-initials { width: clamp(35px, 4vw, 53px); font-size: 1.2rem; }
 .playfield[data-type="choice"][data-has-portrait="true"] .scene-card { margin-left: 0; width: min(82%, 62rem); }
 
+.examination-card {
+    border-top: 3px solid #e791ad;
+    background: linear-gradient(115deg, #342035f5, #171824f7 65%);
+}
+.examination-card h2 { color: #ffe2ed; }
+.examination-card > p { max-width: 66ch; }
+.testimony-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 20px 14px;
+}
+.statement-indicators { display: flex; gap: 5px; }
+.statement-pill {
+    min-width: 40px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+.statement-pill[aria-pressed="true"] {
+    color: #ffe7f1;
+    border-color: #e997b8;
+    background: #663049;
+}
+.testimony-actions { margin-top: 14px; }
+.rebuttal-prompt { margin-top: 20px; color: var(--ice); font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.examination-card .choices { margin-block: 12px; }
+.playfield[data-type="cross_examination"] .dialogue-card { min-height: 100px; }
+.playfield[data-type="cross_examination"] .portrait {
+    top: clamp(32px, 8dvh, 90px);
+    right: 5%;
+    bottom: auto;
+    width: min(16%, 10rem);
+    height: min(42%, 12rem);
+}
+.playfield[data-type="cross_examination"] .portrait-initials { width: clamp(34px, 5vw, 68px); }
+.playfield[data-type="cross_examination"][data-has-portrait="true"] .examination-card {
+    width: min(79%, 62rem);
+    margin-inline-start: 0;
+}
+
+.objection-banner {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    background: #0a0c146f;
+    pointer-events: none;
+}
+.objection-banner span {
+    max-width: 90%;
+    padding: .23em .52em;
+    color: #fff4f7;
+    background: #a23155;
+    border: 2px solid #f9a6c4;
+    box-shadow: 0 0 42px #f574a666;
+    font: 700 clamp(2rem, 7vw, 6.5rem) / 1 var(--serif);
+    text-align: center;
+    text-shadow: 0 3px 13px #421523;
+    transform: rotate(-5deg);
+    animation: objection-impact .38s cubic-bezier(.2, .65, .25, 1) both;
+}
+@keyframes objection-impact {
+    0% { opacity: 0; transform: scale(1.38) rotate(-9deg); }
+    52% { opacity: 1; transform: scale(.96) rotate(-4deg); }
+}
+
 .toast {
     z-index: 5;
     flex: none;
@@ -596,6 +665,33 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
 .lecture-badge, .new-label { margin-inline-start: 8px; font-size: .72rem; white-space: nowrap; }
 .lecture-badge { color: var(--ice); }
 .new-label { color: #ffc0d6; }
+.presentation-prompt { margin-bottom: 14px; color: var(--paper); }
+.present-item { text-align: left; }
+.presentation-feedback {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 12px;
+    border-inline-start: 3px solid #e994ae;
+    background: #352338;
+}
+.presentation-feedback p { margin-top: 3px; color: var(--paper); }
+.presentation-feedback strong { color: #ffd3e4; font-size: .86rem; }
+.presentation-avatar {
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--speaker-color);
+    border-radius: 50%;
+    background: #242235;
+    color: var(--speaker-color);
+    font-family: var(--serif);
+}
+.presentation-avatar img { width: 100%; height: 100%; object-fit: contain; }
+.presentation-actions { margin-top: 14px; }
 .backlog-list { list-style: none; padding: 0; margin: 0; }
 .backlog-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .backlog-list li:first-child { padding-top: 0; }
@@ -628,6 +724,15 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     .playfield[data-type="choice"] .portrait-role { font-size: .63rem; }
     .playfield[data-type="choice"] .portrait-expression { font-size: .60rem; }
     .playfield[data-type="choice"][data-has-portrait="true"] .scene-card { width: 80%; }
+    .playfield[data-type="cross_examination"] .portrait { right: 2%; width: 18%; }
+    .playfield[data-type="cross_examination"] .portrait-placeholder { padding: 8px 3px; gap: 4px; }
+    .playfield[data-type="cross_examination"] .portrait-initials { font-size: 1rem; }
+    .playfield[data-type="cross_examination"] .portrait-role,
+    .playfield[data-type="cross_examination"] .portrait-expression { font-size: .66rem; }
+    .testimony-navigation { gap: 5px; margin-block: 14px 10px; }
+    .testimony-navigation .button { min-height: 35px; padding-inline: 6px; font-size: .75rem; }
+    .statement-indicators { gap: 3px; }
+    .statement-pill { min-width: 28px; }
     .photon-table { font-size: .76rem; }
     .photon-table th, .photon-table td { padding-inline: 4px; }
     .photon-table thead th:first-child { width: 16%; }

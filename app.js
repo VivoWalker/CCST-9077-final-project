@@ -53,6 +53,14 @@
         proceed: ["Proceed to Witch Trial", "进入魔女审判"],
         tried: ["Tried", "已尝试"],
         correct: ["Correct", "正确"],
+        statement: ["Statement", "证词"],
+        previousStatement: ["‹ Prev", "‹ 上一句"],
+        nextStatement: ["Next ›", "下一句 ›"],
+        press: ["Press", "追问"],
+        object: ["Object!", "指出矛盾"],
+        backToTestimony: ["Back to Testimony", "返回证词"],
+        present: ["Present Evidence / Quantum File", "出示证物 / 量子档案"],
+        objectionSustained: ["OBJECTION!", "异议成立！"],
         ringing: ["Ringing…", "正在呼叫…"],
         realScience: ["Real Science", "真实科学"],
         creativeLicense: ["Creative License", "戏剧设定"],
@@ -104,6 +112,7 @@
     const scenePanel = byId("scene-panel");
     const dialogueCard = byId("dialogue-card");
     const lineText = byId("line-text");
+    const objectionBanner = byId("objection-banner");
     const backdrop = byId("backdrop");
     const portrait = byId("portrait");
     const overlay = byId("overlay");
@@ -188,17 +197,41 @@
     }
 
     function loadProgress() {
-        const saved = readStorage(saveKey());
+        const key = saveKey();
+        const saved = readStorage(key);
         const state = saved?.progress;
-        const scene = story.scenes[state?.sceneId];
-        if (saved?.schema !== saveSchema || saved.storyVersion !== story.meta.version || !scene) return null;
-        if (!Number.isInteger(state.lineIndex) || state.lineIndex < 0 ||
-            (scene.type === "dialogue" && state.lineIndex >= scene.lines.length) ||
-            !Array.isArray(state.flags) || !Array.isArray(state.history) || !Array.isArray(state.tried) ||
-            !state.samples || typeof state.samples !== "object") return null;
-        if (Object.keys(handbookSections).some((type) =>
-            !Array.isArray(state.unlocked?.[type]) || !Array.isArray(state.unread?.[type]))) return null;
+        const scene = typeof state?.sceneId === "string" && Object.hasOwn(story.scenes, state.sceneId)
+            ? story.scenes[state.sceneId] : null;
+        const valid = saved?.schema === saveSchema && saved.storyVersion === story.meta.version && scene &&
+            Number.isInteger(state.lineIndex) && state.lineIndex >= 0 &&
+            (scene.type !== "dialogue" || state.lineIndex < scene.lines.length) &&
+            Array.isArray(state.flags) && Array.isArray(state.history) && Array.isArray(state.tried) &&
+            state.samples && typeof state.samples === "object" &&
+            Object.keys(handbookSections).every((type) =>
+                Array.isArray(state.unlocked?.[type]) && Array.isArray(state.unread?.[type]));
+        if (!valid) {
+            try {
+                localStorage.removeItem(key);
+            } catch {
+                // Storage may be disabled. The title screen still works.
+            }
+            return null;
+        }
+        if (scene.type === "cross_examination") {
+            const exam = state.examination;
+            const resolutionMode = scene.resolutionType === "present_handbook" ? "present" : "rebuttal";
+            if (!Number.isInteger(exam?.index) || exam.index < 0 || exam.index >= scene.statements.length ||
+                !["testimony", resolutionMode].includes(exam.mode) ||
+                !Object.hasOwn(handbookSections, exam.section) || !Array.isArray(exam.tried)) {
+                // A v2 save written by the old engine can resume at the first statement.
+                state.examination = firstExamination();
+            }
+        }
         return state;
+    }
+
+    function firstExamination() {
+        return { index: 0, mode: "testimony", section: "evidence", feedback: null, tried: [] };
     }
 
     function firstProgress() {
@@ -247,8 +280,10 @@
         progress.tried = [];
         progress.feedback = null;
         progress.samples = {};
+        progress.examination = scene.type === "cross_examination" ? firstExamination() : null;
         const updated = applySceneEffects(scene);
         if (scene.type === "dialogue" && scene.lines.length) recordLine({ lineIndex: 0 });
+        if (progress.examination) recordExaminationLine(scene, "statement");
         saveProgress();
         renderGame({ animate: true, resetScroll: true });
         if (!overlay.open) playfield.focus({ preventScroll: true });
@@ -590,24 +625,189 @@
         playfield.focus({ preventScroll: true });
     }
 
-    function renderChoice(scene) {
-        const card = sceneCard(storyText(scene.prompt));
+    function renderOptions(options, select, tried) {
         const choices = node("div", "choices");
-        for (const option of scene.choices) {
-            const control = button("", "button secondary choice-option", () => choose(option));
+        for (const option of options) {
+            const control = button("", "button secondary choice-option", () => select(option));
             control.dataset.choice = option.id;
             control.disabled = Boolean(pendingTransition);
             control.append(node("span", "", storyText(option.label)));
             if (pendingTransition?.optionId === option.id) {
                 control.classList.add("is-correct");
                 control.append(node("span", "option-status", "✓ " + t("correct")));
-            } else if (progress.tried.includes(option.id)) {
+            } else if (tried.includes(option.id)) {
                 control.classList.add("is-tried");
                 control.append(node("span", "option-status", t("tried")));
             }
             choices.append(control);
         }
-        card.append(choices);
+        return choices;
+    }
+
+    function renderChoice(scene) {
+        const card = sceneCard(storyText(scene.prompt));
+        card.append(renderOptions(scene.choices, choose, progress.tried));
+        return card;
+    }
+
+    function examinationLine(scene, reference) {
+        const statement = scene.statements.find((item) => item.id === reference.statementId);
+        switch (reference.examinationKind) {
+            case "press": return statement?.pressFeedback;
+            case "objection": return statement?.wrongObjectionFeedback;
+            case "evidence": return scene.wrongEvidenceFeedback;
+            case "rebuttal": return scene.rebuttalChoices?.find((item) => item.id === reference.choiceId)?.feedback;
+            default: return statement;
+        }
+    }
+
+    function recordExaminationLine(scene, kind, choiceId) {
+        const statement = scene.statements[progress.examination.index];
+        if (statement) recordLine({ examinationKind: kind, statementId: statement.id, choiceId });
+    }
+
+    function currentExaminationLine(scene) {
+        const { index, feedback } = progress.examination;
+        const statement = scene.statements[index];
+        if (!feedback || feedback.kind === "evidence") return statement;
+        return examinationLine(scene, {
+            examinationKind: feedback.kind, statementId: statement?.id, choiceId: feedback.choiceId,
+        }) ?? statement;
+    }
+
+    function updateExamination(animate = false) {
+        saveProgress();
+        renderGame({ animate });
+        playfield.focus({ preventScroll: true });
+    }
+
+    function selectStatement(index) {
+        const scene = currentScene();
+        const exam = progress.examination;
+        if (pendingTransition || exam.mode !== "testimony" || exam.feedback ||
+            index === exam.index || index < 0 || index >= scene.statements.length) return;
+        playSound("click");
+        exam.index = index;
+        recordExaminationLine(scene, "statement");
+        updateExamination(true);
+    }
+
+    function returnToTestimony() {
+        const exam = progress.examination;
+        exam.mode = "testimony";
+        exam.feedback = null;
+        if (overlay.open && overlayMode === "present") overlay.close();
+        playSound("click");
+        updateExamination();
+    }
+
+    function showExaminationFeedback(scene, kind, choiceId) {
+        progress.examination.feedback = { kind, choiceId };
+        recordExaminationLine(scene, kind, choiceId);
+        if (kind === "evidence") {
+            saveProgress();
+            renderOverlay();
+            byId("present-feedback")?.focus();
+        } else {
+            updateExamination(true);
+        }
+    }
+
+    function objectToStatement(scene) {
+        const exam = progress.examination;
+        if (pendingTransition || exam.mode !== "testimony" || exam.feedback) return;
+        const statement = scene.statements[exam.index];
+        if (!statement.isContradiction) {
+            playSound("error");
+            showExaminationFeedback(scene, "objection");
+            if (!reducedMotion.matches) {
+                playfield.animate([
+                    { transform: "translateX(0)" },
+                    { transform: "translateX(-7px)" },
+                    { transform: "translateX(7px)" },
+                    { transform: "translateX(-4px)" },
+                    { transform: "translateX(0)" },
+                ], { duration: 260 });
+            }
+        } else if (scene.resolutionType === "present_handbook") {
+            exam.mode = "present";
+            updateExamination();
+            openOverlay("present");
+        } else {
+            exam.mode = "rebuttal";
+            playSound("click");
+            updateExamination();
+        }
+    }
+
+    function resolveObjection(scene) {
+        if (pendingTransition) return;
+        const exam = progress.examination;
+        exam.mode = "testimony";
+        exam.feedback = null;
+        if (overlay.open && overlayMode === "present") overlay.close();
+        playSound("impact");
+        transitionAfter(scene.nextScene, { kind: "objection" }, 850);
+    }
+
+    function answerRebuttal(scene, option) {
+        if (pendingTransition) return;
+        if (option.isCorrect) {
+            resolveObjection(scene);
+            return;
+        }
+        playSound("error");
+        const tried = progress.examination.tried;
+        if (!tried.includes(option.id)) tried.push(option.id);
+        showExaminationFeedback(scene, "rebuttal", option.id);
+    }
+
+    function renderTestimonyNavigation(scene, exam, blocked) {
+        const controls = node("div", "testimony-navigation");
+        const previous = button(t("previousStatement"), "button secondary", () => selectStatement(exam.index - 1), "cross-prev");
+        const next = button(t("nextStatement"), "button secondary", () => selectStatement(exam.index + 1), "cross-next");
+        previous.disabled = blocked || exam.index === 0;
+        next.disabled = blocked || exam.index === scene.statements.length - 1;
+        const indicators = node("div", "statement-indicators");
+        indicators.setAttribute("role", "group");
+        indicators.setAttribute("aria-label", t("statement"));
+        scene.statements.forEach((statement, index) => {
+            const control = button(String(index + 1), "button statement-pill", () => selectStatement(index));
+            control.dataset.statement = statement.id;
+            control.setAttribute("aria-label", t("statement") + " " + (index + 1));
+            control.setAttribute("aria-pressed", String(index === exam.index));
+            control.disabled = blocked;
+            indicators.append(control);
+        });
+        controls.append(previous, indicators, next);
+        return controls;
+    }
+
+    function renderExamination(scene) {
+        const exam = progress.examination;
+        const card = sceneCard(storyText(scene.title), "examination-card");
+        card.append(node("p", "", storyText(scene.instruction)));
+        const actions = node("div", "button-row testimony-actions");
+        if (exam.mode === "rebuttal") {
+            card.append(node("h3", "rebuttal-prompt", storyText(scene.rebuttalPrompt)),
+                renderOptions(scene.rebuttalChoices, (option) => answerRebuttal(scene, option), exam.tried));
+        } else {
+            const blocked = exam.mode !== "testimony" || Boolean(exam.feedback) || Boolean(pendingTransition);
+            card.append(renderTestimonyNavigation(scene, exam, blocked));
+            if (!exam.feedback) {
+                const press = button(t("press"), "button secondary", () => {
+                    playSound("click");
+                    showExaminationFeedback(scene, "press");
+                }, "cross-press");
+                const object = button(t("object"), "button primary", () => objectToStatement(scene), "cross-object");
+                press.disabled = object.disabled = blocked;
+                actions.append(press, object);
+            }
+        }
+        if (exam.mode === "rebuttal" || (exam.mode === "testimony" && exam.feedback)) {
+            actions.append(button(t("backToTestimony"), "button secondary", returnToTestimony, "cross-back"));
+        }
+        card.append(actions);
         return card;
     }
 
@@ -823,6 +1023,7 @@
         investigation_hub: renderHub,
         minigame: renderMinigame,
         choice: renderChoice,
+        cross_examination: renderExamination,
         action_button: renderAction,
         recap_card: renderRecap,
     };
@@ -839,10 +1040,14 @@
         playfield.dataset.type = scene.type;
         renderHud(scene);
         renderBackground(scene.bg);
+        objectionBanner.hidden = pendingTransition?.kind !== "objection";
+        if (!objectionBanner.hidden) objectionBanner.firstElementChild.textContent = t("objectionSustained");
 
         const scroll = resetScroll ? 0 : scenePanel.scrollTop;
         scenePanel.hidden = scene.type === "dialogue";
-        const line = scene.type === "dialogue" ? scene.lines[progress.lineIndex] : feedbackLine(scene, progress.feedback);
+        let line = feedbackLine(scene, progress.feedback);
+        if (scene.type === "dialogue") line = scene.lines[progress.lineIndex];
+        if (scene.type === "cross_examination") line = currentExaminationLine(scene);
         displayLine(line, animate);
         if (!scenePanel.hidden) {
             const renderer = sceneRenderers[scene.type];
@@ -853,21 +1058,26 @@
         }
     }
 
-    function renderHandbook() {
-        const body = node("div");
+    function renderHandbookTabs(active, select, showUnread = false) {
         const tabs = node("div", "handbook-tabs");
         for (const section of Object.keys(handbookSections)) {
-            const count = progress.unread[section].length;
+            const count = showUnread ? progress.unread[section].length : 0;
             const tab = button(t(section) + (count ? " (" + count + ")" : ""), "button secondary", () => {
                 playSound("click");
-                handbookTab = section;
+                select(section);
                 renderOverlay();
                 overlayBody.querySelector('[data-handbook-tab="' + section + '"]')?.focus();
             });
             tab.dataset.handbookTab = section;
-            tab.setAttribute("aria-pressed", String(handbookTab === section));
+            tab.setAttribute("aria-pressed", String(active === section));
             tabs.append(tab);
         }
+        return tabs;
+    }
+
+    function renderHandbook() {
+        const body = node("div");
+        const tabs = renderHandbookTabs(handbookTab, (section) => { handbookTab = section; }, true);
         const list = node("div", "handbook-items");
         for (const [id, entry] of Object.entries(handbookEntries(handbookTab))) {
             if (!progress.unlocked[handbookTab].includes(id)) continue;
@@ -908,12 +1118,74 @@
         return body;
     }
 
+    function renderPresentationFeedback(line) {
+        const feedback = node("article", "presentation-feedback");
+        feedback.id = "present-feedback";
+        feedback.tabIndex = -1;
+        feedback.setAttribute("role", "status");
+        const character = story.characters?.[line.speaker];
+        const name = storyText(character?.name);
+        const text = node("div");
+        if (name) {
+            const avatar = node("div", "presentation-avatar");
+            avatar.setAttribute("aria-hidden", "true");
+            const image = node("img");
+            image.alt = "";
+            image.hidden = true;
+            const initialsLabel = node("span", "", initials(name));
+            avatar.style.setProperty("--speaker-color", color(character.color, "#9bdce4"));
+            avatar.append(image, initialsLabel);
+            setImage(image, character.sprites?.[line.sprite], (visible) => { initialsLabel.hidden = visible; });
+            feedback.append(avatar);
+            text.append(node("strong", "", name));
+        }
+        const dialogue = node("p", "", storyText(line.text));
+        dialogue.id = "present-feedback-text";
+        text.append(dialogue);
+        feedback.append(text);
+        return feedback;
+    }
+
+    function renderPresentation() {
+        const scene = currentScene();
+        const exam = progress.examination;
+        const body = node("div", "presentation");
+        body.append(node("p", "presentation-prompt", storyText(scene.presentPrompt)));
+        if (exam.feedback?.kind === "evidence" && scene.wrongEvidenceFeedback) {
+            body.append(renderPresentationFeedback(scene.wrongEvidenceFeedback));
+        }
+        body.append(renderHandbookTabs(exam.section, (section) => {
+            exam.section = section;
+            saveProgress();
+        }));
+        const records = node("div", "handbook-items");
+        for (const [id, entry] of Object.entries(handbookEntries(exam.section))) {
+            if (!progress.unlocked[exam.section].includes(id)) continue;
+            const control = button(storyText(entry.title), "button secondary present-item", () => {
+                if (scene.acceptedItemIds.includes(id)) resolveObjection(scene);
+                else {
+                    playSound("error");
+                    showExaminationFeedback(scene, "evidence");
+                }
+            });
+            control.dataset.presentItem = id;
+            if (entry.lectureRef) control.append(node("span", "lecture-badge", storyText(entry.lectureRef)));
+            records.append(control);
+        }
+        if (!records.children.length) records.append(node("p", "", t("handbookEmpty")));
+        const actions = node("div", "button-row presentation-actions");
+        actions.append(button(t("backToTestimony"), "button secondary", returnToTestimony, "present-cancel"));
+        body.append(records, actions);
+        return body;
+    }
+
     function renderBacklog() {
         const list = node("ol", "backlog-list");
         // Keeping references rather than copies makes the full backlog switch languages too.
         for (const reference of progress.history) {
             const scene = story.scenes[reference.sceneId];
-            const line = reference.choiceId ? feedbackLine(scene, reference.choiceId) : scene?.lines?.[reference.lineIndex];
+            let line = reference.choiceId ? feedbackLine(scene, reference.choiceId) : scene?.lines?.[reference.lineIndex];
+            if (reference.examinationKind && scene?.type === "cross_examination") line = examinationLine(scene, reference);
             if (!line) continue;
             const speaker = story.characters?.[line.speaker];
             const item = node("li");
@@ -941,12 +1213,17 @@
         return body;
     }
 
+    const overlayRenderers = {
+        handbook: renderHandbook,
+        backlog: renderBacklog,
+        restart: renderRestart,
+        present: renderPresentation,
+    };
+
     function renderOverlay() {
         byId("overlay-title").textContent = t(overlayMode);
         const scroll = overlayBody.scrollTop;
-        const content = overlayMode === "handbook" ? renderHandbook()
-            : overlayMode === "backlog" ? renderBacklog() : renderRestart();
-        overlayBody.replaceChildren(content);
+        overlayBody.replaceChildren(overlayRenderers[overlayMode]());
         overlayBody.scrollTop = scroll;
     }
 
@@ -963,6 +1240,7 @@
     // Each tone has an offset, duration, starting/ending pitch, wave shape, and gain.
     const sounds = {
         click: [[0, .045, 590, 280, "triangle", .035]],
+        error: [[0, .14, 190, 93, "square", .038], [.065, .13, 123, 64, "triangle", .04]],
         alarm: [
             [0, .19, 235, 180, "sawtooth", .06],
             [.25, .19, 235, 180, "sawtooth", .06],
@@ -1071,9 +1349,13 @@
             renderTitle();
             return;
         }
-        playSound("click");
         renderGame({ resetScroll: true });
-        playfield.focus({ preventScroll: true });
+        if (currentScene().type === "cross_examination" && progress.examination.mode === "present") {
+            openOverlay("present");
+        } else {
+            playSound("click");
+            playfield.focus({ preventScroll: true });
+        }
     });
     byId("backlog-button").addEventListener("click", () => openOverlay("backlog"));
     byId("handbook-button").addEventListener("click", () => openOverlay("handbook"));
@@ -1089,11 +1371,27 @@
     overlay.addEventListener("click", (event) => {
         if (event.target === overlay) overlay.close();
     });
+    overlay.addEventListener("close", () => {
+        if (overlay.open) return;
+        const closed = overlayMode;
+        overlayMode = null;
+        if (closed === "present" && progress.examination?.mode === "present") returnToTestimony();
+    });
     dialogueCard.addEventListener("click", advance);
     document.addEventListener("keydown", (event) => {
-        if (event.defaultPrevented || overlay.open || dialogueCard.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.defaultPrevented || overlay.open || event.altKey || event.ctrlKey || event.metaKey) return;
+        const scene = currentScene();
+        if (scene?.type === "cross_examination" && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+            const exam = progress.examination;
+            if (exam.mode === "testimony" && !exam.feedback && !pendingTransition) {
+                event.preventDefault();
+                if (!event.repeat) selectStatement(exam.index + (event.key === "ArrowLeft" ? -1 : 1));
+            }
+            return;
+        }
+        if (dialogueCard.hidden) return;
         if (![" ", "Enter"].includes(event.key) || event.target.closest?.("button, summary, input, textarea, select, a")) return;
-        if (currentScene()?.type !== "dialogue" && !typingFrame) return;
+        if (scene?.type !== "dialogue" && !typingFrame) return;
         event.preventDefault();
         if (!event.repeat) advance();
     });
