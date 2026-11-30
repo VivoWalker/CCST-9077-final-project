@@ -124,3 +124,37 @@ Read these exact fields from `story.json`:
 - Ensure switching `EN / 中文` updates all active `cross_examination` UI elements immediately (banner, current statement, press feedback, present modal, rebuttal choices) without losing the player's position.
 - Update `README.md` if needed to mention the new `storage` background and `miria_worried` sprite asset paths.
 - Run a quick sanity check verifying all scenes from `prologue_01` through `science_vs_fiction` resolve cleanly with zero console errors.
+
+---
+
+Commit [`90eef21`](https://github.com/VivoWalker/CCST-9077-final-project/commit/90eef21eee1e8476eb4034e2c7b21fd9267acf3b) was created with AI assistance.
+
+## Prompt
+
+I have updated `story.json` to v4.0.0. Please inspect the existing `index.html`, `style.css`, `app.js`, and the new `story.json`, then update the frontend cleanly:
+
+### 1. Upgrade `investigation_hub` into a Gothic Prison Floorplan Map (Inspired by *Magical Girl Witch Trials*)
+
+In `story.json`, `inv_hub` now includes `mapLayout.floors` (`2F`, `1F`, `B1F`), where each floor has `rooms` with `{ id, label, x, y, w, h, active, hotspotId?, hint? }`.
+
+- Render an interactive **Prison Blueprint Map** inside the main VN stage (dark gothic architectural blueprint aesthetic with subtle gridlines, floor dividers, and room borders):
+  - **Floor Switcher Tabs**: `2F · 二层`, `1F · 一层`, `B1F · 地下一层` (default to `B1F` on first entry, and show a small unread badge/count of remaining unvisited active rooms on each floor tab so players never miss a floor!).
+  - **Active Highlighted Rooms** (`room.active === true`): render with a distinct glowing/pulsing accent border, clickable cursor, room name, short `hint`, and status badge (`NEW / 待调查` pulsing dot if `hotspot.flag` is unset, or a muted `✓ Checked / 已调查` checkmark once visited). Clicking immediately jumps to the matching `hotspot.targetScene`.
+  - **Inactive Decorative Rooms** (`room.active === false`): render as dimmed, non-clickable architectural floorplan blocks (e.g., Prisoner Cells, Dining Hall, Infirmary, Courtyard, Recreation Room) so it feels like a real mansion map where only lead-bearing locations light up.
+  - Keep a small progress counter (`0 / 4 Investigated`) and show a prominent **"Proceed to Midnight Witch Trial / 前往午夜魔女审判"** button once all `requiredFlags` are set (or allow revisiting any room before proceeding).
+
+### 2. Support `inv_library_tap` 5-Tap Message Inspection (`action_button` with `requiredTaps: 5`)
+
+- `inv_library_tap` includes `"requiredTaps": 5` and `"messagePreview": { time, sender, text }`.
+- Render a clean prison-phone chat bubble card displaying `messagePreview`, plus a tap progress indicator (`0 / 5` → `5 / 5`).
+- Each tap increments the count with a click SFX and ripple feedback; on the 5th tap, briefly flash `"Photon Diagnostic Unlocked / 光子诊断页已开启"` and transition to `nextScene` (`inv_library_log_found`).
+- Standard single-click `action_button` scenes (`trial_r2_action_call`) must continue working on 1 click.
+
+### 3. Clean Removal of Deprecated Minigame
+
+- `story.json` v4.0.0 removed `minigames` and `inv_minigame`. Make sure `app.js` no longer expects `story.minigames` to exist (guard or cleanly remove the unused `bb84_eavesdrop` renderer so there are zero errors).
+
+### 4. Save Compatibility & Live Bilingual Toggle
+
+- Ensure `localStorage` invalidates `< 4.0.0` saves automatically.
+- Verify live `EN / 中文` toggling updates all floor tabs, room names, hints, 5-tap chat bubble text, cross-examination screens, and Witch Handbook entries without losing state.
