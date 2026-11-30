@@ -9,13 +9,13 @@
       "en": "An Interactive Quantum Information Mystery (CCST9077 Final Project)",
       "zh": "互动量子信息悬疑推理 Demo（CCST9077 期末项目）"
     },
-    "version": "4.0.0",
+    "version": "4.1.0",
     "defaultLang": "en",
     "supportedLangs": [
       "en",
       "zh"
     ],
-    "estimatedMinutes": 15,
+    "estimatedMinutes": 16,
     "startScene": "prologue_01",
     "credits": {
       "en": "Original educational reimagining inspired by 'Magical Girl Witch Trials'. Created for CCST9077 (Quantum Information) to convey core quantum concepts through visual-novel map investigation and courtroom cross-examination.",
@@ -102,12 +102,14 @@
         "en": "Protagonist",
         "zh": "主角"
       },
+      "profilePortrait": "assets/sprites/ema_profile.png",
+      "standingSprite": "assets/sprites/ema_standing.png",
       "sprites": {
-        "neutral": "assets/sprites/ema_neutral.png",
-        "worried": "assets/sprites/ema_worried.png",
-        "determined": "assets/sprites/ema_determined.png",
-        "shocked": "assets/sprites/ema_shocked.png",
-        "sad": "assets/sprites/ema_sad.png"
+        "neutral": "assets/sprites/ema_standing.png",
+        "worried": "assets/sprites/ema_standing.png",
+        "determined": "assets/sprites/ema_standing.png",
+        "shocked": "assets/sprites/ema_standing.png",
+        "sad": "assets/sprites/ema_standing.png"
       }
     },
     "miria": {
@@ -120,10 +122,12 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
+      "profilePortrait": "assets/sprites/miria_profile.png",
+      "standingSprite": "assets/sprites/miria_standing.png",
       "sprites": {
-        "smile": "assets/sprites/miria_smile.png",
-        "worried": "assets/sprites/miria_worried.png",
-        "sad": "assets/sprites/miria_sad.png"
+        "smile": "assets/sprites/miria_standing.png",
+        "worried": "assets/sprites/miria_standing.png",
+        "sad": "assets/sprites/miria_standing.png"
       }
     },
     "anan": {
@@ -136,12 +140,16 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
+      "profilePortrait": "assets/sprites/anan_profile.png",
+      "standingSprite": "assets/sprites/anan_standing.png",
       "sprites": {
-        "quiet": "assets/sprites/anan_quiet.png",
-        "nervous": "assets/sprites/anan_nervous.png",
-        "defensive": "assets/sprites/anan_defensive.png",
-        "panic": "assets/sprites/anan_panic.png",
-        "crying": "assets/sprites/anan_crying.png"
+        "quiet": "assets/sprites/anan_standing.png",
+        "nervous": "assets/sprites/anan_standing.png",
+        "defensive": "assets/sprites/anan_standing.png",
+        "panic": "assets/sprites/anan_standing.png",
+        "crying": "assets/sprites/anan_standing.png",
+        "witch_crying": "assets/sprites/anan_witch_crying.png",
+        "witch_panic": "assets/sprites/anan_witch_panic.png"
       }
     },
     "nanoka": {
@@ -154,10 +162,12 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
+      "profilePortrait": "assets/sprites/nanoka_profile.png",
+      "standingSprite": "assets/sprites/nanoka_standing.png",
       "sprites": {
-        "cold": "assets/sprites/nanoka_cold.png",
-        "serious": "assets/sprites/nanoka_serious.png",
-        "relieved": "assets/sprites/nanoka_relieved.png"
+        "cold": "assets/sprites/nanoka_standing.png",
+        "serious": "assets/sprites/nanoka_standing.png",
+        "relieved": "assets/sprites/nanoka_standing.png"
       }
     },
     "hanna": {
@@ -170,10 +180,12 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
+      "profilePortrait": "assets/sprites/hanna_profile.png",
+      "standingSprite": "assets/sprites/hanna_standing.png",
       "sprites": {
-        "neutral": "assets/sprites/hanna_neutral.png",
-        "worried": "assets/sprites/hanna_worried.png",
-        "shocked": "assets/sprites/hanna_shocked.png"
+        "neutral": "assets/sprites/hanna_standing.png",
+        "worried": "assets/sprites/hanna_standing.png",
+        "shocked": "assets/sprites/hanna_standing.png"
       }
     },
     "warden": {
@@ -293,8 +305,8 @@
         "lectureRef": "L4 / L5",
         "unlockedByDefault": false,
         "summary": {
-          "en": "Found in the library manual. The prison phones encrypt messages using single photons polarized in '+' or 'x' filters (BB84). An eavesdropper intercepting photons in transit has to guess the filter; guessing wrong alters the photon's state, creating a telltale spike of mismatches between sender and receiver.",
-          "zh": "出自图书室技术手册。监牢手机的私信采用单光子偏振（+ 或 × 滤光片，BB84 原理）加密。中间拦截者不知道编码滤光片只能盲猜；猜错就会改写光子状态，导致收发双方比对时出现大量误码。"
+          "en": "Found in the library manual. The prison phones encrypt messages using single photons polarized in '+' or 'x' filters (BB84). Even a guard with relay-room access has to guess the filter when intercepting photons in transit; guessing wrong alters the photon's state, creating a telltale spike of mismatches between sender and receiver.",
+          "zh": "出自图书室技术手册。监牢手机的私信采用单光子偏振（+ 或 × 滤光片，BB84 原理）加密。哪怕是能进入中继室的看守，在中间拦截光子时也不知道编码滤光片、只能盲猜；猜错就会改写光子状态，导致收发双方比对时出现大量误码。"
         }
       },
       "qf_no_cloning": {
@@ -415,8 +427,8 @@
           "speaker": "miria",
           "sprite": "smile",
           "text": {
-            "en": "Ehehe, leave it to me! I won't let anyone down, promise.",
-            "zh": "诶嘿嘿，包在我身上吧！绝对不会辜负大家的。"
+            "en": "Ehehe, leave it to me! Oh, and An-an-chan, I've still got the little key to the Recreation Room film cabinet—let's watch another old movie together tonight, okay?",
+            "zh": "诶嘿嘿，包在我身上吧！对了安安，娱乐室收纳柜的钥匙我一直好好收着呢——今晚咱们再一起看场旧电影好不好？"
           }
         },
         {
@@ -483,8 +495,8 @@
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "My magic is [Vision]. When I touch certain things, I see fragments of the past. I already know the mastermind running this killing game is hiding among us prisoners... and Miria Saeki is hiding a huge secret.",
-            "zh": "我的魔法是【幻视】。触碰某些东西时，能看到过去的片段。我早就知道，策划这场游戏的幕后黑手混在囚犯中间……而佐伯米莉亚隐瞒了天大的秘密。"
+            "en": "My magic is [Vision]. When I touch certain things, I see fragments of the past. I already know the mastermind running this killing game is hiding among us prisoners—and Miria Saeki's [Swap] magic isn't what she claims.",
+            "zh": "我的魔法是【幻视】。触碰某些东西时，能看到过去的片段。我早就知道，策划这场游戏的幕后黑手混在囚犯中间——而且佐伯米莉亚的【互换】魔法绝不像她嘴上说的那么简单。"
           }
         },
         {
@@ -499,8 +511,8 @@
           "speaker": "nanoka",
           "sprite": "cold",
           "text": {
-            "en": "Handing our escape plan to her is suicide. Believe her if you want—you'll regret it.",
-            "zh": "把越狱计划交给她简直是自寻死路。你们爱信不信——早晚会后悔的。"
+            "en": "Handing our escape plan to someone who can swap bodies is suicide. Believe her if you want—you'll regret it.",
+            "zh": "把越狱计划交给一个能跟别人互换身体的人简直是自寻死路。你们爱信不信——早晚会后悔的。"
           }
         },
         {
@@ -641,8 +653,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Evening fell, and the girls retreated silently to their own cells after dinner. Sitting on the edge of her bed, Ema stared blankly at her phone.",
-            "zh": "夜幕降临，晚饭后大家都沉默着各自回到了牢房。艾玛坐在床沿，呆呆地摆弄着手里的手机。"
+            "en": "Evening fell. After a silent dinner, Ema lingered in the first-floor Lounge for a moment, staring down at her phone before heading back to her cell.",
+            "zh": "夜幕降临。沉默地吃完晚饭后，艾玛在一楼会客厅多停留了一会儿，低头盯着手里的手机。"
           }
         },
         {
@@ -656,8 +668,15 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Still before 8 PM, Ema finally typed out a short message to Miria and hit Send.",
-            "zh": "趁着还不到晚上 8 点，艾玛终于敲下短短几行字，发给了米莉亚。"
+            "en": "Across the lounge, An-an was quietly gathering her sketchbook to leave—and happened to glance over as Ema opened Miria's chat window.",
+            "zh": "会客厅另一头，正准备收起素描本离开的安安，无意间瞥见了艾玛点开米莉亚聊天界面的举动。"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Still before 8 PM, Ema typed out a short message to Miria, hit Send, and walked back to her room.",
+            "zh": "趁着还不到晚上 8 点，艾玛敲下短短几行字发给米莉亚，随后起身回了自己的牢房。"
           }
         },
         {
@@ -731,8 +750,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Bound to the wooden cross-frame in the center of the cell, Miria Saeki hung limp and motionless. A small utility blade from the room's supply shelf lay stained beside her.",
-            "zh": "佐伯米莉亚仍被绑在惩罚室中央的木质拘束架上，无力地垂着头，早已没了气息。一旁沾血的小刀，正是惩罚室里的备用品。"
+            "en": "Bound to the wooden cross-frame in the center of the cell, Miria Saeki hung limp and motionless. Her abdomen bore multiple brutal stab wounds, and a small utility blade from the room's supply shelf lay stained beside her.",
+            "zh": "佐伯米莉亚仍被绑在惩罚室中央的木质拘束架上，无力地垂着头，早已没了气息。她的腹部布满触目惊心的反复刺伤，一旁沾血的小刀正是惩罚室里的备用品。"
           }
         },
         {
@@ -1268,8 +1287,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "'Diagnostic Shortcut: Tap any sent message 5 times on the chat screen to inspect the sender and receiver photon states. If someone intercepted the message in transit, guessing the wrong filter disturbs the photons—leaving a burst of mismatched bits (errors).'",
-            "zh": "『隐藏诊断入口：在消息界面连续点击任意一条已发消息 5 次，即可查看发送端与接收端的光子状态。若有人在传输途中拦截窃听，猜错滤光片就会改写光子状态——在对比记录中留下大量误码。』"
+            "en": "'Security Note: Even facility guards with access to the communication relay room cannot secretly read chats. If anyone intercepts photons in transit, guessing the wrong filter disturbs their state—leaving a burst of mismatched bits. Tap any sent message 5 times to view the sender/receiver photon states.'",
+            "zh": "『安全说明：即便是拥有中继室权限的看守，也无法神不知鬼不觉地窃听私信。只要有人在传输途中拦截光子，猜错滤光片就会改写光子状态——留下大量误码。在消息界面连续点击已发消息 5 次，即可查看发送端与接收端的光子状态。』"
           }
         },
         {
@@ -1370,15 +1389,15 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "Just like the booklet explained... With normal signals, an eavesdropper can listen silently. But with single photons, an interceptor in the middle doesn't know whether each photon used a '+' or 'x' filter—guessing wrong scrambles the photon before it arrives!",
-            "zh": "正如小册子里写的……普通信号可以在中间无声窃听，但单光子在传输途中要是被人拦截，拦截者不知道用的是“+”还是“×”滤光片——一旦猜错，光子在到达之前就已经被改写状态了！"
+            "en": "Just like the booklet explained... With normal signals, an eavesdropper can listen silently. But with single photons, an interceptor in the middle—even someone with relay-room access—doesn't know whether each photon used '+' or 'x'. Guessing wrong scrambles the photon before it arrives!",
+            "zh": "正如小册子里写的……普通信号可以在中间无声窃听，但单光子在传输途中要是被人拦截——哪怕是有中继室权限的人——因为不知道用的是“+”还是“×”滤光片，一旦猜错，光子在到达前就已经被改写状态了！"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "That proves someone intercepted my message to Miria-chan in transit BEFORE 8 PM! And because the errors spiked, the channel cut off before she could ever read it!",
+            "en": "That proves someone had my message to Miria-chan intercepted in transit BEFORE 8 PM! And because the errors spiked, the channel cut off before she could ever read it!",
             "zh": "这证明——早在晚上 8 点之前，就有人在中间拦截了我发给米莉亚的消息！而且因为误码暴增，信道直接中断，米莉亚压根没读到！"
           }
         },
@@ -1667,7 +1686,7 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "Because measuring unknown photons with the wrong filter disturbs their state, that burst of errors proves ONE thing: someone intercepted my message to Miria-chan in transit before 8 PM!",
+            "en": "Because measuring unknown photons with the wrong filter disturbs their state, that burst of errors proves ONE thing: someone had my message to Miria-chan intercepted in transit before 8 PM!",
             "zh": "只要有人在中间拦截光子、猜错了滤光片去测，就会改写光子状态并留下大量误码。这证明——早在晚上 8 点之前，就有人在中间拦截了我发给米莉亚的消息！"
           }
         },
@@ -1683,8 +1702,8 @@
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "...Exactly. I couldn't have touched any corridor relay to intercept messages before 8 PM. Someone ELSE was already targeting Miria before 8 PM—which matches her body already turning cold when I found her.",
-            "zh": "……没错。8 点之前我根本没法去碰中继终端拦截消息。也就是说，8 点前就已经有【别人】盯上了米莉亚——这和我 8 点刚过摸到尸体已经发凉也完全吻合。"
+            "en": "...Exactly. I never left the dining hall or met any guard before 8 PM. Someone ELSE was already moving against Miria before 8 PM—which matches her body already turning cold when I found her.",
+            "zh": "……没错。8 点之前我既没离开过食堂，也没碰过任何看守。也就是说，8 点前就已经有【别人】在暗中动手了——这和我 8 点刚过摸到尸体已经发凉也完全吻合。"
           }
         },
         {
@@ -1791,8 +1810,8 @@
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "An-an Natsume's magic is mild persuasion through her spoken voice. That's how she stopped Hanna from looking inside.",
-            "zh": "夏目安安的魔法是用声音进行轻度洗脑。所以她才敢带汉娜去门外，并且确保汉娜不会往里看。"
+            "en": "An-an Natsume's magic is mild persuasion through her spoken voice. That's how she stopped Hanna from looking inside—and how she could trick a guard into handing over the cell key or checking the relay room.",
+            "zh": "夏目安安的魔法是用声音进行轻度洗脑。她不仅能借此阻止汉娜看小窗——甚至能骗巡逻看守去查中继室、交出惩罚室钥匙。"
           }
         },
         {
@@ -2072,7 +2091,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "——Enough...!! Turn it off...!! Stop playing it...!!",
             "zh": "——够了……！！别放了……！！快关掉啊……！！"
@@ -2095,7 +2114,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "...Don't say something so foolish... How could I erase... the last memory I had with my best friend...",
             "zh": "……说什么蠢话呢……吾辈……怎么可能删掉……和挚友留下的最后回忆……"
@@ -2357,74 +2376,112 @@
           }
         },
         {
-          "speaker": "ema",
-          "sprite": "sad",
-          "text": {
-            "en": "An-an-chan... why? You helped us stitch the balloon... you and Miria-chan were always watching movies together... Why would you kill her?!",
-            "zh": "安安……为什么？你明明还帮我们缝了热气球……你和米莉亚还总是一起看电影……你为什么要杀她啊！？"
-          }
-        },
-        {
-          "speaker": "anan",
-          "sprite": "crying",
-          "text": {
-            "en": "...Because I NEVER wanted to leave this prison!!",
-            "zh": "……因为吾辈从一开始就根本不想离开这座监牢啊！！"
-          }
-        },
-        {
           "speaker": "hanna",
           "sprite": "shocked",
           "text": {
-            "en": "Wh-what?! You wanted to stay HERE?!",
-            "zh": "什、什么！？你想留在这里！？"
+            "en": "An-an-san... why?! You and Miria-san were so close—you watched movies together every day! Why would you stab her like that?!",
+            "zh": "安安……为什么啊！？你和米莉亚明明那么要好——每天都在一起看电影！你为什么要那样捅她啊！？"
           }
         },
         {
-          "speaker": "anan",
-          "sprite": "crying",
+          "speaker": "ema",
+          "sprite": "sad",
           "text": {
-            "en": "Outside these walls, nobody wanted me... people laughed, threw things, shut me out... Here, it was quiet. We ate together. Miria sat next to me and watched old movies. For the first time, I wasn't alone—and YOU kept shouting about escaping and tearing it all away!",
-            "zh": "高墙外面根本没人需要吾辈……所有人都嘲笑吾辈、把吾辈推开……只有这里很安静。大家一起吃饭，米莉亚坐在旁边陪吾辈看旧电影。吾辈第一次不再孤单——可你却一直喊着要逃出去、要把这一切全毁掉！"
-          }
-        },
-        {
-          "speaker": "anan",
-          "sprite": "crying",
-          "text": {
-            "en": "I begged Miria to ruin the balloon—and because my voice magic nudged her, she actually went and cut it up, and took all the blame without saying a word about me...",
-            "zh": "吾辈偷偷哀求米莉亚弄坏热气球——大概是声音魔法起了作用，她竟然真的照做了，还一声不吭扛下了所有罪名……"
-          }
-        },
-        {
-          "speaker": "anan",
-          "sprite": "crying",
-          "text": {
-            "en": "After dinner, I saw you messaging her and panicked—thinking you were planning another escape behind my back. I snuck to the hallway relay console to intercept your message... all I got was garbled noise! That only made me more terrified...",
-            "zh": "晚饭后，吾辈看见你给她发消息，怕你们背着吾辈又在密谋越狱，就溜去走廊的中继终端拦截消息……结果只截到一堆乱码！吾辈心里更慌了……"
-          }
-        },
-        {
-          "speaker": "anan",
-          "sprite": "crying",
-          "text": {
-            "en": "I tricked a guard into handing me the cell key and went down before 8 PM just to apologize and ask what you'd written. She saw how much I hated YOU, Ema... and she started provoking me, claiming the whole escape was HER idea, daring me to hate her instead of you... I lost my head, grabbed the blade, and...",
-            "zh": "吾辈用魔法骗看守拿了钥匙，8 点前下去本来只是想跟她道歉、顺便问清你写了什么。可她一眼看出吾辈有多恨你，艾玛……她故意激怒吾辈，说越狱全是她一个人的主意，让吾辈要恨就恨她、别去恨你……吾辈脑子一片空白，抓起小刀……"
+            "en": "...It wasn't Miria-chan.",
+            "zh": "……不是米莉亚。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema's breath caught in her throat. Tears spilled down her cheeks before she could stop them.",
-            "zh": "艾玛猛地屏住呼吸，眼泪再也止不住地滑落下来。"
+            "en": "Ema's quiet murmur drew every gaze in the courtroom. She looked down at An-an with trembling eyes.",
+            "zh": "艾玛低沉的话语瞬间吸引了全场的目光。她眼眶微红，低头望向跪在地上的安安。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "sad",
           "text": {
-            "en": "Miria-chan... even after everyone doubted her over the balloon... she drew all your hatred onto herself just to protect me...",
-            "zh": "米莉亚……就算因为热气球的事被大家误会……她还是把所有怨恨都揽到自己身上，只为了保护我……"
+            "en": "The person you wanted to kill... was me, wasn't it, An-an-chan?",
+            "zh": "安安，你真正想杀的人……是我吧？"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "witch_panic",
+          "text": {
+            "en": "...Huh? What are you talking about... Wait—aren't you Miria's soul inside Ema's body?! She told me you two swapped—!!",
+            "zh": "……欸？你在说什么……等等——你不是佐伯米莉亚的灵魂吗！？她那时候明明说过，你们交换了身体——！！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "An-an froze mid-sentence. Slowly, as Ema silently shook her head, An-an's eyes widened in sheer horror.",
+            "zh": "安安的声音戛然而止。看着艾玛无声地摇了摇头，她的瞳孔骤然放大，整个人如遭雷击。"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "witch_crying",
+          "text": {
+            "en": "Ah... ahh... NO!! Miria... she LIED to me back then?!",
+            "zh": "啊、啊啊……不！！原来那时……米莉亚骗了吾辈吗——！！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "witch_crying",
+          "text": {
+            "en": "I NEVER wanted to leave this prison!! Outside these walls, nobody wanted me... Here, it was quiet, and Miria sat with me watching old movies! I begged her to ruin the balloon—and because of my voice magic, she actually did it and took all the blame for me!",
+            "zh": "吾辈从一开始就根本不想离开这座监牢！！高墙外面没人需要吾辈……只有这里很安静，还有米莉亚陪吾辈看旧电影！是吾辈撒娇哀求她弄坏热气球——结果触发了洗脑魔法，她竟然真的照做了，还一声不吭替吾辈扛下了所有罪名！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "witch_crying",
+          "text": {
+            "en": "After dinner in the lounge, I saw you messaging Miria, Ema! I panicked—thinking you were dragging everyone into another escape plan—so I used my magic on a patrol guard to make it intercept your message in the relay room! All it brought back was garbled noise...",
+            "zh": "晚饭后在会客厅，吾辈看见你在给米莉亚发消息，艾玛！吾辈怕你又拉着大家密谋越狱，就用魔法骗巡逻看守去中继室拦截消息……可看守带回来的只有一堆乱码……"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "witch_crying",
+          "text": {
+            "en": "Terrified, I tricked the guard into handing me the Punishment Cell key and went down before 8 PM just to apologize to Miria... and I blurted out how much I hated YOU, Ema Sakuraba, for trying to destroy my only home!",
+            "zh": "吾辈吓坏了，干脆骗看守交出惩罚室钥匙，8 点前下去本来只是想向米莉亚道歉……结果忍不住说出了吾辈有多恨你、恨你樱羽艾玛非要毁掉吾辈唯一的避风港！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "witch_crying",
+          "text": {
+            "en": "And then Miria smiled weakly and said... 'Your plan failed—I used [Swap] when the guards caught me, so I'm actually Ema Sakuraba right now!' Then she pulled out the key to our movie cabinet... and SWALLOWED it right in front of me!!",
+            "zh": "结果米莉亚虚弱地笑了一下，对吾辈说……『你的计划失败了，被抓走时我发动了【互换】，现在这具身体里装的是樱羽艾玛』！接着她拿出我们看电影用的收纳柜钥匙……当着吾辈的面硬生生吞进了肚子里！！"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "witch_crying",
+          "text": {
+            "en": "I thought YOU had swallowed the key to our precious memories, Ema!! I lost my mind—I stabbed her stomach over and over thinking I'd rip our key back from Ema Sakuraba!! ...And the whole time, it was MIRIA?!",
+            "zh": "吾辈以为是你吞掉了装着我们珍贵回忆的钥匙啊，艾玛！！吾辈彻底疯了——一遍又一遍捅进她的肚子，想着就算剖开樱羽艾玛的肚子也要把钥匙拿回来！！……结果从头到尾，那都是米莉亚自己吗！？"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tears spilled down Ema's cheeks. Everything clicked into place with unbearable cruelty.",
+            "zh": "眼泪止不住地从艾玛脸颊滑落。一切碎片在残酷的真相面前拼凑完整。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "sad",
+          "text": {
+            "en": "Miria-chan didn't swap bodies at all... Even after I couldn't defend her over the balloon, she lied and swallowed that key just to pull all of your hatred onto herself and protect me...",
+            "zh": "米莉亚根本就没有换过身体……明明热气球被毁的时候，我都没能坚定地维护她，可她还是撒了那个谎、吞下钥匙，把所有怨恨都引到自己身上来保护我……"
           }
         }
       ],
@@ -2442,8 +2499,8 @@
           "speaker": "ema",
           "sprite": "sad",
           "text": {
-            "en": "An-an-chan... because the quantum channel aborted when you intercepted it, you never got to read what I actually sent Miria-chan. Look...",
-            "zh": "安安……因为你的拦截导致信道中断，你根本没读到我发给米莉亚的真正内容。你看……"
+            "en": "An-an-chan... when the guard you tricked tried to intercept my message before 8 PM, the quantum channel aborted—so you only ever got garbled noise. Look at what I actually wrote...",
+            "zh": "安安……你让看守在 8 点前拦截消息时，量子信道因为误码中断了——你只拿到了乱码。看看我当时真正写了什么吧……"
           }
         },
         {
@@ -2462,10 +2519,10 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
-            "en": "...You... weren't going to throw me away...? Miria... I'm sorry... I'm so sorry...!!",
-            "zh": "……你们……本来就没打算抛下吾辈吗……？米莉亚……对不起……真的对不起……！！"
+            "en": "...You... weren't going to throw me away...? Miria... I'm sorry... I killed you... I'm so sorry...!!",
+            "zh": "……你们……本来就没打算抛下吾辈吗……？米莉亚……对不起……是吾辈亲手杀了你……对不起……！！"
           }
         },
         {
@@ -2497,8 +2554,8 @@
             "zh": "拦截必留误码（BB84 与测量扰动）"
           },
           "detail": {
-            "en": "Real! In protocols like BB84, an eavesdropper intercepting single photons in transit doesn't know which polarization basis (+ or x) was used. Guessing wrong alters the photons, producing detectable bit errors when sender and receiver compare states.",
-            "zh": "真实物理！在 BB84 等协议中，中间拦截者不知道单光子编码所用的偏振基（+ 或 ×）。猜错就会改写光子状态，从而在收发双方比对时暴露出明显的误码。"
+            "en": "Real! In protocols like BB84, security is guaranteed by physics rather than trusting guards or admins. Any eavesdropper intercepting single photons in transit has to guess the polarization filter (+ or x); guessing wrong alters the photons and creates detectable bit errors.",
+            "zh": "真实物理！在 BB84 等协议中，安全性由物理定律保障，而不靠信任管理员或看守。任何中间拦截者不知道单光子编码所用的偏振基（+ 或 ×），猜错就会改写光子状态并在比对时暴露出明显的误码。"
           }
         },
         {
@@ -2507,8 +2564,8 @@
             "zh": "量子不可克隆定理"
           },
           "detail": {
-            "en": "Real! Proven in 1982 (Wootters & Zurek; Dieks), quantum mechanics strictly forbids making a perfect copy of an arbitrary unknown quantum state.",
-            "zh": "真实物理！1982 年由物理学家严格证明，量子力学的基本规律禁止完美复制任意未知的量子态。"
+            "en": "Real! Proven in 1982 (Wootters & Zurek; Dieks), quantum mechanics strictly forbids making a perfect copy of an arbitrary unknown quantum state—and notice we applied it strictly to quantum keys, never to pseudoscientific 'soul cloning'.",
+            "zh": "真实物理！1982 年由物理学家严格证明，量子力学的基本规律禁止完美复制任意未知的量子态——本案严格将其应用于硬件量子密钥，而不做“克隆人类灵魂”之类的伪科学引申。"
           }
         },
         {
