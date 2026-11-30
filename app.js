@@ -51,6 +51,12 @@
         visited: ["Investigated", "已调查"],
         leads: ["leads investigated", "条线索已调查"],
         proceed: ["Proceed to Witch Trial", "进入魔女审判"],
+        prisonBlueprint: ["Prison Blueprint Map", "监牢蓝图"],
+        mapFloors: ["Floors", "楼层"],
+        roomsRemaining: ["left to investigate", "个待调查房间"],
+        roomNew: ["NEW", "待调查"],
+        roomChecked: ["✓ Checked", "✓ 已调查"],
+        midnightTrial: ["Proceed to Midnight Witch Trial", "前往午夜魔女审判"],
         tried: ["Tried", "已尝试"],
         correct: ["Correct", "正确"],
         statement: ["Statement", "证词"],
@@ -62,6 +68,7 @@
         present: ["Present Evidence / Quantum File", "出示证物 / 量子档案"],
         objectionSustained: ["OBJECTION!", "异议成立！"],
         diagnosticUnlocked: ["Diagnostic Mode Unlocked", "隐藏光子诊断页已开启"],
+        photonDiagnosticUnlocked: ["Photon Diagnostic Unlocked", "光子诊断页已开启"],
         ringing: ["Ringing…", "正在呼叫…"],
         realScience: ["Real Science", "真实科学"],
         creativeLicense: ["Creative License", "戏剧设定"],
@@ -244,6 +251,7 @@
         return {
             sceneId: null,
             lineIndex: 0,
+            mapFloor: null,
             flags: [],
             unlocked: Object.fromEntries(sections.map((type) => [type,
                 Object.keys(handbookEntries(type)).filter((id) => handbookEntries(type)[id].unlockedByDefault === true),
@@ -573,15 +581,99 @@
         return card;
     }
 
+    function visitHotspot(hotspot) {
+        playSound("click");
+        enterScene(hotspot.targetScene);
+    }
+
+    function investigationFooter(scene, blueprint = false) {
+        const required = scene.requiredFlags ?? [];
+        const found = required.filter((flag) => progress.flags.includes(flag)).length;
+        const footer = node("div", "scene-foot");
+        const count = found + (blueprint ? " / " : "/") + required.length + " " + t(blueprint ? "visited" : "leads");
+        const status = node("p", "investigation-progress", count);
+        status.id = "investigation-progress";
+        footer.append(status);
+        if (found === required.length) {
+            footer.append(button(t(blueprint ? "midnightTrial" : "proceed"), "button primary", () => {
+                playSound("click");
+                enterScene(scene.onAllCompleteScene);
+            }, "proceed-trial"));
+        }
+        return footer;
+    }
+
+    function renderMapRoom(room, hotspot) {
+        const block = hotspot
+            ? button("", "map-room map-lead", () => visitHotspot(hotspot))
+            : node("div", "map-room map-decoration");
+        block.dataset.room = room.id;
+        // Blueprint geometry is stored as percentages in story.json.
+        Object.assign(block.style, {
+            left: room.x + "%", top: room.y + "%", width: room.w + "%", height: room.h + "%",
+        });
+        block.append(node("span", "room-label", storyText(room.label)));
+        if (hotspot) {
+            block.dataset.hotspot = hotspot.id;
+            const checked = progress.flags.includes(hotspot.flag);
+            const hint = storyText(room.hint);
+            block.classList.add(checked ? "is-checked" : "is-new");
+            if (hint) block.append(node("span", "room-hint", hint));
+            block.append(node("span", "room-status", t(checked ? "roomChecked" : "roomNew")));
+        }
+        return block;
+    }
+
+    function renderPrisonMap(scene, floors) {
+        const current = floors.find((floor) => floor.id === progress.mapFloor)
+            ?? floors.find((floor) => floor.id === "B1F") ?? floors[0];
+        const hotspots = new Map(scene.hotspots.map((hotspot) => [hotspot.id, hotspot]));
+        const roomLead = (room) => room.active === true ? hotspots.get(room.hotspotId) : undefined;
+        const card = sceneCard(t("prisonBlueprint"), "blueprint-card");
+        card.append(node("p", "blueprint-prompt", storyText(scene.prompt)));
+        const tabs = node("div", "floor-switcher");
+        tabs.setAttribute("role", "group");
+        tabs.setAttribute("aria-label", t("mapFloors"));
+        for (const floor of floors) {
+            const label = storyText(floor.label) || floor.id;
+            const remaining = floor.rooms.filter((room) => {
+                const hotspot = roomLead(room);
+                return hotspot && !progress.flags.includes(hotspot.flag);
+            }).length;
+            const tab = button("", "button floor-tab", () => {
+                if (floor.id === current.id) return;
+                playSound("click");
+                progress.mapFloor = floor.id;
+                saveProgress();
+                renderGame();
+                scenePanel.querySelector('[data-floor-tab][aria-pressed="true"]')?.focus({ preventScroll: true });
+            });
+            tab.dataset.floorTab = floor.id;
+            tab.setAttribute("aria-pressed", String(current.id === floor.id));
+            tab.setAttribute("aria-label", label + ", " + remaining + " " + t("roomsRemaining"));
+            const unread = node("span", "floor-unread", String(remaining));
+            if (remaining) unread.classList.add("has-leads");
+            unread.setAttribute("aria-hidden", "true");
+            tab.append(node("span", "floor-tab-label", label), unread);
+            tabs.append(tab);
+        }
+        const floorplan = node("div", "floorplan");
+        floorplan.id = "prison-floorplan";
+        floorplan.setAttribute("role", "region");
+        floorplan.setAttribute("aria-label", storyText(current.label) || current.id);
+        for (const room of current.rooms) floorplan.append(renderMapRoom(room, roomLead(room)));
+        card.append(tabs, floorplan, investigationFooter(scene, true));
+        return card;
+    }
+
     function renderHub(scene) {
+        const floors = scene.mapLayout?.floors;
+        if (floors?.length) return renderPrisonMap(scene, floors);
         const card = sceneCard(storyText(scene.prompt));
         const leads = node("div", "leads");
         for (const hotspot of scene.hotspots) {
             const label = storyText(hotspot.label);
-            const lead = button("", "button secondary lead-button", () => {
-                playSound("click");
-                enterScene(hotspot.targetScene);
-            });
+            const lead = button("", "button secondary lead-button", () => visitHotspot(hotspot));
             lead.dataset.hotspot = hotspot.id;
             lead.append(node("span", "", label));
             if (progress.flags.includes(hotspot.flag)) {
@@ -590,17 +682,7 @@
             }
             leads.append(lead);
         }
-        const required = scene.requiredFlags ?? [];
-        const found = required.filter((flag) => progress.flags.includes(flag)).length;
-        const footer = node("div", "scene-foot");
-        footer.append(node("p", "", found + "/" + required.length + " " + t("leads")));
-        if (found === required.length) {
-            footer.append(button(t("proceed"), "button primary", () => {
-                playSound("click");
-                enterScene(scene.onAllCompleteScene);
-            }, "proceed-trial"));
-        }
-        card.append(leads, footer);
+        card.append(leads, investigationFooter(scene));
         return card;
     }
 
@@ -823,12 +905,13 @@
 
     function renderTapAction(scene) {
         const required = scene.requiredTaps;
-        const message = scene.tapMessage;
+        const preview = scene.messagePreview;
+        const message = preview ?? scene.tapMessage;
         const card = sceneCard(storyText(scene.prompt), "action-card tap-action-card");
         const thread = node("div", "tap-thread");
-        const participants = [message?.sender, message?.recipient]
-            .map((id) => storyText(story.characters?.[id]?.name)).filter(Boolean);
-        if (participants.length) thread.append(node("p", "tap-participants", participants.join(" → ")));
+        const participants = preview ? storyText(preview.sender) : [message?.sender, message?.recipient]
+            .map((id) => storyText(story.characters?.[id]?.name)).filter(Boolean).join(" → ");
+        if (participants) thread.append(node("p", "tap-participants", participants));
 
         const counter = node("span", "tap-counter");
         counter.id = "tap-counter";
@@ -863,9 +946,10 @@
             }
         }, "tap-message");
         control.append(node("span", "", storyText(message?.text) || storyText(scene.buttonLabel)));
-        if (message?.timestamp) {
-            const clock = node("time", "tap-timestamp", message.timestamp);
-            clock.dateTime = message.timestamp;
+        const timestamp = storyText(message?.time ?? message?.timestamp);
+        if (timestamp) {
+            const clock = node(message?.timestamp ? "time" : "span", "tap-timestamp", timestamp);
+            if (message.timestamp) clock.dateTime = message.timestamp;
             control.append(clock);
         }
         control.setAttribute("aria-describedby", "tap-hint tap-counter");
@@ -878,7 +962,7 @@
         updateCounter();
         thread.append(control, progressRow);
         if (pendingTransition?.kind === "diagnostic") {
-            const badge = node("p", "tap-success", t("diagnosticUnlocked"));
+            const badge = node("p", "tap-success", t(preview ? "photonDiagnosticUnlocked" : "diagnosticUnlocked"));
             badge.id = "tap-success";
             badge.setAttribute("role", "status");
             control.classList.add("is-unlocked");
