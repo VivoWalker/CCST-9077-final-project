@@ -480,8 +480,18 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
 }
 .portrait img { height: 100%; width: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 44px #0007); }
 .portrait.is-profile img { mask-image: linear-gradient(to bottom, #000 83%, transparent); }
-.portrait.is-standing { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-.portrait.is-standing img { min-width: 0; min-height: 0; }
+.portrait.is-standing {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), transparent);
+}
+.portrait.is-standing img {
+    min-width: 0;
+    min-height: 0;
+    object-position: center top;
+    transform: scale(1.9);
+    transform-origin: center top;
+}
 .playfield[data-type="dialogue"] .portrait.is-standing {
     position: relative;
     inset: auto;
@@ -491,6 +501,7 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     width: min(57%, 42rem);
     margin: 10px clamp(0px, 4vw, 64px) 0 0;
 }
+.playfield[data-type="dialogue"] .portrait.is-standing ~ .dialogue-card { margin-top: 0; }
 .portrait-placeholder {
     position: relative;
     width: min(100%, 12.5rem);
