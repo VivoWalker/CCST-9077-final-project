@@ -479,6 +479,18 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     pointer-events: none;
 }
 .portrait img { height: 100%; width: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 44px #0007); }
+.portrait.is-profile img { mask-image: linear-gradient(to bottom, #000 83%, transparent); }
+.portrait.is-standing { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.portrait.is-standing img { min-width: 0; min-height: 0; }
+.playfield[data-type="dialogue"] .portrait.is-standing {
+    position: relative;
+    inset: auto;
+    flex: 1 1 0;
+    min-height: 0;
+    align-self: end;
+    width: min(57%, 42rem);
+    margin: 10px clamp(0px, 4vw, 64px) 0 0;
+}
 .portrait-placeholder {
     position: relative;
     width: min(100%, 12.5rem);
@@ -936,6 +948,7 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     .dialogue-card { padding-right: 27px; }
     .advance-line { right: 4px; bottom: 4px; }
     .portrait { right: 4%; bottom: 13%; width: 92%; }
+    .playfield[data-type="dialogue"] .portrait.is-standing { width: 100%; margin-inline-end: 0; }
     .portrait-initials { width: 64px; }
     .scene-card { padding: 14px; }
     .leads, .recap-grid { grid-template-columns: 1fr; }

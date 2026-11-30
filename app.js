@@ -100,6 +100,8 @@
         defensive: ["Defensive", "辩解"],
         panic: ["Panicked", "慌张"],
         crying: ["Crying", "哭泣"],
+        witch_crying: ["Witch form · Crying", "魔女化 · 哭泣"],
+        witch_panic: ["Witch form · Panicked", "魔女化 · 慌张"],
         cold: ["Cold", "冷淡"],
         serious: ["Serious", "严肃"],
         relieved: ["Relieved", "安心"],
@@ -485,13 +487,16 @@
         const picture = byId("sprite-image");
         const placeholder = byId("portrait-placeholder");
         const expression = line.sprite ?? "neutral";
+        const sprite = speaker.sprites?.[expression] ?? speaker.standingSprite ?? speaker.profilePortrait;
+        portrait.classList.toggle("is-profile", Boolean(sprite) && sprite === speaker.profilePortrait);
+        portrait.classList.toggle("is-standing", Boolean(sprite) && sprite === speaker.standingSprite);
         picture.alt = name;
         placeholder.setAttribute("aria-label", name + ", " + t(expression));
         portrait.style.setProperty("--speaker-color", color(speaker.color, "#9bdce4"));
         byId("portrait-initials").textContent = initials(name);
         byId("portrait-role").textContent = storyText(speaker.role);
         byId("portrait-expression").textContent = t(expression);
-        setImage(picture, speaker.sprites?.[expression], (visible) => { placeholder.hidden = visible; });
+        setImage(picture, sprite, (visible) => { placeholder.hidden = visible; });
         placeholder.hidden = !picture.hidden;
     }
 
@@ -1297,7 +1302,9 @@
             const initialsLabel = node("span", "", initials(name));
             avatar.style.setProperty("--speaker-color", color(character.color, "#9bdce4"));
             avatar.append(image, initialsLabel);
-            setImage(image, character.sprites?.[line.sprite], (visible) => { initialsLabel.hidden = visible; });
+            const sprite = character.sprites?.[line.sprite ?? "neutral"];
+            const avatarPath = sprite && sprite !== character.standingSprite ? sprite : character.profilePortrait ?? sprite;
+            setImage(image, avatarPath, (visible) => { initialsLabel.hidden = visible; });
             feedback.append(avatar);
             text.append(node("strong", "", name));
         }
@@ -1484,7 +1491,7 @@
             return;
         }
         try {
-            const response = await fetch("./story.json");
+            const response = await fetch("./story.json", { cache: "no-cache" });
             if (!response.ok) throw new Error("Could not fetch story.json");
             const loaded = await response.json();
             if (!loaded.meta?.id || !loaded.scenes?.[loaded.meta.startScene]) {

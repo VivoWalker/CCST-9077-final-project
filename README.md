@@ -12,6 +12,6 @@ Open [localhost:8000](http://localhost:8000/). On Windows, `python -m http.serve
 
 The character art, backgrounds, and interface textures are from *Magical Girl Witch Trials* (Re,AER and Acacia) and are used with permission for this course demo. The interface textures are in `assets/ui/`.
 
-In a cross-examination, use Left or Right to switch statements, Press to ask for details, and Object! to present an unlocked Handbook item or choose a rebuttal. The workshop background uses `assets/bg/storage.jpg` and Miria's worried sprite uses `assets/sprites/miria_worried.png`.
+In a cross-examination, use Left or Right to switch statements, Press to ask for details, and Object! to present an unlocked Handbook item or choose a rebuttal. The workshop background uses `assets/bg/storage.jpg`. The standing poses in `assets/sprites/` are assembled from the original character texture layers.
 
 Switch between B1F, 1F, and 2F on the prison blueprint to investigate the four highlighted rooms. In the Library, tap Ema's message five times to open the photon diagnostics. The Library background is `assets/bg/library.jpg`.
