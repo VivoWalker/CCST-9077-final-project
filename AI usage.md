@@ -158,3 +158,56 @@ In `story.json`, `inv_hub` now includes `mapLayout.floors` (`2F`, `1F`, `B1F`), 
 
 - Ensure `localStorage` invalidates `< 4.0.0` saves automatically.
 - Verify live `EN / 中文` toggling updates all floor tabs, room names, hints, 5-tap chat bubble text, cross-examination screens, and Witch Handbook entries without losing state.
+
+---
+
+Commit [`c817738`](https://github.com/VivoWalker/CCST-9077-final-project/commit/c817738c1e4f2f9daab59e0d0defb9bc4cb44b95) was created with AI assistance.
+
+## Prompt
+
+I have updated `story.json` to v5.0.0 with major narrative, UI, and courtroom mechanics upgrades inspired by *Magical Girl Witch Trials*. Please inspect `index.html`, `style.css`, `app.js`, and the new `story.json`, then upgrade the frontend to support all v5.0.0 features cleanly with zero console errors.
+
+### 1. Scene Transitions & Layout Fixes
+- **Black Screen Fade Transitions**: Whenever transitioning between scenes (especially when `bg` changes or switching between map, investigation, trial, and epilogue), smoothly fade the stage to black (~220ms), swap the background/UI, and fade back in from black (~260ms).
+- **No-Scrollbar Prison Blueprint (`investigation_hub`)**: Adjust the floorplan container CSS (`overflow: hidden`, responsive aspect/flex sizing) so the entire floor map (`2F`, `1F`, `B1F`), floor switcher tabs, prompt header, and progress indicator fit cleanly inside the 16:9 stage with **zero vertical or horizontal scrollbars** on standard desktop viewports.
+- **Auto-Proceed to Trial**: Respect `scene.autoProceedOnComplete === true` on `investigation_hub`. Once all `requiredFlags` are set, as soon as the final investigation scene finishes, automatically transition straight to `onAllCompleteScene` (`inv_complete`) with the black fade instead of returning to the map for a manual button click.
+
+### 2. Dynamic Investigation Transitions & End-of-Scene Unlocks
+- **Dynamic `entryTransitions`**: Investigation dialogue scenes (`inv_door_key`, `inv_hanna`, `inv_body_phone`, `inv_library`) now have `locationKey` and `entryTransitions: { first, from: { [lastLocationKey]: lines[] }, defaultReturn }`.
+  - Track `state.lastLocationKey` and how many investigation rooms have been visited (`visitedCount`).
+  - Before playing `scene.lines`, prepend the matching transition lines: use `entryTransitions.first` if `visitedCount === 0`; otherwise use `entryTransitions.from[state.lastLocationKey]` if defined; otherwise `entryTransitions.defaultReturn`. Update `state.lastLocationKey = scene.locationKey` once entered.
+- **Unlock at End of Scene (`unlockTiming: "end"`)**:
+  - When `scene.unlockTiming === "end"` (or as the default for investigation/trial unlock scenes), do NOT apply `setFlags`, `unlockEvidence`, `unlockQuantumFiles`, or `unlockProfileUpdates` on scene entry—apply them right after the player finishes the final line of that scene, and pop up a crisp non-blocking toast (`Witch Handbook Updated / 魔女图鉴已更新`).
+
+### 3. Three-Tab Witch Handbook (Add Dynamic Character Profiles)
+- Add a third tab to the Witch Handbook modal: **Profiles / 人物档案** alongside **Case Evidence / 案件证物** and **Quantum Files / 量子档案**.
+- Read `handbook.profiles` (`prof_ema`, `prof_miria`, `prof_anan`, `prof_nanoka`, `prof_hanna`, `prof_warden`):
+  - Show character portrait/accent color, `fullName`, `personality`, current `magic`, and unlocked `notes`.
+  - When an update ID in `scene.unlockProfileUpdates` (e.g., `upd_nanoka_magic`, `upd_miria_magic`, `upd_anan_magic`) is unlocked, dynamically override that profile's `magic` field and append its `note` with a subtle `UPDATED` highlight badge.
+- In the **Quantum Files** tab and the final **`recap_card` (`science_vs_fiction`)**, display the new `lectureSource` field cleanly as a styled citation badge/tag so readers can see the exact CCST9077 lecture slides referenced.
+
+### 4. Authentic *Magical Girl Witch Trials* Courtroom Cross-Examination (`cross_examination`)
+Upgrade `cross_examination` to match the inline phrase-targeting style of *Magical Girl Witch Trials* / Ace Attorney:
+- Each statement in `scene.statements` now contains `highlights`: an array of `{ id, phrase: {en, zh}, isContradiction, pressDialogue: Line[], wrongObjectionDialogue?: Line[] }`.
+- **Inline Highlighted Phrases**:
+  - Inside the statement's dialogue text, locate each `highlight.phrase[lang]` substring and render it as an interactive clickable pill/span (e.g., glowing gold/amber underline or `【...】`-style highlight).
+  - Default-select the first highlight of the current statement when navigating (`< Prev` / `Next >` or clicking statement pills `1–4`), and allow clicking any highlighted phrase to select it (clearly showing the active selected phrase with a bright crimson/gold glow).
+- **Courtroom Action Controls**:
+  - **`Press / 追问`**: Plays the selected highlight's multi-line `pressDialogue` sequentially inside the courtroom VN dialogue box (with speaker, sprite, and click/Space to advance). After the final line, cleanly return to the same testimony statement.
+  - **`Object! / 反对`**:
+    - If `selectedHighlight.isContradiction === false`: play `selectedHighlight.wrongObjectionDialogue` sequentially (multi-line exchange where Ema states her doubt, the witness refutes why it doesn't hold, and Ema realizes her mistake), then return cleanly to the testimony loop.
+    - If `selectedHighlight.isContradiction === true`:
+      - If `resolutionType === "present_handbook"`: open the focused **Present from Witch Handbook** modal (Evidence & Quantum Files tabs).
+        - Clicking an item in `acceptedItemIds`: flash dramatic `"OBJECTION! / 我反对！"` overlay + impact SFX and transition to `nextScene`.
+        - Clicking any wrong item: close modal temporarily and play `scene.wrongEvidenceDialogue` sequentially (multi-line courtroom exchange), then return to the Present modal so the player can retry cleanly.
+      - If `resolutionType === "rebuttal_choice"`: display `rebuttalPrompt` and `rebuttalChoices`.
+        - Clicking `isCorrect === true`: flash `"OBJECTION! / 我反对！"` overlay + SFX and transition to `nextScene`.
+        - Clicking a wrong choice: play that choice's multi-line `feedbackDialogue` sequentially, mark that choice as tried, and return to the choices to retry.
+
+### 5. Multi-Line Feedback Dialogue for Standard `choice` Scenes
+- In `choice` scenes (`trial_r1_scream_deduction` and the new `trial_r2_swap_choice`), wrong choices now provide `feedbackDialogue: Line[]` (multi-line courtroom exchanges instead of a single line).
+- Play through all lines in `feedbackDialogue` sequentially (click/Space to advance), mark the option tried, and return cleanly to the choice screen.
+
+### 6. Save Safety & Verification
+- Invalidate any `localStorage` save whose version `< 5.0.0`.
+- Verify live `EN / 中文` switching works cleanly across map rooms, 5-tap chat bubble, highlighted courtroom phrases, multi-line feedback exchanges, 3-tab Witch Handbook, and the final recap card.
