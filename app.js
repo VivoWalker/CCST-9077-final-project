@@ -75,6 +75,20 @@
         diagnosticUnlocked: ["Diagnostic Mode Unlocked", "隐藏光子诊断页已开启"],
         photonDiagnosticUnlocked: ["Photon Diagnostic Unlocked", "光子诊断页已开启"],
         ringing: ["Ringing…", "正在呼叫…"],
+        checkSamples: ["Compare selected samples", "比对所选样本"],
+        sampleRow: ["Sample", "样本"],
+        selectedSamples: ["Selected", "已选"],
+        awaitingSamples: ["Select the rows to compare", "请选择可以比对的样本"],
+        siftAgain: ["Keep every row where the two basis symbols match.", "请选中两端偏振基符号相同的所有样本。"],
+        excludedSample: ["Different bases", "偏振基不同"],
+        chooseCategory: ["Choose a category", "请选择分类"],
+        checkCategories: ["Verify the phones", "核验两部手机"],
+        classifyAgain: ["Review the marked categories and try again.", "请重新检查标出的分类。"],
+        timelineOrder: ["Your order", "当前顺序"],
+        checkTimeline: ["Check the order", "核对顺序"],
+        reorder: ["Tap a placed event to remove it and try a different order.", "点击已排入的事件可撤回，再调整顺序。"],
+        reviewConclusion: ["Compare that conclusion with the timeline and the diagram.", "请对照时间线和示意图，再判断一次。"],
+        continueTask: ["Continue", "继续"],
         realScience: ["Real Science", "真实科学"],
         creativeLicense: ["Creative License", "戏剧设定"],
         replay: ["Replay from Start", "从头重玩"],
@@ -130,6 +144,7 @@
     const scenePanel = byId("scene-panel");
     const dialogueCard = byId("dialogue-card");
     const lineText = byId("line-text");
+    const lineRecordings = byId("line-recordings");
     const objectionBanner = byId("objection-banner");
     const backdrop = byId("backdrop");
     const portrait = byId("portrait");
@@ -150,6 +165,7 @@
     let toastTimer;
     let typingFrame;
     let activeText = "";
+    let recordingPlayer;
     const storedSettings = readStorage(settingsKey);
     let language = storedSettings?.language === "zh" ? "zh" : "en";
     let muted = storedSettings?.muted === true;
@@ -264,6 +280,7 @@
             state.actionTaps = Number.isInteger(state.actionTaps)
                 ? Math.max(0, Math.min(state.actionTaps, scene.requiredTaps - 1)) : 0;
         }
+        if (scene.type === "evidence_task") state.evidenceTask = restoreEvidenceTask(scene, state.evidenceTask);
         return state;
     }
 
@@ -355,11 +372,14 @@
         progress.samples = {};
         progress.actionTaps = 0;
         progress.examination = scene.type === "cross_examination" ? firstExamination(scene) : null;
+        progress.evidenceTask = scene.type === "evidence_task" ? restoreEvidenceTask(scene) : null;
         const updatedOnEntry = !effectsAtEnd(scene) && applySceneEffects(scene);
-        if (scene.type === "dialogue" && dialogueLines(scene, progress.entryFrom).length) recordDialogueLine();
+        const firstLine = scene.type === "dialogue" ? dialogueLines(scene, progress.entryFrom)[0] : null;
+        if (firstLine) recordDialogueLine();
         if (progress.examination) recordLine({ statementId: scene.statements[0].id });
         saveProgress();
         renderGame({ animate: true, resetScroll: true });
+        if (firstLine?.playRecording) playRecording(firstLine.playRecording);
         if (!overlay.open && !gameScreen.inert) playfield.focus({ preventScroll: true });
         if (handbookUpdated || updatedOnEntry) showHandbookToast();
         if (overlay.open) renderOverlay();
@@ -367,6 +387,7 @@
 
     function beginCase() {
         stopTransition();
+        recordingPlayer?.pause();
         clearTimeout(toastTimer);
         toast.hidden = true;
         openedHandbookEntries.clear();
@@ -617,6 +638,9 @@
         stopTyping();
         renderPortrait(line);
         dialogueCard.hidden = !line;
+        const playback = recordingButtons(line?.recordings);
+        lineRecordings.replaceChildren(...playback);
+        lineRecordings.hidden = playback.length === 0;
         const announcement = byId("line-announcement");
         if (!line) {
             announcement.textContent = "";
@@ -681,7 +705,9 @@
             progress.lineIndex++;
             recordDialogueLine();
             saveProgress();
-            displayLine(lines[progress.lineIndex], true);
+            const line = lines[progress.lineIndex];
+            displayLine(line, true);
+            if (line.playRecording) playRecording(line.playRecording);
         } else {
             transitionAfter(scene.next);
         }
@@ -1135,16 +1161,20 @@
     function renderAction(scene) {
         if (isTapAction(scene)) return renderTapAction(scene);
         const card = sceneCard(storyText(scene.prompt), "action-card");
+        const cue = scene.actionCue ?? "ring";
+        const ringing = cue === "ring";
+        const transitionKind = ringing ? "ringing" : cue;
         const control = button(storyText(scene.buttonLabel), "button primary action-button", () => {
             if (pendingTransition) return;
-            playSound("ring");
-            transitionAfter(scene.nextScene, { kind: "ringing" }, 1150);
-        }, "trial-action");
+            playSound(ringing ? "ring" : cue === "unlock" ? "diagnostic" : "click");
+            transitionAfter(scene.nextScene, { kind: transitionKind }, ringing ? 1150 : 480);
+        }, ringing ? "trial-action" : cue + "-action");
+        control.dataset.action = cue;
         control.disabled = Boolean(pendingTransition?.kind);
         card.append(control);
-        if (pendingTransition?.kind === "ringing") {
-            control.classList.add("is-ringing");
-            const status = node("p", "ringing-status", t("ringing"));
+        if (pendingTransition?.kind === transitionKind && (ringing || scene.actionStatus)) {
+            if (ringing) control.classList.add("is-ringing");
+            const status = node("p", "ringing-status", ringing ? t("ringing") : storyText(scene.actionStatus));
             status.setAttribute("role", "status");
             card.append(status);
         }
@@ -1172,6 +1202,287 @@
             button(t("reviewHandbook"), "button secondary", () => openOverlay("handbook"), "recap-handbook"),
         );
         card.append(comparison, controls);
+        return card;
+    }
+
+    function restoreEvidenceTask(scene, saved) {
+        const selectable = scene.abnormal?.rows ?? scene.events ?? [];
+        const validIds = new Set(selectable.map((item) => item.id));
+        const selection = Array.isArray(saved?.selection)
+            ? [...new Set(saved.selection)].filter((id) => validIds.has(id)) : [];
+        const categories = new Set((scene.categories ?? []).map((category) => category.id));
+        const answers = {};
+        for (const item of scene.items ?? []) {
+            const choice = saved?.answers?.[item.id];
+            if (categories.has(choice)) answers[item.id] = choice;
+        }
+        const conclusion = scene.question?.choices.find((choice) => choice.id === saved?.conclusion);
+        return { selection, answers, checked: saved?.checked === true, conclusion: conclusion?.id ?? null };
+    }
+
+    function updateTask(focusId, sound = "click") {
+        playSound(sound);
+        saveProgress();
+        renderGame();
+        (byId(focusId) ?? scenePanel).focus();
+    }
+
+    function taskFeedback(text, correct = false) {
+        const feedback = node("p", "task-feedback " + (correct ? "is-success" : "is-retry"), text);
+        feedback.setAttribute("role", "status");
+        return feedback;
+    }
+
+    function sameDiagnosticBasis(row) {
+        return basis(row.sendBasis) === basis(row.receiveBasis);
+    }
+
+    function diagnosticColumn(session, { interactive = false, revealed = true, change } = {}) {
+        const column = node("section", "diagnostic-column");
+        const table = node("div", "diagnostic-rows");
+        const header = node("div", "diagnostic-row diagnostic-heading");
+        header.append(node("span", "", t("sampleRow")), node("span", "", t("sender")), node("span", "", t("receiver")));
+        table.append(header);
+        const task = progress.evidenceTask;
+        const matched = session.rows.filter(sameDiagnosticBasis);
+        const errors = matched.filter((row) => row.sendBit !== row.receiveBit).length;
+        session.rows.forEach((row, index) => {
+            const sample = t("sampleRow") + " " + (index + 1);
+            const pickable = interactive && !revealed;
+            const rowId = "sample-" + row.id;
+            const element = pickable ? button("", "diagnostic-row", () => change(row.id), rowId)
+                : node("div", "diagnostic-row");
+            const selected = task.selection.includes(row.id);
+            const sent = basisGlyph(row.sendBasis) + "  " + row.sendBit;
+            const received = basisGlyph(row.receiveBasis) + "  " + row.receiveBit;
+            const receiveCell = node("span", "", received);
+            element.dataset.sampleRow = row.id;
+            element.append(node("span", "sample-index", String(index + 1)), node("span", "", sent), receiveCell);
+            if (interactive) {
+                element.dataset.sample = row.id;
+                element.classList.toggle("is-picked", selected);
+            }
+            if (pickable) {
+                element.setAttribute("aria-label", [sample, t("sender") + " " + sent, t("receiver") + " " + received].join(", "));
+                element.setAttribute("aria-pressed", String(selected));
+            } else if (!sameDiagnosticBasis(row)) {
+                element.classList.add("is-excluded");
+                element.title = t("excludedSample");
+            } else if (row.sendBit !== row.receiveBit) {
+                element.classList.add("is-error");
+                element.title = t("error");
+                receiveCell.replaceChildren(basisGlyph(row.receiveBasis) + "  ", node("strong", "sample-error-bit", String(row.receiveBit)));
+            }
+            table.append(element);
+        });
+        column.append(node("h3", "", storyText(session.title)), table);
+        if (revealed) {
+            const rate = matched.length
+                ? new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 1 }).format(errors / matched.length)
+                : "—";
+            column.append(node("p", "diagnostic-rate", t("errorRate") + " " + rate + " (" + errors + " / " + matched.length + ")"),
+                node("p", "diagnostic-status", storyText(session.status)));
+        } else {
+            column.append(node("p", "diagnostic-rate", t("selectedSamples") + " " + task.selection.length),
+                node("p", "diagnostic-status", t("awaitingSamples")));
+        }
+        return column;
+    }
+
+    function renderSifting(scene, card) {
+        const task = progress.evidenceTask;
+        const matched = scene.abnormal.rows.filter(sameDiagnosticBasis);
+        const correct = task.selection.length === matched.length && matched.every((row) => task.selection.includes(row.id));
+        const passed = task.checked && correct;
+        const columns = node("div", "diagnostic-columns");
+        columns.append(diagnosticColumn(scene.normal), diagnosticColumn(scene.abnormal, {
+            interactive: true,
+            revealed: passed,
+            change: (id) => {
+                task.selection = task.selection.includes(id) ? task.selection.filter((value) => value !== id) : [...task.selection, id];
+                task.checked = false;
+                updateTask("sample-" + id);
+            },
+        }));
+        card.append(columns);
+        if (passed) return true;
+        if (task.checked) card.append(taskFeedback(t("siftAgain")));
+        const check = button(t("checkSamples"), "button primary", () => {
+            task.checked = true;
+            updateTask(correct ? "continue-evidence" : "check-samples", correct ? "diagnostic" : "error");
+        }, "check-samples");
+        check.disabled = task.selection.length === 0;
+        card.append(check);
+        return false;
+    }
+
+    function renderClassification(scene, card) {
+        const task = progress.evidenceTask;
+        const correct = scene.items.every((item) => task.answers[item.id] === item.categoryId);
+        const passed = task.checked && correct;
+        const rows = node("div", "classification-rows");
+        for (const item of scene.items) {
+            const row = node("label", "classification-row");
+            const caption = node("span", "", storyText(item.label));
+            const selector = node("select", "classification-select");
+            selector.id = "classify-" + item.id;
+            selector.dataset.classification = item.id;
+            const empty = node("option", "", t("chooseCategory"));
+            empty.value = "";
+            empty.disabled = true;
+            selector.append(empty);
+            for (const category of scene.categories) {
+                const option = node("option", "", storyText(category.label));
+                option.value = category.id;
+                selector.append(option);
+            }
+            selector.value = task.answers[item.id] ?? "";
+            selector.disabled = passed;
+            if (task.checked && task.answers[item.id] !== item.categoryId) {
+                row.classList.add("is-incorrect");
+                selector.setAttribute("aria-invalid", "true");
+            }
+            selector.addEventListener("change", () => {
+                task.answers[item.id] = selector.value;
+                task.checked = false;
+                updateTask(selector.id);
+            });
+            row.append(caption, selector);
+            rows.append(row);
+        }
+        card.append(rows);
+        if (passed) {
+            const receipts = node("div", "verification-receipts");
+            for (const result of scene.verification) {
+                const record = node("section", "verification-receipt");
+                record.append(node("h3", "", storyText(result.label)), node("p", "", storyText(result.detail)));
+                receipts.append(record);
+            }
+            card.append(receipts);
+            return true;
+        }
+        if (task.checked) card.append(taskFeedback(t("classifyAgain")));
+        const check = button(t("checkCategories"), "button primary", () => {
+            task.checked = true;
+            updateTask(correct ? "continue-evidence" : "check-classification", correct ? "impact" : "error");
+        }, "check-classification");
+        check.disabled = scene.items.some((item) => !task.answers[item.id]);
+        card.append(check);
+        return false;
+    }
+
+    function renderCouplingDiagram(diagram) {
+        const figure = node("figure", "coupling-diagram");
+        const steps = node("ol", "coupling-steps");
+        for (const step of diagram.steps) {
+            const box = node("li", "");
+            box.append(node("strong", "", storyText(step.label)));
+            if (step.detail) box.append(node("span", "", storyText(step.detail)));
+            steps.append(box);
+        }
+        figure.append(node("figcaption", "", storyText(diagram.title)), steps,
+            node("p", "", storyText(diagram.explanation)));
+        return figure;
+    }
+
+    function renderTimeline(scene, card) {
+        const task = progress.evidenceTask;
+        const complete = task.selection.length === scene.order.length;
+        const correct = complete && scene.order.every((id, index) => task.selection[index] === id);
+        const diagramReady = task.checked && correct;
+        const events = new Map(scene.events.map((event) => [event.id, event]));
+        const order = node("ol", "timeline-order");
+        order.setAttribute("aria-label", t("timelineOrder"));
+        for (let index = 0; index < scene.order.length; index++) {
+            const id = task.selection[index];
+            const slot = node("li", "timeline-slot");
+            if (id) {
+                const label = storyText(events.get(id).label);
+                const remove = button(label, "timeline-event", () => {
+                    task.selection = task.selection.filter((selected) => selected !== id);
+                    task.checked = false;
+                    updateTask("event-" + id);
+                }, "placed-" + id);
+                remove.dataset.placedEvent = id;
+                remove.disabled = diagramReady;
+                slot.append(remove);
+            }
+            order.append(slot);
+        }
+        card.append(order);
+        if (!diagramReady) {
+            const pool = node("div", "timeline-pool");
+            for (const event of scene.events) {
+                if (task.selection.includes(event.id)) continue;
+                const control = button(storyText(event.label), "button secondary timeline-event", () => {
+                    task.selection.push(event.id);
+                    task.checked = false;
+                    updateTask("placed-" + event.id);
+                }, "event-" + event.id);
+                if (event.detail) control.append(node("span", "timeline-detail", storyText(event.detail)));
+                control.dataset.timelineEvent = event.id;
+                pool.append(control);
+            }
+            if (pool.children.length) card.append(pool);
+            if (task.checked) card.append(taskFeedback(t("reorder")));
+            const check = button(t("checkTimeline"), "button primary", () => {
+                task.checked = true;
+                updateTask(correct ? "timeline-conclusion" : "check-timeline", correct ? "click" : "error");
+            }, "check-timeline");
+            check.disabled = !complete;
+            card.append(check);
+            return false;
+        }
+
+        const question = scene.question;
+        const answer = question.choices.find((choice) => choice.id === task.conclusion);
+        const passed = answer?.isCorrect === true;
+        const prompt = node("h3", "timeline-question", storyText(question.prompt));
+        prompt.id = "timeline-conclusion";
+        prompt.tabIndex = -1;
+        const choices = node("div", "timeline-choices");
+        card.append(renderCouplingDiagram(scene.diagram), prompt);
+        for (const choice of question.choices) {
+            const control = button(storyText(choice.label), "button secondary task-conclusion", () => {
+                task.conclusion = choice.id;
+                updateTask(choice.isCorrect ? "continue-evidence" : control.id, choice.isCorrect ? "impact" : "error");
+            }, "conclusion-" + choice.id);
+            control.dataset.conclusion = choice.id;
+            control.disabled = passed;
+            control.setAttribute("aria-pressed", String(task.conclusion === choice.id));
+            if (task.conclusion === choice.id) control.classList.add(passed ? "is-correct" : "is-incorrect");
+            choices.append(control);
+        }
+        card.append(choices);
+        if (answer) card.append(taskFeedback(passed ? storyText(question.explanation)
+            : storyText(answer.feedback) || t("reviewConclusion"), passed));
+        return passed;
+    }
+
+    const evidenceTaskRenderers = { bb84: renderSifting, classification: renderClassification, timeline: renderTimeline };
+
+    function renderEvidenceTask(scene) {
+        const card = sceneCard(storyText(scene.title), "evidence-task");
+        const render = evidenceTaskRenderers[scene.activity];
+        if (!render) {
+            card.append(node("p", "", t("unknown")));
+            return card;
+        }
+        card.dataset.activity = scene.activity;
+        card.append(node("p", "evidence-task-prompt", storyText(scene.prompt)));
+        const playback = recordingButtons(scene.recordings);
+        if (playback.length) {
+            const controls = node("div", "recording-controls");
+            controls.append(...playback);
+            card.append(controls);
+        }
+        if (render(scene, card)) {
+            if (scene.resultText) card.append(taskFeedback(storyText(scene.resultText), true));
+            card.append(button(storyText(scene.buttonLabel) || t("continueTask"), "button primary", () => {
+                playSound("click");
+                transitionAfter(scene.nextScene);
+            }, "continue-evidence"));
+        }
         return card;
     }
 
@@ -1345,6 +1656,7 @@
     const sceneRenderers = {
         investigation_hub: renderHub,
         minigame: renderMinigame,
+        evidence_task: renderEvidenceTask,
         choice: renderChoice,
         cross_examination: renderExamination,
         action_button: renderAction,
@@ -1462,6 +1774,12 @@
                 const copy = node("p", "", storyText(entry.summary));
                 if (entry.lectureSource) copy.append(node("br"), lectureCitation(entry.lectureSource));
                 details.append(summary, copy);
+                const playback = recordingButtons(entry.recordings);
+                if (playback.length) {
+                    const controls = node("div", "recording-controls handbook-recordings");
+                    controls.append(...playback);
+                    details.append(controls);
+                }
             }
             details.addEventListener("toggle", () => {
                 if (!details.isConnected) return;
@@ -1601,6 +1919,30 @@
         overlayBody.scrollTop = mode === "backlog" ? overlayBody.scrollHeight : 0;
     }
 
+    function recordingButtons(ids = []) {
+        return ids.filter((id) => story.recordings?.[id]?.asset).map((id) => {
+            const name = storyText(story.recordings[id].label);
+            const control = button(name, "button secondary recording-play", (event) => {
+                event.stopPropagation();
+                playRecording(id, true);
+            });
+            control.dataset.recording = id;
+            return control;
+        });
+    }
+
+    function playRecording(id, explicitlyRequested = false) {
+        if (muted && !explicitlyRequested) return;
+        const source = assetUrl(story.recordings?.[id]?.asset);
+        if (!source) return;
+        recordingPlayer ??= new Audio();
+        if (recordingPlayer.src !== source) recordingPlayer.src = source;
+        recordingPlayer.currentTime = 0;
+        recordingPlayer.play().catch(() => {
+            // The same evidence has a text transcript when audio is unavailable.
+        });
+    }
+
     let audioContext;
     let audioOutput;
     // Each tone has an offset, duration, starting/ending pitch, wave shape, and gain.
@@ -1731,6 +2073,7 @@
     byId("restart-case").addEventListener("click", () => openOverlay("restart"));
     byId("sound-button").addEventListener("click", () => {
         muted = !muted;
+        if (muted) recordingPlayer?.pause();
         if (audioOutput) audioOutput.gain.setTargetAtTime(muted ? 0 : .65, audioContext.currentTime, .012);
         writeStorage(settingsKey, { language, muted });
         updateMuteButton();

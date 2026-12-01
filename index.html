@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#0d101a">
     <title>Visual Novel</title>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="style.css?v=5.0.0">
-    <script src="app.js?v=5.0.0" defer></script>
+    <link rel="stylesheet" href="style.css?v=6.0.0">
+    <script src="app.js?v=6.0.0" defer></script>
 </head>
 <body>
     <main id="stage" class="stage" data-screen="loading">
@@ -77,6 +77,7 @@
                     <div id="speaker-plate" class="speaker-plate" hidden></div>
                     <p id="line-text" class="line-text" aria-hidden="true"></p>
                     <p id="line-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+                    <div id="line-recordings" class="recording-controls" hidden></div>
                     <button id="advance-line" class="advance-line" type="button">
                         <span aria-hidden="true"></span>
                     </button>
@@ -106,7 +107,7 @@
     </dialog>
 
     <template id="disclaimer-copy">
-        <p lang="en">This demo was created solely for the CCST9077 final project presentation. It is an independent student adaptation of <cite>Magical Girl Witch Trials</cite> by Acacia (Re,AER), with changes to the story and fictional technology to illustrate concepts from the course on quantum information. The original game, characters, and artwork belong to their respective rights holders.</p>
+        <p lang="en">This demo was created solely for the CCST9077 final project presentation. It is an independent student adaptation of <cite>Magical Girl Witch Trials</cite> by Acacia (Re,AER), with changes to the story and fictional technology to illustrate concepts from the course on quantum information. The original game, characters, artwork, and audio belong to their respective rights holders.</p>
     </template>
 </body>
 </html>

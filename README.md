@@ -10,8 +10,10 @@ Open [localhost:8000](http://localhost:8000/). On Windows, `python -m http.serve
 
 `story.json` drives the dialogue, scene routes, prison blueprint, and Witch Handbook. It also lists the scene backgrounds in `assets/bg/` and portraits in `assets/sprites/`. The demo uses an atmospheric backdrop and portrait cards whenever images are unavailable.
 
-The character art, backgrounds, and interface textures are from *Magical Girl Witch Trials* (Re,AER and Acacia) and are used with permission for this course demo. The interface textures are in `assets/ui/`.
+The character art, backgrounds, interface textures, and original film-scene scream are from *Magical Girl Witch Trials* (Re,AER and Acacia) and are used with permission for this course demo. The three recordings in `assets/audio/` use the same take, with separate hallway and phone treatments. You can listen again from the dialogue or the Witch Handbook, including when automatic sound is muted.
 
 In a cross-examination, use Left or Right to switch statements and click a highlighted phrase to select it. Use Press to ask about the phrase or Object! to challenge it. Some objections require an unlocked Handbook item or a rebuttal. Advance through the replies the same way as regular dialogue. The Handbook's Profiles tab updates as more of each character's magic is revealed.
 
-Switch between B1F, 1F, and 2F on the prison blueprint to investigate the four highlighted rooms. In the Library, tap Ema's message five times to open the photon diagnostics. Finish the last lead to move straight to the midnight trial. The Library and workshop backgrounds are `assets/bg/library.jpg` and `assets/bg/storage.jpg`. The standing poses in `assets/sprites/` are assembled from the original character texture layers.
+Switch between B1F, 1F, and 2F to follow the four leads. The Recreation Room is an optional stop. Tap Ema's message five times in the Library, then compare samples measured in the same basis. At trial, classify the three clues before verifying the phones, then put the events in order and interpret the cat diagram. Finish by opening the film cabinet.
+
+The Library, workshop, and Recreation Room backgrounds are under `assets/bg/`. The standing poses in `assets/sprites/` are assembled from the original character texture layers. Saves are tied to the story version, and the language and audio preferences carry over.
