@@ -9,17 +9,17 @@
       "en": "An Interactive Quantum Information Mystery (CCST9077 Final Project)",
       "zh": "互动量子信息悬疑推理 Demo（CCST9077 期末项目）"
     },
-    "version": "4.1.0",
+    "version": "5.0.0",
     "defaultLang": "en",
     "supportedLangs": [
       "en",
       "zh"
     ],
-    "estimatedMinutes": 16,
+    "estimatedMinutes": 18,
     "startScene": "prologue_01",
     "credits": {
       "en": "Original educational reimagining inspired by 'Magical Girl Witch Trials'. Created for CCST9077 (Quantum Information) to convey core quantum concepts through visual-novel map investigation and courtroom cross-examination.",
-      "zh": "原创科普改编作品，灵感源自《魔法少女的魔女审判》。为 CCST9077 课程制作，以视觉小说地图搜查与庭审挑刺的形式，零公式传达量子信息核心直觉。"
+      "zh": "原创科普改编作品，灵感源自《魔法少女的魔女审判》。为 CCST9077 课程制作，以视觉小说地图搜查与庭审质询的形式，零公式传达量子信息核心直觉。"
     }
   },
   "backgrounds": {
@@ -102,14 +102,12 @@
         "en": "Protagonist",
         "zh": "主角"
       },
-      "profilePortrait": "assets/sprites/ema_profile.png",
-      "standingSprite": "assets/sprites/ema_standing.png",
       "sprites": {
-        "neutral": "assets/sprites/ema_standing.png",
-        "worried": "assets/sprites/ema_standing.png",
-        "determined": "assets/sprites/ema_standing.png",
-        "shocked": "assets/sprites/ema_standing.png",
-        "sad": "assets/sprites/ema_standing.png"
+        "neutral": "assets/sprites/ema_neutral.png",
+        "worried": "assets/sprites/ema_worried.png",
+        "determined": "assets/sprites/ema_determined.png",
+        "shocked": "assets/sprites/ema_shocked.png",
+        "sad": "assets/sprites/ema_sad.png"
       }
     },
     "miria": {
@@ -122,12 +120,10 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
-      "profilePortrait": "assets/sprites/miria_profile.png",
-      "standingSprite": "assets/sprites/miria_standing.png",
       "sprites": {
-        "smile": "assets/sprites/miria_standing.png",
-        "worried": "assets/sprites/miria_standing.png",
-        "sad": "assets/sprites/miria_standing.png"
+        "smile": "assets/sprites/miria_smile.png",
+        "worried": "assets/sprites/miria_worried.png",
+        "sad": "assets/sprites/miria_sad.png"
       }
     },
     "anan": {
@@ -140,16 +136,12 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
-      "profilePortrait": "assets/sprites/anan_profile.png",
-      "standingSprite": "assets/sprites/anan_standing.png",
       "sprites": {
-        "quiet": "assets/sprites/anan_standing.png",
-        "nervous": "assets/sprites/anan_standing.png",
-        "defensive": "assets/sprites/anan_standing.png",
-        "panic": "assets/sprites/anan_standing.png",
-        "crying": "assets/sprites/anan_standing.png",
-        "witch_crying": "assets/sprites/anan_witch_crying.png",
-        "witch_panic": "assets/sprites/anan_witch_panic.png"
+        "quiet": "assets/sprites/anan_quiet.png",
+        "nervous": "assets/sprites/anan_nervous.png",
+        "defensive": "assets/sprites/anan_defensive.png",
+        "panic": "assets/sprites/anan_panic.png",
+        "crying": "assets/sprites/anan_crying.png"
       }
     },
     "nanoka": {
@@ -162,12 +154,10 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
-      "profilePortrait": "assets/sprites/nanoka_profile.png",
-      "standingSprite": "assets/sprites/nanoka_standing.png",
       "sprites": {
-        "cold": "assets/sprites/nanoka_standing.png",
-        "serious": "assets/sprites/nanoka_standing.png",
-        "relieved": "assets/sprites/nanoka_standing.png"
+        "cold": "assets/sprites/nanoka_cold.png",
+        "serious": "assets/sprites/nanoka_serious.png",
+        "relieved": "assets/sprites/nanoka_relieved.png"
       }
     },
     "hanna": {
@@ -180,12 +170,10 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
-      "profilePortrait": "assets/sprites/hanna_profile.png",
-      "standingSprite": "assets/sprites/hanna_standing.png",
       "sprites": {
-        "neutral": "assets/sprites/hanna_standing.png",
-        "worried": "assets/sprites/hanna_standing.png",
-        "shocked": "assets/sprites/hanna_standing.png"
+        "neutral": "assets/sprites/hanna_neutral.png",
+        "worried": "assets/sprites/hanna_worried.png",
+        "shocked": "assets/sprites/hanna_shocked.png"
       }
     },
     "warden": {
@@ -205,6 +193,137 @@
     }
   },
   "handbook": {
+    "profiles": {
+      "prof_ema": {
+        "characterId": "ema",
+        "fullName": {
+          "en": "Ema Sakuraba",
+          "zh": "樱羽艾玛"
+        },
+        "personality": {
+          "en": "Earnest, compassionate, and determined to keep everyone together. She proposed the hot-air balloon escape plan after the first trial.",
+          "zh": "认真善良、珍视同伴，一心想带大家一起活下去。第一次审判后主动发起了热气球越狱计划。"
+        },
+        "magic": {
+          "en": "Unawakened / Unknown",
+          "zh": "未觉醒 / 未知"
+        },
+        "notes": []
+      },
+      "prof_miria": {
+        "characterId": "miria",
+        "fullName": {
+          "en": "Miria Saeki",
+          "zh": "佐伯米莉亚"
+        },
+        "personality": {
+          "en": "Warm, gentle, and easygoing. Loved watching old films in the Recreation Room with An-an and was entrusted with hiding the hot-air balloon.",
+          "zh": "温和体贴、性格随和，常和安安一起在娱乐室看旧电影，也是负责藏匿热气球的人。"
+        },
+        "magic": {
+          "en": "Unknown",
+          "zh": "未知"
+        },
+        "updates": {
+          "upd_miria_magic": {
+            "magic": {
+              "en": "[Swap] — rumored to swap bodies with another person.",
+              "zh": "【互换】——传闻可以与他人互换身体。"
+            },
+            "note": {
+              "en": "Nanoka warned everyone about Miria's [Swap] magic before the balloon was destroyed.",
+              "zh": "热气球被毁前，奈叶香曾警告大家提防米莉亚的【互换】魔法。"
+            }
+          }
+        }
+      },
+      "prof_anan": {
+        "characterId": "anan",
+        "fullName": {
+          "en": "An-an Natsume",
+          "zh": "夏目安安"
+        },
+        "personality": {
+          "en": "Quiet, timid, and withdrawn. Rarely speaks aloud, preferring to write short words in her sketchbook. Very close to Miria.",
+          "zh": "内向沉默、胆小寡言，平时极少开口说话，习惯用素描本写简短的词语交流，与米莉亚关系很好。"
+        },
+        "magic": {
+          "en": "Unknown",
+          "zh": "未知"
+        },
+        "updates": {
+          "upd_anan_magic": {
+            "magic": {
+              "en": "[Brainwash] — mild persuasion triggered through her spoken voice.",
+              "zh": "【洗脑】——通过开口说话对他人施加轻度精神诱导。"
+            },
+            "note": {
+              "en": "Exposed during the trial: Nanoka recalled seeing An-an's spoken commands take effect via [Vision], explaining why Hanna walked away without checking the cell window.",
+              "zh": "庭审中揭露：奈叶香曾借【幻视】见过她用声音下达指令的片段，也能解释汉娜为何没看小窗就听话离开。"
+            }
+          }
+        }
+      },
+      "prof_nanoka": {
+        "characterId": "nanoka",
+        "fullName": {
+          "en": "Nanoka Kurobe",
+          "zh": "黑部奈叶香"
+        },
+        "personality": {
+          "en": "Aloof, blunt, and guarded. Keeps her distance from the others while hunting for the mastermind hiding inside the prison.",
+          "zh": "冷淡直率、戒备心极强，习惯独来独往，一心想揪出潜伏在监牢里的幕后黑手。"
+        },
+        "magic": {
+          "en": "Unknown",
+          "zh": "未知"
+        },
+        "updates": {
+          "upd_nanoka_magic": {
+            "magic": {
+              "en": "[Vision] — occasionally glimpses fragments of the past upon touching objects.",
+              "zh": "【幻视】——触碰物品时偶尔能以影像形式看到过去的片段。"
+            },
+            "note": {
+              "en": "Revealed in the storage room when warning everyone about Miria.",
+              "zh": "在杂物间警告众人提防米莉亚时亲口透露。"
+            }
+          }
+        }
+      },
+      "prof_hanna": {
+        "characterId": "hanna",
+        "fullName": {
+          "en": "Hanna Tono",
+          "zh": "远野汉娜"
+        },
+        "personality": {
+          "en": "Lively, sincere, and quick to worry about her friends. Sometimes panics under pressure, but genuinely wants everyone to escape safely.",
+          "zh": "坦率热心、重情义，遇事容易慌张，但发自内心希望大家能平安逃离监牢。"
+        },
+        "magic": {
+          "en": "Short-duration Levitation",
+          "zh": "短时间浮空"
+        },
+        "notes": []
+      },
+      "prof_warden": {
+        "characterId": "warden",
+        "fullName": {
+          "en": "The Warden",
+          "zh": "典狱长"
+        },
+        "personality": {
+          "en": "A talking owl overseeing the prison and Witch Trials. Constantly complains about overtime while coldly enforcing the rules.",
+          "zh": "管理监牢与魔女审判的猫头鹰。嘴上总嫌加班麻烦，却冷酷地执行着残酷的处刑规则。"
+        },
+        "magic": {
+          "en": "Facility Oversight",
+          "zh": "监牢管理权限"
+        },
+        "notes": []
+      }
+    },
     "evidence": {
       "ev_qphone": {
         "title": {
@@ -224,7 +343,7 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "Nanoka went to the punishment cell just after 8 PM, right after seeing Hanna and An-an leave. The door was unlocked, and Miria was already dead and turning cold. Nanoka picked up the cell key from the floor and locked the door from outside.",
+          "en": "Nanoka entered the Punishment Cell just after 8 PM, right after seeing Hanna and An-an leave. The door was unlocked, and Miria was already dead and turning cold. Nanoka picked up the cell key from the floor and locked the door from outside.",
           "zh": "奈叶香在晚上 8 点刚过、亲眼确认汉娜与安安离开后进入惩罚室。当时门未上锁，米莉亚早已死亡且体温转凉。奈叶香捡起地上的钥匙，从外侧锁上了房门。"
         }
       },
@@ -235,8 +354,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "Hanna found an unsigned note in the lounge reading '[20:00 — Punishment Show in the Punishment Cell]'. She went down with An-an at 8 PM and heard Miria screaming through the thick iron door. They then went to the infirmary without looking through the small window.",
-          "zh": "汉娜在会客厅看到一张写着【20 时在惩罚室举行拷问秀】的匿名便条。晚上 8 点她和安安来到惩罚室门外，隔着厚铁门听到米莉亚的惨叫；没透过小窗往里看，两人便去了医务室。"
+          "en": "Hanna found an unsigned note in the lounge reading '[8 PM — Punishment Show in the Punishment Cell]'. She went down with An-an at 8 PM and heard Miria screaming through the thick iron door. They then went to the infirmary without looking through the small window.",
+          "zh": "汉娜在会客厅看到一张写着【晚上 8 点 在惩罚室举行拷问秀】的匿名便条。晚上 8 点她和安安来到惩罚室门外，隔着厚铁门听到米莉亚的惨叫；没透过小窗往里看，两人便去了医务室。"
         }
       },
       "ev_wiped_phone": {
@@ -246,8 +365,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "When the cell was opened around 9 PM, An-an picked up a phone near Miria's feet within 5 minutes and handed it to Ema. All messages, call logs, and recordings had been wiped via a factory reset.",
-          "zh": "晚上 9 点左右众人进入惩罚室后不到 5 分钟，安安从米莉亚脚边捡起并递给艾玛的手机。里面的消息、通话记录与录音已被彻底清空，处于恢复出厂设置后的初始状态。"
+          "en": "Shortly after entering the cell around 9 PM, An-an picked up a phone near Miria's feet and handed it to Ema. All messages, call logs, and recordings had been wiped via a factory reset.",
+          "zh": "晚上 9 点左右进屋后没几分钟，安安从米莉亚脚边捡起并递给艾玛的手机。里面的消息、通话记录与录音已被彻底清空，处于恢复出厂设置后的初始状态。"
         }
       },
       "ev_qseal_log": {
@@ -257,8 +376,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "Following the library manual, Ema tapped the message she sent Miria after dinner 5 times and opened the hidden photon log. Sender and receiver photon states showed a sharp burst of mismatches before 8 PM—proving someone intercepted the message in transit.",
-          "zh": "按照图书室手册的说明，艾玛连续点击晚饭后发给米莉亚的消息 5 次，调出了隐藏的光子状态对比页。发送端与接收端在 8 点之前出现了大量误码——证明当时有人在中间拦截了这条消息。"
+          "en": "Following the library manual, Ema tapped the message she sent Miria after dinner 5 times and opened the hidden photon log. Sender and receiver photon states showed a 50% mismatch before 8 PM—proving someone intercepted the message in transit.",
+          "zh": "按照图书室手册的说明，艾玛连续点击晚饭后发给米莉亚的消息 5 次，调出了隐藏的光子状态对比页。发送端与接收端在晚上 8 点前出现 50% 的误码——证明当时有人在中间拦截了这条消息。"
         }
       },
       "ev_manual_reset": {
@@ -268,8 +387,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "According to the library's terminal manual, factory-resetting a prison phone securely overwrites all classical storage and takes at least 30 minutes—impossible to finish within the 5 minutes after entering the cell.",
-          "zh": "图书室终端手册记载：为防止数据被恢复，监牢手机恢复出厂设置需要彻底覆写经典存储区，最少耗时 30 分钟——不可能在进屋后的 5 分钟内现场完成。"
+          "en": "According to the library's terminal manual, factory-resetting a prison phone securely overwrites all classical storage and takes at least 30 minutes—impossible to finish within a few minutes at the crime scene.",
+          "zh": "图书室终端手册记载：为防止数据被恢复，监牢手机恢复出厂设置需要彻底覆写经典存储区，最少耗时 30 分钟——不可能在进屋后的几分钟内现场完成。"
         }
       },
       "ev_draft_msg": {
@@ -280,7 +399,7 @@
         "unlockedByDefault": false,
         "summary": {
           "en": "The message interrupted by the interception before 8 PM: Ema telling Miria she still trusted her, promising nobody would be left behind, and hoping to find a quiet, safe home for An-an outside too.",
-          "zh": "因 8 点前遭中间拦截而中断的消息原文：艾玛写明依然相信米莉亚，绝不会丢下任何人，等逃出去以后也要一起给安安找一个安静安稳的家。"
+          "zh": "因晚上 8 点前遭中间拦截而中断的消息原文：艾玛写明依然相信米莉亚，绝不会丢下任何人，等逃出去以后也要一起给安安找一个安静安稳的家。"
         }
       }
     },
@@ -290,7 +409,8 @@
           "en": "Classical vs. Quantum Information",
           "zh": "经典信息 vs. 量子信息"
         },
-        "lectureRef": "L1 / L2",
+        "lectureRef": "L1 & L2",
+        "lectureSource": "L1_CourseIntro+InformationAge & L2_EntersTheQuantum (Bits vs. Qubits)",
         "unlockedByDefault": false,
         "summary": {
           "en": "Found in the library primer. Classical data (like voice recordings or text) consists of 0s and 1s that can be silently copied and replayed endlessly. Quantum information is encoded in fragile quantum states (like single photons)—intercepting them disturbs them, and unknown states cannot be cloned.",
@@ -302,7 +422,8 @@
           "en": "Interception Leaves Errors (BB84 / Measurement Disturbance)",
           "zh": "拦截必留误码（BB84 与测量扰动）"
         },
-        "lectureRef": "L4 / L5",
+        "lectureRef": "L2 & L5",
+        "lectureSource": "L2_EntersTheQuantum (State Collapse) & L5_QuantumCrypto (Quantum Key Distribution / BB84)",
         "unlockedByDefault": false,
         "summary": {
           "en": "Found in the library manual. The prison phones encrypt messages using single photons polarized in '+' or 'x' filters (BB84). Even a guard with relay-room access has to guess the filter when intercepting photons in transit; guessing wrong alters the photon's state, creating a telltale spike of mismatches between sender and receiver.",
@@ -315,6 +436,7 @@
           "zh": "量子不可克隆定理（无法复制的设备 ID）"
         },
         "lectureRef": "L2",
+        "lectureSource": "L2_EntersTheQuantum (The No-Cloning Theorem — Wootters & Zurek, 1982)",
         "unlockedByDefault": false,
         "summary": {
           "en": "Found in the library manual. Each phone's calling ID is anchored to a unique unknown quantum state. By the No-Cloning Theorem, physics strictly forbids making a perfect copy of an unknown quantum state—so one prisoner's phone ID can NEVER be cloned onto a second phone.",
@@ -326,7 +448,8 @@
           "en": "Decoherence & The 'Schrödinger's Cat' Myth",
           "zh": "退相干与“薛定谔的猫”误区"
         },
-        "lectureRef": "L3 / L8",
+        "lectureRef": "L8",
+        "lectureSource": "L8_Popular (Unboxing Schrödinger's Cat & Good/Bad Popularization)",
         "unlockedByDefault": false,
         "summary": {
           "en": "From the popular-science booklet tucked in the library manual. Schrödinger's cat was meant to criticize naively applying microscopic superposition to everyday objects. Macroscopic objects constantly interact with air, light, and heat—causing instant decoherence. In physics, 'measurement' is physical interaction, never human eyes or consciousness.",
@@ -396,8 +519,8 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "(Before anyone else breaks... we have to escape from this prison together.)",
-            "zh": "（在下一个人崩溃之前……大家一定要一起逃出这座监牢。）"
+            "en": "(Before anyone else gets hurt... we have to find a way out of here.)",
+            "zh": "（在再有人受伤之前……大家一定要想办法逃出这里。）"
           }
         }
       ],
@@ -407,12 +530,48 @@
       "act": "prologue",
       "bg": "storage",
       "type": "dialogue",
+      "unlockTiming": "end",
+      "unlockProfileUpdates": [
+        "upd_nanoka_magic",
+        "upd_miria_magic"
+      ],
       "lines": [
         {
           "speaker": "narrator",
           "text": {
-            "en": "For the past few days, the girls had been sneaking into an unused storage room, stitching together scrap cloth and rope into a makeshift hot-air balloon.",
-            "zh": "这几天，少女们一直悄悄躲在废弃杂物间里，用搜集来的碎布和绳索缝制一只简易热气球。"
+            "en": "A few days ago, Ema had gathered everyone quietly in an unused storage room.",
+            "zh": "几天前，艾玛悄悄把大家叫进了这间废弃的杂物间。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Everyone... I don't want to watch anyone else get hurt in another Witch Trial. I want us all to escape this prison together!",
+            "zh": "大家……我不想再看到任何人因为魔女审判受伤了。我想带着大家一起逃出这座监牢！"
+          }
+        },
+        {
+          "speaker": "hanna",
+          "sprite": "worried",
+          "text": {
+            "en": "Escape? The walls are way too high, and the guards patrol the gates nonstop...",
+            "zh": "逃出去？可外墙那么高，门口又有看守不停巡逻……"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "What if we go OVER the walls? If we gather scrap cloth, rope, and fuel canisters from around the manor, we can stitch together a makeshift hot-air balloon!",
+            "zh": "那如果从围墙【上方】飞过去呢？只要收集庄园里的废布、绳索和燃料罐，我们就能缝出一只简易热气球！"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Her idea sparked hope across the room. For the next few days, the girls snuck into the storage room whenever they could, stitching the canopy piece by piece.",
+            "zh": "这个提议在大家心里点亮了希望。接下来的几天里，少女们一有空就偷偷聚在杂物间里，一针一线缝制气囊。"
           }
         },
         {
@@ -447,11 +606,11 @@
           }
         },
         {
-          "speaker": "ema",
-          "sprite": "neutral",
+          "speaker": "miria",
+          "sprite": "smile",
           "text": {
-            "en": "It's okay, An-an-chan! Thanks for helping stitch the seams earlier—your stitching was super neat. Miria-chan's got this!",
-            "zh": "没问题的啦，安安！谢谢你刚才帮忙缝边角，针脚特别工整呢。米莉亚很可靠的！"
+            "en": "Don't worry, An-an-chan! Thanks for helping stitch the corners so neatly earlier. I'll hide it somewhere super safe—I won't let anyone down, promise!",
+            "zh": "别担心啦，安安！谢谢你刚才把边角缝得那么工整。我会把它藏在绝对安全的地方——保证不会出差错的！"
           }
         },
         {
@@ -757,8 +916,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "For a long moment, nobody could move. Then An-an stepped forward, trembling, and crouched down beside the frame.",
-            "zh": "一时间谁都动弹不得。过了片刻，安安颤抖着走上前，蹲在了拘束架旁。"
+            "en": "Everyone froze in shock for a few minutes. Then An-an stepped forward, trembling, and crouched down beside Miria's feet to pick up a fallen smartphone.",
+            "zh": "众人在震惊中呆立了没几分钟，安安便颤抖着走上前，蹲在米莉亚脚边捡起了一部掉落的手机。"
           }
         },
         {
@@ -772,8 +931,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Within five minutes of entering the room, An-an picked up a smartphone lying near Miria's feet and quietly held it out to Ema. Her fingers were ice-cold.",
-            "zh": "进屋不到五分钟，安安从米莉亚脚边捡起一部手机，静静递给了艾玛。她的指尖冰凉。"
+            "en": "She quietly held the phone out to Ema. When their fingers brushed, An-an's hands were ice-cold.",
+            "zh": "她静静把手机递给艾玛。指尖相触的瞬间，安安的手凉得吓人。"
           }
         },
         {
@@ -799,9 +958,10 @@
       "act": "investigation",
       "bg": "corridor",
       "type": "investigation_hub",
+      "autoProceedOnComplete": true,
       "prompt": {
         "en": "Prison Map — Click the highlighted rooms across B1F, 1F, and 2F to investigate before the midnight Witch Trial.",
-        "zh": "监牢平面图 — 点击地下一层、一层与二层的高亮房间进入分支搜查，收集全部线索后前往午夜审判。"
+        "zh": "监牢平面图 — 点击地下一层、一层与二层的高亮房间进入分支搜查，收集全部线索后将自动进入午夜审判。"
       },
       "mapLayout": {
         "floors": [
@@ -1019,19 +1179,108 @@
     "inv_door_key": {
       "act": "investigation",
       "bg": "punishment_cell",
+      "locationKey": "punishment_cell",
       "type": "dialogue",
+      "unlockTiming": "end",
       "setFlags": [
         "checked_door_key"
       ],
       "unlockEvidence": [
         "ev_key_nanoka"
       ],
+      "entryTransitions": {
+        "first": [
+          {
+            "speaker": "narrator",
+            "text": {
+              "en": "Before leaving the crime scene, Ema forced herself to take a closer look around the Punishment Cell.",
+              "zh": "离开案发现场之前，艾玛强忍着恐惧，决定先把惩罚室周围仔细看一遍。"
+            }
+          }
+        ],
+        "from": {
+          "corridor": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "Leaving Hanna in the corridor, Ema stepped back into the Punishment Cell.",
+                "zh": "告别走廊里的汉娜，艾玛重新走进了惩罚室。"
+              }
+            }
+          ],
+          "lounge": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "Heading back downstairs from the Lounge, Ema returned to the Punishment Cell.",
+                "zh": "从一楼会客厅重新下到地下室，艾玛回到了惩罚室。"
+              }
+            }
+          ],
+          "library": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "Carrying the notes from the Library, Ema hurried back down to the Punishment Cell.",
+                "zh": "带着图书室查到的发现，艾玛快步下楼回到了惩罚室。"
+              }
+            }
+          ]
+        },
+        "defaultReturn": [
+          {
+            "speaker": "narrator",
+            "text": {
+              "en": "Ema returned to the Punishment Cell.",
+              "zh": "艾玛回到了惩罚室。"
+            }
+          }
+        ]
+      },
       "lines": [
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema examined the heavy lock on the iron door, then glanced at Nanoka standing nearby.",
-            "zh": "艾玛仔细看了看铁门厚重的门锁，又抬头望向站在一旁的奈叶香。"
+            "en": "Inside the cold room, An-an was still kneeling beside Miria's body, her narrow shoulders shaking with quiet sobs.",
+            "zh": "阴冷的房间里，安安仍跪在米莉亚的尸体旁，瘦小的肩膀一颤一颤地小声抽泣着。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "sad",
+          "text": {
+            "en": "An-an-chan... are you okay? Do you want to go rest in the infirmary...?",
+            "zh": "安安……你还好吗？要不要先回医务室休息一会儿……？"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "crying",
+          "text": {
+            "en": "...Hic... ugh...",
+            "zh": "……呜……抽泣……"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "An-an kept her head buried near her knees, sobbing softly without answering a single word.",
+            "zh": "安安低着头只是不断抽泣，没有回应艾玛哪怕一句话。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "sad",
+          "text": {
+            "en": "(An-an-chan and Miria-chan were always together... This must be unbearable for her.)",
+            "zh": "（安安和米莉亚平时那么要好……现在肯定难过得什么话都说不出来吧。）"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Not wanting to disturb An-an further, Ema quietly turned toward the heavy iron door, where Nanoka was inspecting the lock.",
+            "zh": "艾玛不忍再打扰她，轻手轻脚地退到门口，看向正在打量门锁的奈叶香。"
           }
         },
         {
@@ -1039,7 +1288,7 @@
           "sprite": "worried",
           "text": {
             "en": "Nanoka-chan... the door was locked from the outside when we got here around 9 PM, right? Does that mean it was a locked-room murder...?",
-            "zh": "奈叶香……刚才 9 点左右我们赶到时，门是从外面锁着的对吧？难道这是密室杀人……？"
+            "zh": "奈叶香……刚才晚上 9 点左右我们赶到时，门是从外面锁着的对吧？难道这是密室杀人……？"
           }
         },
         {
@@ -1088,13 +1337,6 @@
             "en": "(Nanoka-chan suspected Miria-chan before, and she has the key... Still, if she were the killer, why would she admit to locking the door right away?)",
             "zh": "（奈叶香之前一直怀疑米莉亚，现在钥匙还在她手里……可如果她是凶手，干嘛这么爽快地承认自己锁了门呢？）"
           }
-        },
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "[Witch Handbook Updated: 'Punishment Cell Key & Nanoka's Testimony' added.]",
-            "zh": "【魔女图鉴已更新：获得证物《惩罚室钥匙与奈叶香的证词》】"
-          }
         }
       ],
       "next": "inv_hub"
@@ -1102,35 +1344,79 @@
     "inv_hanna": {
       "act": "investigation",
       "bg": "corridor",
+      "locationKey": "corridor",
       "type": "dialogue",
+      "unlockTiming": "end",
       "setFlags": [
         "checked_hanna"
       ],
       "unlockEvidence": [
         "ev_scream_2005"
       ],
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "Out in the dim underground corridor, Hanna stood hugging her own arms, still looking pale.",
-            "zh": "昏暗的地下走廊里，汉娜抱着双臂站在墙边，脸色依然有些发白。"
+      "entryTransitions": {
+        "first": [
+          {
+            "speaker": "narrator",
+            "text": {
+              "en": "Stepping out of the Punishment Cell into the dim underground corridor, Ema spotted Hanna hugging her arms near the wall.",
+              "zh": "走出惩罚室来到昏暗的地下走廊，艾玛看到汉娜正抱着双臂站在墙边，脸色发白。"
+            }
           }
+        ],
+        "from": {
+          "punishment_cell": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "After talking with Nanoka inside the cell, Ema stepped out into the corridor and walked over to Hanna.",
+                "zh": "在惩罚室听完奈叶香的话后，艾玛走出门外，走向站在走廊里的汉娜。"
+              }
+            }
+          ],
+          "lounge": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "Heading back downstairs from the Lounge, Ema found Hanna still lingering in the underground corridor.",
+                "zh": "从一楼会客厅回到地下一层，艾玛看到汉娜还站在昏暗的走廊里。"
+              }
+            }
+          ],
+          "library": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "Returning downstairs from the Library, Ema caught up with Hanna in the underground corridor.",
+                "zh": "从二楼图书室下楼后，艾玛在地下走廊叫住了汉娜。"
+              }
+            }
+          ]
         },
+        "defaultReturn": [
+          {
+            "speaker": "narrator",
+            "text": {
+              "en": "Out in the dim underground corridor, Hanna stood hugging her arms near the wall.",
+              "zh": "昏暗的地下走廊里，汉娜抱着双臂站在墙边。"
+            }
+          }
+        ]
+      },
+      "lines": [
         {
           "speaker": "ema",
           "sprite": "neutral",
           "text": {
-            "en": "Hanna-chan... Nanoka-chan said she saw you and An-an-chan leaving here right after 8 PM. What happened?",
-            "zh": "汉娜……奈叶香说 8 点刚过的时候看到你和安安离开这里。当时发生什么事了吗？"
+            "en": "Hanna-chan... did you notice anything strange around the Punishment Cell earlier tonight?",
+            "zh": "汉娜……今晚早些时候，你在惩罚室附近有注意到什么不对劲的事吗？"
           }
         },
         {
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "Ah, Ema-san... Just before 8 PM, I found an unsigned note stuck in the lounge that said '[20:00 — Punishment Show in the Punishment Cell]'. I didn't know what to do, and then An-an-san happened to walk by.",
-            "zh": "啊，艾玛……快 8 点的时候，我在会客厅看到一张匿名便条，写着【20 时在惩罚室举行拷问秀】。我正慌着不知道怎么办，正好碰见了安安。"
+            "en": "Ah, Ema-san... Actually, just before 8 PM, I found an unsigned note stuck in the lounge that said '[8 PM — Punishment Show in the Punishment Cell]'. I didn't know what to do, and then An-an-san happened to walk by.",
+            "zh": "啊，艾玛……其实快到晚上 8 点的时候，我在会客厅看到一张匿名便条，写着【晚上 8 点 在惩罚室举行拷问秀】。我正慌着不知道怎么办，正好碰见了安安。"
           }
         },
         {
@@ -1162,14 +1448,7 @@
           "sprite": "worried",
           "text": {
             "en": "Wait—if we heard her screaming at 8 PM, that means Miria-san was definitely still alive at 8 PM, right?!",
-            "zh": "等等——既然晚上 8 点我们亲耳听见她惨叫，那米莉亚 8 点的时候肯定还活着对吧！？"
-          }
-        },
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "[Witch Handbook Updated: '8 PM Scream & Lounge Note' added.]",
-            "zh": "【魔女图鉴已更新：获得证物《晚上 8 点的惨叫与会客厅便条》】"
+            "zh": "等等——既然晚上 8 点我们亲耳听见她惨叫，那米莉亚晚上 8 点的时候肯定还活着对吧！？"
           }
         }
       ],
@@ -1178,21 +1457,65 @@
     "inv_body_phone": {
       "act": "investigation",
       "bg": "lounge",
+      "locationKey": "lounge",
       "type": "dialogue",
+      "unlockTiming": "end",
       "setFlags": [
         "checked_body_phone"
       ],
       "unlockEvidence": [
         "ev_wiped_phone"
       ],
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "Returning to the bright light of the first-floor Lounge, Ema sat on the sofa and pressed the power button on the phone An-an had handed her.",
-            "zh": "回到光线明亮的一楼会客厅，艾玛坐在沙发上，按下了刚才安安递给自己的那部手机的电源键。"
+      "entryTransitions": {
+        "first": [
+          {
+            "speaker": "narrator",
+            "text": {
+              "en": "Headed up from the dim basement to the brighter first-floor Lounge, Ema sat on the sofa and pulled out the phone An-an had handed her.",
+              "zh": "离开阴暗的地下室来到光线明亮的一楼会客厅，艾玛坐在沙发上，拿出了刚才安安递给自己的手机。"
+            }
           }
+        ],
+        "from": {
+          "punishment_cell": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "After leaving the Punishment Cell, Ema headed upstairs to the brighter Lounge to carefully inspect the phone An-an had handed her.",
+                "zh": "离开惩罚室后，艾玛上楼回到明亮的一楼会客厅，想仔细检查安安递来的那部手机。"
+              }
+            }
+          ],
+          "corridor": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "After talking with Hanna in the corridor, Ema went up to the Lounge to examine the phone An-an had picked up.",
+                "zh": "和走廊里的汉娜聊完后，艾玛上楼来到会客厅，准备检查安安捡起来的那部手机。"
+              }
+            }
+          ],
+          "library": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "Coming back down from the second-floor Library to the Lounge, Ema sat down to check the phone An-an had handed her.",
+                "zh": "从二楼图书室回到一楼会客厅后，艾玛坐下来检查安安刚才递给自己的手机。"
+              }
+            }
+          ]
         },
+        "defaultReturn": [
+          {
+            "speaker": "narrator",
+            "text": {
+              "en": "Returning to the first-floor Lounge, Ema sat on the sofa and pressed the power button on the phone An-an had handed her.",
+              "zh": "回到一楼会客厅后，艾玛坐在沙发上，按下了安安递来的手机的电源键。"
+            }
+          }
+        ]
+      },
+      "lines": [
         {
           "speaker": "ema",
           "sprite": "worried",
@@ -1223,13 +1546,6 @@
             "en": "(Wait... Miria-chan's hands were tied up the whole time. Who wiped her phone—and why?!)",
             "zh": "（不对啊……米莉亚一直被绑在架子上。到底是谁清空了手机——又是为了隐藏什么呢？）"
           }
-        },
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "[Witch Handbook Updated: 'Factory-Reset Phone Beside the Body' added.]",
-            "zh": "【魔女图鉴已更新：获得证物《尸体旁被恢复出厂设置的手机》】"
-          }
         }
       ],
       "next": "inv_hub"
@@ -1237,15 +1553,58 @@
     "inv_library": {
       "act": "investigation",
       "bg": "library",
+      "locationKey": "library",
       "type": "dialogue",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "Up on the second floor, Ema stepped into the quiet, dust-scented Library.",
-            "zh": "来到二楼，艾玛推门走进了飘着旧纸香味的图书室。"
+      "entryTransitions": {
+        "first": [
+          {
+            "speaker": "narrator",
+            "text": {
+              "en": "Hoping to find records about the prison's locks or phones, Ema hurried up to the quiet second-floor Library.",
+              "zh": "想着或许能查到监牢门锁或手机的资料，艾玛快步上楼，走进了静谧的二楼图书室。"
+            }
           }
+        ],
+        "from": {
+          "lounge": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "With questions about the wiped phone swirling in her head, Ema climbed the stairs from the Lounge to the second-floor Library.",
+                "zh": "心里满是对空白手机的疑问，艾玛从会客厅上了楼梯，走进二楼的图书室。"
+              }
+            }
+          ],
+          "punishment_cell": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "Leaving the basement Punishment Cell behind, Ema climbed all the way up to the second-floor Library.",
+                "zh": "离开地下惩罚室后，艾玛一口气爬上二楼，推开了图书室的门。"
+              }
+            }
+          ],
+          "corridor": [
+            {
+              "speaker": "narrator",
+              "text": {
+                "en": "After speaking with Hanna in the underground corridor, Ema headed upstairs to the second-floor Library.",
+                "zh": "在地下走廊问完汉娜之后，艾玛上楼来到了二楼的图书室。"
+              }
+            }
+          ]
         },
+        "defaultReturn": [
+          {
+            "speaker": "narrator",
+            "text": {
+              "en": "Up on the second floor, Ema stepped into the quiet, dust-scented Library.",
+              "zh": "来到二楼，艾玛推门走进了飘着旧纸香味的图书室。"
+            }
+          }
+        ]
+      },
+      "lines": [
         {
           "speaker": "narrator",
           "text": {
@@ -1320,12 +1679,13 @@
     "inv_library_tap": {
       "act": "investigation",
       "bg": "library",
+      "locationKey": "library",
       "type": "action_button",
       "requiredTaps": 5,
       "messagePreview": {
         "time": {
           "en": "After Dinner (Before 8 PM)",
-          "zh": "晚饭后（8 点前）"
+          "zh": "晚饭后（晚上 8 点前）"
         },
         "sender": {
           "en": "To: Miria Saeki",
@@ -1349,7 +1709,9 @@
     "inv_library_log_found": {
       "act": "investigation",
       "bg": "library",
+      "locationKey": "library",
       "type": "dialogue",
+      "unlockTiming": "end",
       "setFlags": [
         "checked_qseal_log"
       ],
@@ -1374,7 +1736,7 @@
           "speaker": "narrator",
           "text": {
             "en": "[Sender Photons: 1 0 0 1 0 1] vs. [Receiver Photons: 1 1 0 0 1 1] — Error Rate: 50% (Before 8 PM). Status: Channel Aborted.",
-            "zh": "【发送端光子：1 0 0 1 0 1】对比【接收端光子：1 1 0 0 1 1】——误码率：50%（8 点前）。状态：信道已中断。"
+            "zh": "【发送端光子：1 0 0 1 0 1】对比【接收端光子：1 1 0 0 1 1】——误码率：50%（晚上 8 点前）。状态：信道已中断。"
           }
         },
         {
@@ -1404,37 +1766,46 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Before closing the manual, Ema's eyes caught two more underlined sections on the next page.",
-            "zh": "正要合上手册时，下一页两段画着重点线的内容又映入了艾玛眼帘。"
-          }
-        },
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "First: 'Factory Reset — To permanently overwrite classical storage so data cannot be recovered, a full reset requires at least 30 minutes.'",
-            "zh": "第一段写着：『恢复出厂设置——为彻底覆写经典存储区、防止数据复原，完整重置最少需要 30 分钟。』"
-          }
-        },
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "Second: 'Device Identity — Each terminal's calling ID is bound to a unique unknown quantum state. By the No-Cloning Theorem, physics forbids copying an unknown quantum state onto another device. A terminal ID can never be cloned.'",
-            "zh": "第二段写着：『设备身份——每部终端的通话 ID 均绑定独一无二的未知量子态。根据【量子不可克隆定理】，物理定律禁止完美复制未知量子态。任何人的设备 ID 都绝不可能被克隆到第二台手机上。』"
+            "en": "Curious what else the manual covered, Ema turned to the next page and scanned the underlined notes.",
+            "zh": "艾玛顺手往后翻了一页，目光落在两段画了重点线的说明上。"
           }
         },
         {
           "speaker": "ema",
-          "sprite": "shocked",
+          "sprite": "worried",
           "text": {
-            "en": "At least 30 minutes to reset... AND a phone's ID can never be cloned onto another phone?! Wait—let me tuck this booklet into my pocket too. There's even a short page at the back about 'Schrödinger's Cat Myths'... huh, weird, I'll skim it on the way!",
-            "zh": "重置最少要 30 分钟……而且每部手机的 ID 绝对没法克隆到另一部手机上！？等等，我把这本小册子也揣进口袋里吧。最后居然还附了一页“关于薛定谔的猫的常见误区”……真怪，路上顺便看一眼好了！"
+            "en": "Huh... 'To permanently overwrite classical storage, a factory reset takes at least 30 minutes.' That's way longer than a normal phone...",
+            "zh": "咦……“为彻底覆写经典存储区、防止数据复原，恢复出厂设置最少需要 30 分钟”？居然要花这么久啊……"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "[Witch Handbook Updated: Library Evidence & 3 Quantum Files added!]",
-            "zh": "【魔女图鉴已更新：收录图书室证物与 3 份量子档案！】"
+            "en": "Her finger slid down to the next paragraph—'Device Identity & The No-Cloning Theorem'.",
+            "zh": "她的指尖顺着纸页滑到下一段——标题写着『设备身份与量子不可克隆定理』。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "neutral",
+          "text": {
+            "en": "'Each phone's calling ID is bound to a unique unknown quantum state. Physics forbids making a perfect copy of an unknown quantum state, so a device ID can never be cloned onto another phone.' ...Whoa, so every phone's ID is truly one-of-a-kind.",
+            "zh": "“每部手机的通话 ID 都绑定着独一无二的未知量子态。物理定律禁止完美复制未知量子态，因此设备 ID 绝不可能被克隆到另一部手机上”……原来每部手机的 ID 都这么特殊啊。"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Deciding to bring the slim science booklet along just in case, Ema closed it—and caught sight of a short sidebar printed on the very back page.",
+            "zh": "艾玛觉得这本小册子说不定派得上用场，正准备合上揣进口袋，余光却扫到了封底印着的一小段专栏。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "neutral",
+          "text": {
+            "en": "'Common Myths: Did Opening the Box Kill Schrödinger's Cat?' ...Huh, interesting. Let me keep this in my pocket and skim it on the way.",
+            "zh": "“常见误区：打开盒子真的看死了薛定谔的猫吗？”……挺有意思的，揣进口袋里，路上顺便看一眼吧。"
           }
         }
       ],
@@ -1463,8 +1834,8 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "(It's time... I did everything I could. Listen closely to everyone's testimonies, spot the contradictions, and find the real culprit!)",
-            "zh": "（该走了……我已经尽了自己最大的努力。仔细听清每个人的证词，找出里面的矛盾，一定要查明真相！）"
+            "en": "(It's time... I've checked every clue I could find. Now let's listen closely in the trial and uncover the truth!)",
+            "zh": "（该走了……能查的线索我都查过了。接下来在审判庭上仔细听大家发言，一定要查明真相！）"
           }
         }
       ],
@@ -1503,7 +1874,15 @@
           "sprite": "cold",
           "text": {
             "en": "...I already admitted I misjudged Miria Saeki. For that, I apologize. Still, when I entered just after 8 PM, she was already dead and turning cold. If I killed her, why would I hand over the key?",
-            "zh": "……我承认之前误会了佐伯米莉亚，这点我道歉。但 8 点刚过我进门时，她早已断气且体温发凉。如果人是我杀的，我何必主动拿出钥匙。"
+            "zh": "……我承认之前误会了佐伯米莉亚，这点我道歉。但晚上 8 点刚过我进门时，她早已断气且体温发凉。如果人是我杀的，我何必主动拿出钥匙。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "Wait... I actually sent Miria-chan a message after dinner, before 8 PM—and she never replied at all.",
+            "zh": "等一下……其实晚饭后、不到晚上 8 点的时候，我给米莉亚发过一条消息，但她一直没有回复。"
           }
         },
         {
@@ -1517,16 +1896,16 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "Because you wanted to blame the Warden and slip away! Let us lay out the facts clearly—everything points solely to Nanoka Kurobe.",
-            "zh": "那不过是为了嫁祸给典狱长、好让自己脱身罢了！不妨把事实理清楚——一切都只指向黑部奈叶香一个人。"
+            "en": "That proves nothing. Let us lay out the timeline clearly—every fact points solely to Nanoka Kurobe.",
+            "zh": "那说明不了什么。不妨把时间线理清楚——所有事实都只指向黑部奈叶香一个人。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "(An-an-chan is pushing hard to convict Nanoka-chan... Wait—listen carefully to their testimony! Something in what they're claiming contradicts what I found in the Library!)",
-            "zh": "（安安咬定奈叶香就是凶手……等一下，仔细听她们的证词！其中有一句话，跟我在图书室查到的证据直接矛盾！）"
+            "en": "(An-an-chan is pushing hard to convict Nanoka-chan... Let me listen carefully to every word and compare it against the clues I gathered.)",
+            "zh": "（安安一口咬定奈叶香就是凶手……先冷静听清她们的每一句证词，再拿手头的线索逐条核对吧。）"
           }
         }
       ],
@@ -1537,12 +1916,12 @@
       "bg": "courtroom",
       "type": "cross_examination",
       "title": {
-        "en": "Testimony 1: The Events Around 8 PM",
-        "zh": "证言质询 1：晚上 8 点前后的经过"
+        "en": "Debate 1: The Events Around 8 PM",
+        "zh": "庭审质询 1：晚上 8 点前后的经过"
       },
       "instruction": {
-        "en": "Cycle through the statements (< / >). Press for details, or click [Object!] on the statement that contradicts your Witch Handbook!",
-        "zh": "逐句审视证词（可左右切换）。点击【追问】套取细节，或对存在矛盾的那句点击【指出矛盾】并出示证物！"
+        "en": "Select a highlighted phrase in the testimony (< / >). Click [Press] for details, or [Object!] when a phrase contradicts your Witch Handbook!",
+        "zh": "点击证词中的高亮词句（可左右切换发言）。可点击【追问】套取细节，发现矛盾时点击【反对】并出示证物！"
       },
       "resolutionType": "present_handbook",
       "acceptedItemIds": [
@@ -1556,25 +1935,62 @@
           "sprite": "worried",
           "text": {
             "en": "Just before 8 PM, I found that note in the lounge, ran into An-an-san, and we went down to the Punishment Cell together at 8 PM.",
-            "zh": "快 8 点的时候，我在会客厅看到便条后碰见了安安，晚上 8 点我们一起下了地下室。"
+            "zh": "快到晚上 8 点时，我在会客厅看到便条后碰见了安安，晚上 8 点我们一起下了地下室。"
           },
-          "pressFeedback": {
-            "speaker": "hanna",
-            "sprite": "worried",
-            "text": {
-              "en": "Nanoka-san even confirmed she saw us leaving the hallway right after 8 PM, so that timing is solid!",
-              "zh": "奈叶香也说过 8 点刚过看到我们离开走廊，所以这个时间绝对没错！"
+          "highlights": [
+            {
+              "id": "ce1_h1",
+              "phrase": {
+                "en": "at 8 PM",
+                "zh": "晚上 8 点"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "neutral",
+                  "text": {
+                    "en": "Are you completely sure it was 8 PM, Hanna-chan?",
+                    "zh": "你确定那是晚上 8 点吗，汉娜？"
+                  }
+                },
+                {
+                  "speaker": "hanna",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "Positive! The note said 8 PM, and Nanoka-san even confirmed she saw us leaving the hallway right after 8 PM!",
+                    "zh": "肯定没错！便条上写的就是晚上 8 点，而且奈叶香也说 8 点刚过看见我们离开走廊了！"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Wait—could you have gotten the time wrong? Maybe it wasn't 8 PM!",
+                    "zh": "等等——你们会不会记错时间了？说不定并不是晚上 8 点！"
+                  }
+                },
+                {
+                  "speaker": "nanoka",
+                  "sprite": "cold",
+                  "text": {
+                    "en": "No, I checked my phone right before entering the cell after they left. It was just past 8 PM. Their arrival time isn't the lie.",
+                    "zh": "不，我在她们离开后进门前看过手机时间，确实刚过 8 点。她们下楼的时间并没有撒谎。"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "(Ugh, that wasn't it... Let me check the rest of their statements carefully.)",
+                    "zh": "（唔，这个时间点没有矛盾……再仔细看看后面的证词吧。）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "hanna",
-            "sprite": "worried",
-            "text": {
-              "en": "Eh? B-but Nanoka-san saw us there too! Nothing contradicts us walking down at 8 PM, Ema-san!",
-              "zh": "欸？可、可是奈叶香也看见我们了呀！我们晚上 8 点下楼这件事本身并没有矛盾哦，艾玛！"
-            }
-          }
+          ]
         },
         {
           "id": "ce1_s2",
@@ -1584,41 +2000,97 @@
             "en": "Outside the heavy iron door, we clearly heard Miria-san screaming in pain—though we left without looking through the window.",
             "zh": "在厚铁门外，我们清清楚楚听到米莉亚痛苦的惨叫——虽然没透过小窗往里看就回去了。"
           },
-          "pressFeedback": {
-            "speaker": "ema",
-            "sprite": "determined",
-            "text": {
-              "en": "(Hanna-chan is telling the truth about what she heard, and admits she never visually saw Miria-chan. Check the next statement for a claim that clashes directly with hard evidence!)",
-              "zh": "（汉娜确实听到了惨叫，而且她也坦白没亲眼看见米莉亚。再听听后面的证词，找出和硬证据直接冲突的断言！）"
+          "highlights": [
+            {
+              "id": "ce1_h2",
+              "phrase": {
+                "en": "screaming in pain",
+                "zh": "痛苦的惨叫"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "Hanna-chan, you only heard her voice through the thick door, right? You didn't actually see her alive?",
+                    "zh": "汉娜，你只是隔着厚铁门听到了声音对吧？并没有亲眼看到她还活着？"
+                  }
+                },
+                {
+                  "speaker": "hanna",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "Y-yes, the iron door is thick, so we didn't see inside... b-but that voice was definitely Miria-san's!",
+                    "zh": "是、是的，铁门很厚所以没看见里面……可、可那声音绝对是米莉亚没错啊！"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Wait—maybe you didn't actually hear Miria-chan's voice at all!",
+                    "zh": "等等——说不定你当时根本没听到米莉亚的声音！"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "defensive",
+                  "text": {
+                    "en": "Both Hanna and I stood right there. Calling her a liar without first proving anything happened before 8 PM is baseless.",
+                    "zh": "吾辈和汉娜当时都在门外。在证明 8 点前出过事之前，单凭空口就说她听错了，毫无根据。"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "(Right... Hanna-chan really did hear a sound. I need to first break the claim about what happened BEFORE 8 PM!)",
+                    "zh": "（也是……汉娜确实听到了声音。我得先找到跟 8 点前硬证据直接冲突的那句话！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "anan",
-            "sprite": "defensive",
-            "text": {
-              "en": "Hanna merely stated what she heard with her own ears. You cannot dismiss her testimony before breaking the timeline.",
-              "zh": "汉娜只是如实说出自己听到的声音。还没打破前提之前，你凭什么否定她？"
-            }
-          }
+          ]
         },
         {
           "id": "ce1_s3",
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "Before 8 PM, nobody interfered with Miria at all—even the message Ema sent after dinner simply went ignored because Miria felt too guilty to reply!",
-            "zh": "晚上 8 点之前根本没人动过米莉亚——就连艾玛晚饭后发的消息，也只是米莉亚心虚故意没回罢了！"
+            "en": "Before 8 PM, nobody interfered with Miria at all—if she didn't answer your message, she was probably just too ashamed about destroying the balloon!",
+            "zh": "晚上 8 点之前根本没人动过米莉亚——她没回你消息，八成只是因为毁了热气球没脸见你罢了！"
           },
-          "pressFeedback": {
-            "speaker": "anan",
-            "sprite": "defensive",
-            "text": {
-              "en": "What else could it be? A private chat between two phones cannot just vanish—unless you have proof someone meddled with it!",
-              "zh": "不然还能是什么？两部手机之间的私信又不会凭空消失——除非你有证据证明有人动了手脚！"
+          "highlights": [
+            {
+              "id": "ce1_h3",
+              "phrase": {
+                "en": "nobody interfered with Miria at all",
+                "zh": "晚上 8 点之前根本没人动过米莉亚"
+              },
+              "isContradiction": true,
+              "pressDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "How can you be so sure nobody interfered with Miria-chan or my message before 8 PM?",
+                    "zh": "你怎么能这么肯定，晚上 8 点前没人干扰过米莉亚或者我的消息？"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "defensive",
+                  "text": {
+                    "en": "Because she was locked alone in the Punishment Cell! A private message between two phones doesn't just get tampered with out of thin air—unless you have proof!",
+                    "zh": "因为她一个人被关在惩罚室里啊！两部手机之间的私信又不会凭空被动了手脚——除非你拿得出证据！"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": true
+          ]
         },
         {
           "id": "ce1_s4",
@@ -1626,39 +2098,94 @@
           "sprite": "defensive",
           "text": {
             "en": "Nanoka entered alone right after 8 PM and holds the cell key. There is no other possibility—let us vote and end this trial!",
-            "zh": "8 点刚过独自进门、手里还握着钥匙的人只有奈叶香。没有其他可能了——尽快投票结束审判吧！"
+            "zh": "晚上 8 点刚过独自进门、手里还握着钥匙的人只有奈叶香。没有其他可能了——尽快投票结束审判吧！"
           },
-          "pressFeedback": {
-            "speaker": "nanoka",
-            "sprite": "cold",
-            "text": {
-              "en": "She's rushing the vote. Don't argue with her conclusion—shatter her claim about what happened before 8 PM, Ema Sakuraba.",
-              "zh": "她在急着催投票。别跟结论纠缠——去击破她关于 8 点之前的断言，樱羽艾玛。"
+          "highlights": [
+            {
+              "id": "ce1_h4",
+              "phrase": {
+                "en": "holds the cell key",
+                "zh": "手里还握着钥匙"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "Nanoka-chan only picked up the key from the floor after finding the body...",
+                    "zh": "奈叶香只是发现尸体后在地上捡到的钥匙……"
+                  }
+                },
+                {
+                  "speaker": "nanoka",
+                  "sprite": "cold",
+                  "text": {
+                    "en": "Don't waste breath defending my key, Ema Sakuraba. Break her premise that nothing happened before 8 PM.",
+                    "zh": "别替我辩解钥匙的事了，樱羽艾玛。先击破她“晚上 8 点前什么都没发生”的前提。"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Objection! Having the key doesn't make Nanoka-chan the killer!",
+                    "zh": "反对！拿着钥匙并不能说明奈叶香就是凶手！"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "defensive",
+                  "text": {
+                    "en": "She literally admitted she entered at 8 PM and locked the door with that key! Point to an actual contradiction in our facts, Ema!",
+                    "zh": "她本人都承认 8 点刚过进门并用那把钥匙锁了门！你要反驳就拿出与事实直接矛盾的证据啊！"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "(She brushed it off... I need to point directly at a claim that clashes with hard evidence!)",
+                    "zh": "（被她顶回来了……得直接指认那句与确凿证据矛盾的发言！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "anan",
-            "sprite": "defensive",
-            "text": {
-              "en": "Nanoka herself admitted she entered right after 8 PM with the key! Point to an actual factual contradiction, Ema!",
-              "zh": "奈叶香自己都承认 8 点刚过进门拿了钥匙！你要反驳就指出真正的事实矛盾啊，艾玛！"
-            }
-          }
+          ]
         }
       ],
       "presentPrompt": {
-        "en": "OBJECTION! Present the Evidence or Quantum File disproving that Ema's message before 8 PM was simply ignored with no interference:",
-        "zh": "异议！从【魔女图鉴】出示证据，戳穿“8 点前没人干预消息、只是米莉亚心虚没回”："
+        "en": "OBJECTION! Present the Evidence or Quantum File proving someone DID interfere with Ema's message before 8 PM:",
+        "zh": "反对！从【魔女图鉴】出示证据，证明晚上 8 点前确实有人在中间干扰了艾玛发给米莉亚的消息："
       },
-      "wrongEvidenceFeedback": {
-        "speaker": "anan",
-        "sprite": "defensive",
-        "text": {
-          "en": "How does that prove anything happened to your message before 8 PM?! Check what you actually uncovered in the Library!",
-          "zh": "这个怎么能证明你 8 点前的消息出过问题！？再好好翻翻你在图书室查到的记录吧！"
+      "wrongEvidenceDialogue": [
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Look at this! Doesn't this prove someone interfered before 8 PM?!",
+            "zh": "看这个！这不就能证明晚上 8 点前有人动过手脚吗！？"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "defensive",
+          "text": {
+            "en": "...Are you joking? That doesn't tell us anything about what happened to your message before 8 PM! Stop stalling with random guesses!",
+            "zh": "……你在开玩笑吗？这跟晚上 8 点前你的消息有没有被干扰有什么关系！？别拿毫不相干的东西拖延时间！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "(Urk... she's right, that doesn't directly prove interference before 8 PM. Think—what did I uncover when I checked my message in the Library?)",
+            "zh": "（唔……确实不够直接。再想想——我在图书室检查那条消息时，查出了什么记录？）"
+          }
         }
-      },
+      ],
       "nextScene": "trial_ce1_resolved"
     },
     "trial_ce1_resolved": {
@@ -1670,24 +2197,24 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "Wait a second!! Miria-chan didn't ignore my message—she never even got to read it!",
-            "zh": "等一下！！米莉亚根本不是故意不回我晚饭后发的消息——她压根就没能读到！"
+            "en": "OBJECTION!! Miria-chan didn't ignore my message out of guilt—she never even got to read it!",
+            "zh": "我反对！！米莉亚根本不是因为心虚没回我消息——她压根就没能读到！"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "According to the terminal manual in the Library, our phones encrypt messages with single photons! When I tapped my message 5 times to inspect the photon states, the log was full of mismatched bits before 8 PM!",
-            "zh": "图书室的终端手册里写着，我们的手机私信用单光子加密！我按说明连续点了 5 次消息查看光子状态，结果 8 点之前出现了大量误码！"
+            "en": "I found the Prison Terminal Technical Manual in the Library! Our phones encrypt private chats with single photons. When I tapped my message 5 times to check the photon states, the log showed a 50% error rate BEFORE 8 PM!",
+            "zh": "我在图书室找到了《监牢终端技术手册》！我们的手机私信用单光子加密。我按说明连续点了 5 次消息查看光子状态，结果晚上 8 点前出现了高达 50% 的误码！"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "Because measuring unknown photons with the wrong filter disturbs their state, that burst of errors proves ONE thing: someone had my message to Miria-chan intercepted in transit before 8 PM!",
-            "zh": "只要有人在中间拦截光子、猜错了滤光片去测，就会改写光子状态并留下大量误码。这证明——早在晚上 8 点之前，就有人在中间拦截了我发给米莉亚的消息！"
+            "en": "Because measuring unknown photons with the wrong filter disturbs their state, that spike of errors proves ONE thing: someone had my message to Miria-chan intercepted in transit before 8 PM!",
+            "zh": "只要有人在传输途中拦截光子、猜错了滤光片去测，就会改写光子状态并留下大量误码。这证明——早在晚上 8 点之前，就有人在中间拦截了我发给米莉亚的消息！"
           }
         },
         {
@@ -1695,15 +2222,15 @@
           "sprite": "shocked",
           "text": {
             "en": "W-wait a minute...! Right after dinner, Nanoka-san stayed sitting in the corner of the dining hall until almost 8 PM—I saw her there the whole time!",
-            "zh": "等、等一下……！晚饭后快到 8 点那会儿，奈叶香一直坐在食堂角落里，我全程都看见她没离开过呀！"
+            "zh": "等、等一下……！晚饭后快到晚上 8 点那会儿，奈叶香一直坐在食堂角落里，我全程都看见她没离开过呀！"
           }
         },
         {
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "...Exactly. I never left the dining hall or met any guard before 8 PM. Someone ELSE was already moving against Miria before 8 PM—which matches her body already turning cold when I found her.",
-            "zh": "……没错。8 点之前我既没离开过食堂，也没碰过任何看守。也就是说，8 点前就已经有【别人】在暗中动手了——这和我 8 点刚过摸到尸体已经发凉也完全吻合。"
+            "en": "...Exactly. I never left the dining hall or spoke to any guard before 8 PM. Someone ELSE was already moving against Miria before 8 PM—which also matches her body already turning cold when I found her just after 8 PM.",
+            "zh": "……没错。晚上 8 点之前我既没离开过食堂，也没接触过任何看守。也就是说，8 点前就已经有【别人】在暗中动手了——这和我 8 点刚过摸到尸体已经发凉也完全吻合。"
           }
         },
         {
@@ -1730,8 +2257,8 @@
       "bg": "courtroom",
       "type": "choice",
       "prompt": {
-        "en": "[DEDUCTION] If Miria was already dead before 8 PM, how could Hanna hear Miria's scream through the door at 8 PM?",
-        "zh": "【推理拆解】如果米莉亚在 8 点前就已遇害，汉娜晚上 8 点隔着铁门听到的惨叫是怎么回事？"
+        "en": "[DEDUCTION 1] If Miria was already dead before 8 PM, how could Hanna hear Miria's scream through the door at 8 PM?",
+        "zh": "【推理拆解 1】如果米莉亚在晚上 8 点前就已遇害，汉娜 8 点隔着铁门听到的惨叫是怎么回事？"
       },
       "choices": [
         {
@@ -1741,7 +2268,7 @@
             "zh": "语音是经典信息——凶手把米莉亚的惨叫录音设为来电铃声，站在门外掐点拨号重播！"
           },
           "isCorrect": true,
-          "nextScene": "trial_ce2_setup"
+          "nextScene": "trial_r2_phone_setup"
         },
         {
           "id": "r1b_opt_teleport",
@@ -1750,14 +2277,32 @@
             "zh": "凶手用量子纠缠把之前的惨叫跨时间传送到了晚上 8 点。"
           },
           "isCorrect": false,
-          "feedback": {
-            "speaker": "nanoka",
-            "sprite": "cold",
-            "text": {
-              "en": "Stop talking sci-fi nonsense, Ema Sakuraba. Entanglement doesn't send messages through time. Think of an ordinary classical feature on every phone.",
-              "zh": "别说科幻胡话了，樱羽艾玛。量子纠缠不能跨时间传话。想想手机上最普通的经典音频功能。"
+          "feedbackDialogue": [
+            {
+              "speaker": "ema",
+              "sprite": "determined",
+              "text": {
+                "en": "Could the killer have used quantum entanglement to send Miria-chan's earlier scream forward to 8 PM?!",
+                "zh": "会不会是凶手用量子纠缠，把米莉亚之前的惨叫跨时间传送到了晚上 8 点！？"
+              }
+            },
+            {
+              "speaker": "nanoka",
+              "sprite": "cold",
+              "text": {
+                "en": "Stop talking sci-fi nonsense, Ema Sakuraba. Quantum entanglement cannot send messages faster than light or forward in time.",
+                "zh": "别说科幻胡话了，樱羽艾玛。量子纠缠既不能超光速通信，更不能把声音跨时间传送。"
+              }
+            },
+            {
+              "speaker": "ema",
+              "sprite": "worried",
+              "text": {
+                "en": "(Right, that makes no sense... Think of a plain, ordinary classical feature every phone already has!)",
+                "zh": "（也是，那根本不科学……想想每部手机原本就有的普通经典音频功能吧！）"
+              }
             }
-          }
+          ]
         },
         {
           "id": "r1b_opt_hanna_lied",
@@ -1766,21 +2311,43 @@
             "zh": "汉娜在撒谎，她和别人串通编造了惨叫。"
           },
           "isCorrect": false,
-          "feedback": {
-            "speaker": "hanna",
-            "sprite": "shocked",
-            "text": {
-              "en": "Wh-what?! I swear I really heard Miria-san's voice! Why on earth would I lie about that?!",
-              "zh": "什、什么呀！？我发誓我真的听见米莉亚的声音了！我干嘛编这种谎话啊！？"
+          "feedbackDialogue": [
+            {
+              "speaker": "ema",
+              "sprite": "determined",
+              "text": {
+                "en": "Maybe there was never any scream at 8 PM—Hanna-chan just made it up!",
+                "zh": "说不定晚上 8 点根本没有惨叫——是汉娜在撒谎！"
+              }
+            },
+            {
+              "speaker": "hanna",
+              "sprite": "shocked",
+              "text": {
+                "en": "Wh-what?! I swear I really heard Miria-san's voice! Why on earth would I lie to frame Nanoka-san?!",
+                "zh": "什、什么呀！？我发誓我真的听见米莉亚的声音了！我干嘛编谎话去陷害奈叶香啊！？"
+              }
+            },
+            {
+              "speaker": "ema",
+              "sprite": "worried",
+              "text": {
+                "en": "(Sorry, Hanna-chan... She really did hear Miria-chan's voice. So how could Miria-chan's voice play from inside an empty room?)",
+                "zh": "（对不起汉娜……她确实听到了米莉亚的声音。那么，怎么才能让屋里响起米莉亚的声音呢？）"
+              }
             }
-          }
+          ]
         }
       ]
     },
-    "trial_ce2_setup": {
+    "trial_r2_phone_setup": {
       "act": "trial",
       "bg": "courtroom",
       "type": "dialogue",
+      "unlockTiming": "end",
+      "unlockProfileUpdates": [
+        "upd_anan_magic"
+      ],
       "lines": [
         {
           "speaker": "ema",
@@ -1802,40 +2369,184 @@
           "speaker": "hanna",
           "sprite": "shocked",
           "text": {
-            "en": "W-wait a second...! An-an-san... when we stood outside the door at 8 PM, your hand was in your pocket right before the scream! And when you whispered 'Let's go back', I just agreed without even checking the window...!",
-            "zh": "等、等一下……！安安……晚上 8 点在门外时，惨叫响起来前你的手一直插在口袋里！而且你低声说了句“回去吧”以后，我连小窗都没看就跟着回去了……！"
+            "en": "W-wait a second...! An-an-san... when we stood outside the door at 8 PM, your hand was in your pocket right before the scream! And I really wanted to peek through the window, b-but the moment you whispered 'Let's go back', I didn't even question it and just walked away...!",
+            "zh": "等、等一下……！安安……晚上 8 点在门外时，惨叫响起来前你的手一直插在口袋里！而且我明明很想往小窗里看看情况，可你低声说了句“回去吧”，我居然连犹豫都没犹豫就听话走了……！"
           }
         },
         {
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "An-an Natsume's magic is mild persuasion through her spoken voice. That's how she stopped Hanna from looking inside—and how she could trick a guard into handing over the cell key or checking the relay room.",
-            "zh": "夏目安安的魔法是用声音进行轻度洗脑。她不仅能借此阻止汉娜看小窗——甚至能骗巡逻看守去查中继室、交出惩罚室钥匙。"
+            "en": "...So that's what I saw earlier. An-an Natsume—you usually communicate with a sketchbook and almost never speak aloud. When I touched a cup in the lounge earlier, my [Vision] showed a fragment of people obeying your spoken words.",
+            "zh": "……原来我之前看到的片段就是这个。夏目安安——你平时总用素描本交流、几乎不开口。之前我触碰会客厅的物品触发【幻视】，看到过别人对你开口说出的指令言听计从的画面。"
+          }
+        },
+        {
+          "speaker": "nanoka",
+          "sprite": "serious",
+          "text": {
+            "en": "Your magic is mild [Brainwash] through your voice, isn't it? That's how you kept Hanna from looking inside—and how you could even order a patrol guard to check the relay room or hand over the cell key.",
+            "zh": "你的魔法是用声音进行的轻度【洗脑】吧？不仅能让汉娜放弃查看小窗——连巡逻看守只要被你用话术骗过，也会听你的去查中继室、甚至交出惩罚室钥匙。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "Ridiculous!! Even if you spin that fairy tale—the phone I picked up beside Miria was factory-reset! And the manual says resetting takes at least 30 minutes! I was only in that room for five minutes—I couldn't possibly have wiped Miria's phone!",
-            "zh": "荒谬！！就算你们编出这套说辞——吾辈在米莉亚旁边捡起的手机可是恢复出厂设置的状态！手册里明明写着重置最少要 30 分钟！吾辈进屋才五分钟，怎么可能现场清空米莉亚的手机！？"
-          }
-        },
-        {
-          "speaker": "ema",
-          "sprite": "shocked",
-          "text": {
-            "en": "(30 minutes... wait—she's right, nobody could wipe Miria-chan's phone in 5 minutes! Unless...)",
-            "zh": "（30 分钟……没错，5 分钟内确实不可能清空米莉亚的手机！除非……）"
+            "en": "Ridiculous!! That's pure speculation! If Miria's phone really had a fake scream ringtone, why was the phone I handed Ema completely wiped?!",
+            "zh": "荒谬！！全都是你的臆测！如果米莉亚的手机里真设了什么惨叫铃声，吾辈递给艾玛的那部手机怎么会被彻底清空！？"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "You DIDN'T wipe Miria-chan's phone in the cell! You wiped YOUR OWN phone beforehand in the infirmary—and when you knelt beside Miria-chan's body, you SWAPPED it for hers!",
-            "zh": "你根本不是在现场清空了米莉亚的手机！你是在医务室提前清空了【你自己】的手机——然后趁着蹲在尸体旁边的混乱瞬间，把两部手机【掉包】了！"
+            "en": "Because you wiped it to destroy the evidence once we entered the room!",
+            "zh": "因为你趁大家进屋发现尸体的时候，顺手清空了数据销毁证据！"
+          }
+        },
+        {
+          "speaker": "warden",
+          "sprite": "amused",
+          "text": {
+            "en": "Ah, quick interjection before you guys go in circles—for security reasons, our phones overwrite all classical storage during a factory reset so data can't be recovered. A full reset takes at least 30 minutes.",
+            "zh": "啊，插一句免得你们绕弯子——为了防止数据被复原，这批手机恢复出厂设置时做了特殊覆写，最少也得花【30 分钟】左右哦。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "shocked",
+          "text": {
+            "en": "(At least 30 minutes... just like the technical manual in the Library said!)",
+            "zh": "（最少 30 分钟……跟我在图书室技术手册里看到的一模一样！）"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "defensive",
+          "text": {
+            "en": "Ha! Did you hear the Warden?! Resetting a phone takes at least 30 minutes—and I picked up that phone and handed it to you only a few minutes after we entered the cell! It was physically impossible for me to wipe Miria's phone!",
+            "zh": "哼！听见典狱长的话了吧！？恢复出厂设置最少需要【30 分钟】——可吾辈进屋才没几分钟，就把手机捡起来递给你了！吾辈根本不可能清空米莉亚的手机！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "(Wait... resetting takes 30 minutes, and An-an-chan really only had a few minutes inside the cell... Then HOW did a freshly factory-reset phone end up in my hands?!)",
+            "zh": "（等等……重置最少要 30 分钟，安安进屋确实只有短短几分钟……那一部刚刚恢复出厂设置的手机，到底是怎么落到我手里的！？）"
+          }
+        }
+      ],
+      "next": "trial_r2_swap_choice"
+    },
+    "trial_r2_swap_choice": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "choice",
+      "prompt": {
+        "en": "[DEDUCTION 2 — THE 30-MINUTE PARADOX] If factory-resetting takes 30 minutes and An-an only had a few minutes in the cell, how did a wiped phone end up beside Miria?",
+        "zh": "【推理拆解 2 — 30 分钟的矛盾】既然恢复出厂设置最少要 30 分钟、安安进屋只有几分钟，尸体旁的空白手机究竟是怎么来的？"
+      },
+      "choices": [
+        {
+          "id": "r2_opt_miria_reset",
+          "label": {
+            "en": "Miria factory-reset her own phone inside the cell before she died.",
+            "zh": "是米莉亚生前自己在惩罚室里提前把手机恢复出厂设置的。"
+          },
+          "isCorrect": false,
+          "feedbackDialogue": [
+            {
+              "speaker": "ema",
+              "sprite": "determined",
+              "text": {
+                "en": "Could Miria-chan have reset her own phone beforehand while she was in the cell?",
+                "zh": "会不会是米莉亚在惩罚室里提前自己恢复了出厂设置？"
+              }
+            },
+            {
+              "speaker": "nanoka",
+              "sprite": "cold",
+              "text": {
+                "en": "Think, Ema Sakuraba. Miria's hands were bound to the frame the entire time—and if her phone was already wiped before 8 PM, it couldn't have played a ringtone at 8 PM.",
+                "zh": "动动脑子，樱羽艾玛。米莉亚双手一直被绑在架子上——而且如果 8 点前手机就已经清空，8 点怎么还能播放惨叫铃声？"
+              }
+            },
+            {
+              "speaker": "ema",
+              "sprite": "worried",
+              "text": {
+                "en": "(Ugh, right! That contradicts the 8 PM scream completely... Think again!)",
+                "zh": "（唔，对哦！那样连 8 点的惨叫都解释不通了……再好好想想！）"
+              }
+            }
+          ]
+        },
+        {
+          "id": "r2_opt_shortcut",
+          "label": {
+            "en": "An-an used a secret shortcut to finish the 30-minute reset in under 5 minutes.",
+            "zh": "安安用了某种隐藏快捷技巧，不到 5 分钟就完成了 30 分钟的重置。"
+          },
+          "isCorrect": false,
+          "feedbackDialogue": [
+            {
+              "speaker": "ema",
+              "sprite": "determined",
+              "text": {
+                "en": "Maybe there's some hidden shortcut to wipe the phone in just a few minutes!",
+                "zh": "说不定有什么隐藏技巧，几分钟就能把手机数据全清空！"
+              }
+            },
+            {
+              "speaker": "anan",
+              "sprite": "defensive",
+              "text": {
+                "en": "Then demonstrate it right here! The Warden and your precious manual both said overwriting the storage takes at least 30 minutes. Stop inventing excuses!",
+                "zh": "那你当场演示给吾辈看啊！典狱长刚才都说了，彻底覆写存储区最少需要 30 分钟。别拿毫无根据的借口胡搅蛮缠！"
+              }
+            },
+            {
+              "speaker": "ema",
+              "sprite": "worried",
+              "text": {
+                "en": "(She's right—there's no shortcut to beat the 30-minute overwrite... Wait: what if the phone wiped in 30 minutes WASN'T Miria-chan's phone?!)",
+                "zh": "（确实，30 分钟的覆写不可能跳过……等等：如果花 30 分钟提前清空的那部手机，根本就不是米莉亚的手机呢！？）"
+              }
+            }
+          ]
+        },
+        {
+          "id": "r2_opt_swap",
+          "label": {
+            "en": "An-an wiped HER OWN phone beforehand in the infirmary, then swapped it for Miria's during the chaos!",
+            "zh": "安安在医务室提前清空了自己的手机，进屋后趁乱和米莉亚的手机掉了包！"
+          },
+          "isCorrect": true,
+          "nextScene": "trial_ce2_setup"
+        }
+      ]
+    },
+    "trial_ce2_setup": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "That's it!! You DIDN'T wipe Miria-chan's phone in the cell! Between 8 PM and 9 PM, you were sitting alone in the infirmary—plenty of time for a 30-minute factory reset on YOUR OWN phone!",
+            "zh": "我明白了！！你根本不是在现场清空了米莉亚的手机！晚上 8 点到 9 点之间，你一个人待在医务室里——足够花 30 分钟把【你自己】的手机提前恢复出厂设置！"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Then when we opened the cell around 9 PM and everyone froze in shock, you crouched beside Miria-chan's feet and SWAPPED your pre-wiped phone for Miria-chan's real one in an instant!",
+            "zh": "然后晚上 9 点大家推开门震惊发愣的那几分钟里，你蹲在米莉亚脚边，一瞬间就把提前清空的自己手机和米莉亚的真手机【掉包】了！"
           }
         },
         {
@@ -1850,8 +2561,8 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "(She's cornered and panicking! Listen closely to An-an-chan's desperate defense—one of her claims directly violates what I read in the Library manual!)",
-            "zh": "（她慌了！仔细听安安接下来的辩解——里面一定有一句，跟我在图书室手册里看到的物理铁律直接矛盾！）"
+            "en": "(An-an-chan is getting desperate... Listen closely to her argument and check every claim against what I have in my Witch Handbook.)",
+            "zh": "（安安明显慌了……先仔细听完她的辩解，再拿图鉴里的线索一一核对。）"
           }
         }
       ],
@@ -1862,12 +2573,12 @@
       "bg": "courtroom",
       "type": "cross_examination",
       "title": {
-        "en": "Testimony 2: An-an's Desperate Denial",
-        "zh": "证言质询 2：安安关于手机掉包的狡辩"
+        "en": "Debate 2: An-an's Denial of the Phone Swap",
+        "zh": "庭审质询 2：安安关于手机掉包的辩解"
       },
       "instruction": {
-        "en": "Spot the claim in An-an's defense that violates quantum physics (< / >), click [Object!], and present the contradicting Quantum File!",
-        "zh": "在安安的辩解中找出违背量子物理铁律的那一句（可左右切换），点击【指出矛盾】并出示对应的【量子档案】！"
+        "en": "Select the flawed phrase in An-an's defense (< / >), click [Object!], and present the contradicting Quantum File from your Witch Handbook!",
+        "zh": "点选安安辩解中的高亮词句（可左右切换），找出破绽后点击【反对】并出示对应的【量子档案】！"
       },
       "resolutionType": "present_handbook",
       "acceptedItemIds": [
@@ -1882,107 +2593,247 @@
             "en": "That wiped phone on the evidence desk IS Miria's! All the prison phones look identical—you can't prove I swapped anything!",
             "zh": "证物台上那部空白手机就是米莉亚的！监牢配发的手机长得一模一样——你根本证明不了吾辈掉包了！"
           },
-          "pressFeedback": {
-            "speaker": "ema",
-            "sprite": "determined",
-            "text": {
-              "en": "(From the outside, all the phones really do look identical... Keep listening to see how she tries to dodge a phone-call test!)",
-              "zh": "（光从外观上看，大家的手机确实一模一样……继续听听她怎么躲避当庭拨号验证！）"
+          "highlights": [
+            {
+              "id": "ce2_h1",
+              "phrase": {
+                "en": "look identical",
+                "zh": "长得一模一样"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "They do look the same on the outside... but each phone still has its own calling ID, right?",
+                    "zh": "外观确实一模一样……可每部手机总有各自的通话 ID 吧？"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "panic",
+                  "text": {
+                    "en": "Tch... Don't think you can trap me with something that simple! Listen to my next point!",
+                    "zh": "切……别以为这种小把戏就能难倒吾辈！听吾辈下一句！"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Objection! There must be a scratch or mark on the casing to tell them apart!",
+                    "zh": "反对！外壳上肯定能看出划痕或者区别才对！"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "defensive",
+                  "text": {
+                    "en": "Look at it yourself—every prison phone is the exact same blank model! Stop guessing wildly!",
+                    "zh": "你自己看清楚——监牢发的全是完全相同的机型！别瞎猜了！"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "(She's right, you can't tell from the outside... Keep checking her next statements!)",
+                    "zh": "（确实，光看外壳分不出来……再听听她后面怎么说！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "anan",
-            "sprite": "defensive",
-            "text": {
-              "en": "Can you tell them apart just by staring at the case? No! Keep listening before yelling nonsense!",
-              "zh": "你光盯着外壳就能分清是谁的手机吗？不能吧！别急着乱喊，听完再说！"
-            }
-          }
+          ]
         },
         {
           "id": "ce2_s2",
           "speaker": "anan",
           "sprite": "panic",
           "text": {
-            "en": "Wait—don't tell me you're planning to dial Miria's ID right now to see which phone rings?! That wouldn't prove a thing!",
-            "zh": "等等——你该不会打算现在拨打米莉亚的 ID，看哪部手机会响吧！？就算打了也什么都证明不了！"
+            "en": "Wait—don't tell me you're planning to dial Miria's ID right now to see which phone rings?! Even if another phone rang, that wouldn't prove a thing!",
+            "zh": "等等——你该不会打算现在拨打米莉亚的 ID，看在场哪部手机会响吧！？就算有别的手机响了，也根本算不上决定性证据！"
           },
-          "pressFeedback": {
-            "speaker": "anan",
-            "sprite": "panic",
-            "text": {
-              "en": "Why? Because a phone ringing doesn't prove it's Miria's original device! Listen to my next point!",
-              "zh": "为什么？因为响铃根本不能证明那就是米莉亚原本的手机！听吾辈下一句！"
+          "highlights": [
+            {
+              "id": "ce2_h2",
+              "phrase": {
+                "en": "wouldn't prove a thing",
+                "zh": "根本算不上决定性证据"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Why wouldn't dialing Miria-chan's ID prove which phone is hers?!",
+                    "zh": "为什么拨打米莉亚的 ID 还不能证明哪部手机是她的！？"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "panic",
+                  "text": {
+                    "en": "Because a phone ringing doesn't prove it's Miria's original hardware! Listen to my next statement!",
+                    "zh": "因为响铃根本证明不了那就是米莉亚原本的机器！听吾辈下一句！"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Wait—if a phone rings when I dial Miria-chan, of course it's hers!",
+                    "zh": "等等——拨打米莉亚的号码响起来的，当然就是她的手机啊！"
+                  }
+                },
+                {
+                  "speaker": "nanoka",
+                  "sprite": "serious",
+                  "text": {
+                    "en": "Wait for her actual excuse, Ema Sakuraba—see how she tries to explain away the ID first.",
+                    "zh": "先听她下一句给出的具体理由，樱羽艾玛——看看她怎么解释 ID 的问题。"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "(Right... let me check the next statement!)",
+                    "zh": "（对……我先看看下一句！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "nanoka",
-            "sprite": "serious",
-            "text": {
-              "en": "Wait for her reason, Ema Sakuraba—she's about to claim why dialing Miria's ID wouldn't count as proof.",
-              "zh": "先听她给出的理由，樱羽艾玛——她下一句就要解释为什么拨号不算证据了。"
-            }
-          }
+          ]
         },
         {
           "id": "ce2_s3",
           "speaker": "anan",
           "sprite": "panic",
           "text": {
-            "en": "Even if another phone rings when you dial Miria's ID, the real killer could have just copied Miria's quantum device ID onto my phone to frame me!",
-            "zh": "就算你拨打米莉亚的 ID 时别的手机响了，也可能是真凶把米莉亚的量子设备 ID 复制到吾辈手机上，好借此嫁祸给吾辈！"
+            "en": "If the real killer simply copied Miria's quantum device ID onto someone else's phone, then whichever phone rings is just a rigged trap to frame an innocent person!",
+            "zh": "只要真凶事先把米莉亚的量子设备 ID 复制到别人的手机上，无论现在响起来的是谁的手机，都不过是嫁祸无辜者的陷阱罢了！"
           },
-          "pressFeedback": {
-            "speaker": "anan",
-            "sprite": "panic",
-            "text": {
-              "en": "Digital IDs and SIM data get cloned all the time! Why couldn't someone copy Miria's quantum ID onto a second phone?!",
-              "zh": "数字编号和手机卡数据本来就能复制啊！凭什么不能把米莉亚的量子 ID 复制到第二部手机上！？"
+          "highlights": [
+            {
+              "id": "ce2_h3",
+              "phrase": {
+                "en": "copied Miria's quantum device ID onto someone else's phone",
+                "zh": "把米莉亚的量子设备 ID 复制到别人的手机上"
+              },
+              "isContradiction": true,
+              "pressDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Wait—you think someone could just copy a quantum device ID onto a second phone?!",
+                    "zh": "等等——你觉得谁能随便把量子设备 ID 复制到第二部手机上吗！？"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "panic",
+                  "text": {
+                    "en": "Digital IDs and SIM cards get cloned all the time! Why couldn't the real killer duplicate an ID onto another phone?!",
+                    "zh": "数字编号和手机卡数据本来就能随便复制啊！凭什么真凶就不能把 ID 克隆到别的手机上！？"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": true
+          ]
         },
         {
           "id": "ce2_s4",
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "So dialing her ID is a meaningless trap! Stop wasting time—vote for Nanoka already!",
-            "zh": "所以当庭拨号根本就是毫无意义的陷阱！别再浪费时间了——快投给奈叶香吧！"
+            "en": "So dialing her ID proves nothing! Stop wasting everyone's time—vote for Nanoka already!",
+            "zh": "所以当庭拨号什么都证明不了！别再浪费大家时间了——快投给奈叶香吧！"
           },
-          "pressFeedback": {
-            "speaker": "nanoka",
-            "sprite": "cold",
-            "text": {
-              "en": "Refute her claim that a quantum ID can be copied first, Ema. Once that falls, she has nowhere left to hide.",
-              "zh": "先驳倒她“量子 ID 可以复制”的借口，艾玛。只要那句垮了，她就无路可逃了。"
+          "highlights": [
+            {
+              "id": "ce2_h4",
+              "phrase": {
+                "en": "vote for Nanoka already",
+                "zh": "快投给奈叶香吧"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "nanoka",
+                  "sprite": "cold",
+                  "text": {
+                    "en": "Don't let her rush the vote, Ema. Refute her claim that a quantum device ID can be copied first.",
+                    "zh": "别被她催着投票，艾玛。先驳倒她“量子设备 ID 可以复制”的借口。"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "No! We can't vote for Nanoka-chan!",
+                    "zh": "不行！不能投给奈叶香！"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "defensive",
+                  "text": {
+                    "en": "Saying 'no' isn't evidence! Unless you can prove a device ID can't be copied, dialing proves nothing!",
+                    "zh": "光嘴上说不行有什么用！？除非你能证明设备 ID 绝对没法复制，否则拨号毫无意义！"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "(Right... I have to attack her claim about copying the quantum device ID!)",
+                    "zh": "（对……得直接指出她关于“复制量子设备 ID”的那句破绽！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "anan",
-            "sprite": "defensive",
-            "text": {
-              "en": "Calling it 'not a trap' proves nothing unless you can prove Miria's quantum ID can't be copied!",
-              "zh": "光嘴上说不是陷阱有什么用？有本事就证明米莉亚的量子 ID 没法复制啊！"
-            }
-          }
+          ]
         }
       ],
       "presentPrompt": {
-        "en": "OBJECTION! Present the Quantum File from the Library proving Miria's quantum ID CANNOT be copied onto another phone:",
-        "zh": "异议！从【魔女图鉴 → 量子档案】出示在图书室查到的定理，证明“量子设备 ID 绝对无法复制”："
+        "en": "OBJECTION! Present the Quantum File proving Miria's quantum device ID CANNOT be copied onto another phone:",
+        "zh": "反对！从【魔女图鉴 → 量子档案】出示物理定律，证明“量子设备 ID 绝对无法复制到另一部手机上”："
       },
-      "wrongEvidenceFeedback": {
-        "speaker": "nanoka",
-        "sprite": "serious",
-        "text": {
-          "en": "Check the [Quantum Files] tab from the Library manual, Ema—which law of physics forbids copying an unknown quantum state?",
-          "zh": "切到【量子档案】页签看看图书室的记录，艾玛——哪一条物理定律禁止复制未知量子态？"
+      "wrongEvidenceDialogue": [
+        {
+          "speaker": "ema",
+          "sprite": "determined",
+          "text": {
+            "en": "Wait—doesn't this prove you can't copy a device ID?!",
+            "zh": "等等——这个不就能证明没法复制设备 ID 吗！？"
+          }
+        },
+        {
+          "speaker": "anan",
+          "sprite": "defensive",
+          "text": {
+            "en": "What?! That has nothing to do with copying a device ID! Are you just throwing random files at me?!",
+            "zh": "什么！？这跟能不能复制设备 ID 有半点关系吗！？你是在随便乱扔资料吗！？"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "worried",
+          "text": {
+            "en": "(Oops, wrong file... Check the [Quantum Files] tab—which theorem strictly forbids copying an unknown quantum state?)",
+            "zh": "（唔，拿错资料了……切到【量子档案】页签看看——是哪一条定理严格禁止复制未知量子态？）"
+          }
         }
-      },
+      ],
       "nextScene": "trial_ce2_resolved"
     },
     "trial_ce2_resolved": {
@@ -1994,15 +2845,15 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "That's impossible, An-an-chan!! Because of the No-Cloning Theorem!",
-            "zh": "那是不可能的，安安！！因为有【量子不可克隆定理】！"
+            "en": "OBJECTION!! Nobody could EVER copy Miria-chan's quantum ID—because of the No-Cloning Theorem!",
+            "zh": "我反对！！谁都不可能复制米莉亚的量子设备 ID——因为有【量子不可克隆定理】！"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "I read it in the Library manual! Every phone's calling ID is anchored to a unique unknown quantum state. Unlike a classical password or audio file, physics strictly forbids making a copy of an unknown quantum state!",
+            "en": "I read it in the Library manual! Every phone's calling ID is anchored to a unique unknown quantum state. Unlike a classical password or audio file, physics strictly forbids making a perfect copy of an unknown quantum state!",
             "zh": "我在图书室的手册里看到了！每部手机的通话 ID 都绑定着独一无二的未知量子态。和普通密码或录音不同，物理定律从根本上禁止完美复制未知量子态！"
           }
         },
@@ -2010,8 +2861,8 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "Nobody could EVER clone Miria-chan's ID onto another phone! That means in this entire prison, ONLY ONE physical phone will ring when I dial Miria Saeki—her real phone!",
-            "zh": "谁都不可能把米莉亚的 ID 复制到另一部手机上！也就是说，整座监牢里，拨打佐伯米莉亚的 ID 后会响的手机【只有一部】——那就是米莉亚真正的手机！"
+            "en": "Nobody could clone Miria-chan's ID onto a second phone! That means in this entire prison, ONLY ONE physical phone will ring when I dial Miria Saeki—her real phone!",
+            "zh": "绝不可能有人把米莉亚的 ID 克隆到第二部手机上！也就是说，整座监牢里，拨打佐伯米莉亚的 ID 后会响的手机【只有一部】——那就是米莉亚真正的手机！"
           }
         },
         {
@@ -2091,7 +2942,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "——Enough...!! Turn it off...!! Stop playing it...!!",
             "zh": "——够了……！！别放了……！！快关掉啊……！！"
@@ -2114,177 +2965,301 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "...Don't say something so foolish... How could I erase... the last memory I had with my best friend...",
             "zh": "……说什么蠢话呢……吾辈……怎么可能删掉……和挚友留下的最后回忆……"
           }
-        }
-      ],
-      "next": "trial_ce3_setup"
-    },
-    "trial_ce3_setup": {
-      "act": "trial",
-      "bg": "courtroom",
-      "type": "dialogue",
-      "lines": [
+        },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Just as everyone reached for their phones to cast the final vote, a dry cough echoed from the high railing above.",
-            "zh": "就在众人正要拿起手机进行最终投票时，高处的栏杆上传来一声干咳。"
+            "en": "Then, gripping the edge of her witness stand with white knuckles, An-an suddenly looked up with wild, desperate eyes.",
+            "zh": "紧接着，安安双手死死抠住证言台边缘，猛地抬起头——眼里满是走投无路的偏执。"
           }
         },
         {
-          "speaker": "warden",
-          "sprite": "amused",
+          "speaker": "anan",
+          "sprite": "panic",
           "text": {
-            "en": "Hold on a second before I have to go reset the execution stage. Since Sakuraba here got so enthusiastic about that quantum booklet in the Library, I have one quick technical objection.",
-            "zh": "先等一下，省得我白跑一趟去调试处刑台。既然樱羽你这么热衷于图书室那本量子小册子，我倒有个技术问题想提出来。"
+            "en": "W-wait!! Don't vote yet!! You're the one who kept bringing up quantum physics, Ema!! Well, I've seen sci-fi movies and books about quantum mechanics too—and by YOUR OWN quantum rules, I'm not the one who killed her!!",
+            "zh": "等、等等！！别急着投票！！明明是你一直拿量子物理说事的，艾玛！！吾辈看过的科幻电影和书里也讲过量子力学——按你自己的量子规则，真正杀死她的人根本不是吾辈！！"
           }
         },
         {
           "speaker": "ema",
-          "sprite": "determined",
+          "sprite": "shocked",
           "text": {
-            "en": "(Wait... what is the Warden trying to pull? Listen carefully—it sounds like it's twisting one of those quantum myths from the back of the booklet!)",
-            "zh": "（等等……典狱长想干什么？仔细听——它好像在拿小册子后面提到的某种伪科学误区来诡辩！）"
+            "en": "(What is An-an-chan trying to say now?! Listen closely to her final desperate argument!)",
+            "zh": "（安安现在又想说什么？！先听清楚她最后的辩解！）"
           }
         }
       ],
-      "next": "trial_ce3_warden_cat"
+      "next": "trial_ce3_anan_cat"
     },
-    "trial_ce3_warden_cat": {
+    "trial_ce3_anan_cat": {
       "act": "trial",
       "bg": "courtroom",
       "type": "cross_examination",
       "title": {
-        "en": "Testimony 3: The Warden's 'Quantum' Objection",
-        "zh": "证言质询 3：典狱长的“量子”异议"
+        "en": "Debate 3: An-an's Desperate 'Quantum' Excuse",
+        "zh": "庭审质询 3：安安最后的“量子”诡辩"
       },
       "instruction": {
-        "en": "Spot the pseudoscience claim in the Warden's statements (< / >), click [Object!], and pick the scientifically accurate rebuttal!",
-        "zh": "找出典狱长发言中歪曲物理的伪科学论断（可左右切换），点击【指出矛盾】并选出真正科学的反驳！"
+        "en": "Select the pseudoscience claim in An-an's desperate excuse (< / >), click [Object!], and choose the real physics rebuttal!",
+        "zh": "点选安安诡辩中的高亮词句（可左右切换），找出伪科学破绽后点击【反对】并选出真正科学的反驳！"
       },
       "resolutionType": "rebuttal_choice",
       "statements": [
         {
           "id": "ce3_s1",
-          "speaker": "warden",
-          "sprite": "smug",
+          "speaker": "anan",
+          "sprite": "panic",
           "text": {
-            "en": "Before you vote for An-an Natsume, let's be strictly fair and check who actually caused Miria's death according to quantum mechanics.",
-            "zh": "在把票投给夏目安安之前，出于严谨，咱们先按量子力学确认一下究竟是谁导致了米莉亚的死吧。"
+            "en": "Fine—even if I went into the cell before 8 PM, that doesn't mean I decided her fate!",
+            "zh": "好吧——就算吾辈晚上 8 点前确实进过惩罚室，也不能说明是吾辈决定了她的生死！"
           },
-          "pressFeedback": {
-            "speaker": "warden",
-            "sprite": "amused",
-            "text": {
-              "en": "I'm just following your own scientific standards here. Keep listening.",
-              "zh": "我可是顺着你们自己的科学标准来的。继续听完吧。"
+          "highlights": [
+            {
+              "id": "ce3_h1",
+              "phrase": {
+                "en": "decided her fate",
+                "zh": "决定了她的生死"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "shocked",
+                  "text": {
+                    "en": "What are you talking about, An-an-chan?! You're admitting you went in there?!",
+                    "zh": "你在说什么啊安安！？你这是承认自己进过惩罚室了吗！？"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "panic",
+                  "text": {
+                    "en": "Shut up and listen to what quantum physics says about a sealed room!",
+                    "zh": "闭嘴，听吾辈说说量子物理对封闭房间是怎么讲的！"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Of course stabbing someone decides their fate!",
+                    "zh": "行凶怎么可能不决定生死啊！"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "panic",
+                  "text": {
+                    "en": "Let me finish my quantum argument first—you haven't heard why the sealed room changes everything!",
+                    "zh": "听吾辈把量子物理的道理说完——你还没听到为什么封闭的房间会改变一切！"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "(Let me hear the exact 'physics' claim she's trying to hide behind!)",
+                    "zh": "（先听听她接下来具体搬出了什么“物理”借口！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "warden",
-            "sprite": "amused",
-            "text": {
-              "en": "I haven't even made my argument yet. Wait until I actually state the 'physics' part.",
-              "zh": "我还没亮出论点呢。等我说到“物理”那一句再打断也不迟。"
-            }
-          }
+          ]
         },
         {
           "id": "ce3_s2",
-          "speaker": "warden",
-          "sprite": "smug",
+          "speaker": "anan",
+          "sprite": "panic",
           "text": {
-            "en": "Until Nanoka opened the door after 8 PM, the Punishment Cell was a completely sealed, opaque room—nobody looked inside.",
-            "zh": "在 8 点刚过奈叶香推开门之前，惩罚室是一间完全封闭不透光的屋子——没人看过里面。"
+            "en": "Until Nanoka opened the door just after 8 PM, the Punishment Cell was a completely sealed, opaque room—nobody looked inside!",
+            "zh": "在晚上 8 点刚过奈叶香推开门之前，惩罚室一直关得严严实实、完全不透光——谁都没往里面看过！"
           },
-          "pressFeedback": {
-            "speaker": "hanna",
-            "sprite": "worried",
-            "text": {
-              "en": "W-well, it's true nobody looked through the window before Nanoka-san went in...",
-              "zh": "确、确实……在奈叶香进去之前，谁都没往小窗里看过……"
+          "highlights": [
+            {
+              "id": "ce3_h2",
+              "phrase": {
+                "en": "nobody looked inside",
+                "zh": "谁都没往里面看过"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "hanna",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "W-well, it's true nobody looked through the window before Nanoka-san went in... Why does that matter?",
+                    "zh": "确、确实……在奈叶香进去之前谁都没看过小窗……可那又怎么样？"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "Wait—someone DID look inside before Nanoka-chan!",
+                    "zh": "等等——在奈叶香之前明明有人看过里面！"
+                  }
+                },
+                {
+                  "speaker": "nanoka",
+                  "sprite": "cold",
+                  "text": {
+                    "en": "Between her leaving and my entering, nobody did. That part isn't the fallacy—listen to her next sentence.",
+                    "zh": "在她离开到我进去之间确实没人看过。问题不在这一句，听她下一句的谬论。"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "worried",
+                  "text": {
+                    "en": "(Right... check her next statement!)",
+                    "zh": "（对……看看她下一句！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "warden",
-            "sprite": "smug",
-            "text": {
-              "en": "That part is just a plain fact. My actual point is in the next statement.",
-              "zh": "那只是客观事实罢了。重点在我下一句话里。"
-            }
-          }
+          ]
         },
         {
           "id": "ce3_s3",
-          "speaker": "warden",
-          "sprite": "amused",
+          "speaker": "anan",
+          "sprite": "panic",
           "text": {
-            "en": "Just like Schrödinger's Cat, until Nanoka opened the door and observed inside with her human eyes, Miria stayed BOTH dead and alive—so Nanoka's eyes actually collapsed her into being dead!",
-            "zh": "就像薛定谔的猫一样，在奈叶香推开门用人眼“观测”之前，米莉亚一直处于“既死又活”的叠加态——所以其实是奈叶香的目光把她看死的！"
+            "en": "Just like Schrödinger's Cat, until Nanoka opened the door and observed inside with her human eyes, Miria stayed BOTH dead and alive—so Nanoka's eyes actually collapsed her into being dead!!",
+            "zh": "就像书里和电影里说的薛定谔的猫一样，在奈叶香推开门用人眼观测之前，里面的米莉亚明明同时处于既死又活的状态——所以真正把她看死的是开门的奈叶香！！"
           },
-          "pressFeedback": {
-            "speaker": "hanna",
-            "sprite": "shocked",
-            "text": {
-              "en": "Huh?! Wait, is that really how Schrödinger's Cat works?! Ema-san, that doesn't sound right at all!",
-              "zh": "欸！？等等，薛定谔的猫真的是这么回事吗！？艾玛，这听起来绝对不对劲吧！"
+          "highlights": [
+            {
+              "id": "ce3_h3",
+              "phrase": {
+                "en": "Nanoka's eyes actually collapsed her into being dead",
+                "zh": "真正把她看死的是开门的奈叶香"
+              },
+              "isContradiction": true,
+              "pressDialogue": [
+                {
+                  "speaker": "hanna",
+                  "sprite": "shocked",
+                  "text": {
+                    "en": "H-huh?! Wait, is that really how Schrödinger's Cat works?! Can looking at someone actually kill them?!",
+                    "zh": "欸——！？等等，薛定谔的猫真的是这么回事吗！？看一眼真的能把人看死吗！？"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "(Wait... that's the EXACT pop-science myth printed on the back page of the Library booklet!!)",
+                    "zh": "（等等……这不就是图书室那本小册子封底专门批驳的伪科学误区吗！！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": true
+          ]
         },
         {
           "id": "ce3_s4",
-          "speaker": "warden",
-          "sprite": "smug",
+          "speaker": "anan",
+          "sprite": "crying",
           "text": {
-            "en": "So by your own quantum logic, shouldn't you execute Nanoka Kurobe instead?",
-            "zh": "所以照你们自己的量子逻辑，难道不该处刑黑部奈叶香吗？"
+            "en": "So it wasn't my fault!! Don't vote for me—execute Nanoka instead!!",
+            "zh": "所以根本不是吾辈的错！！不要投给吾辈——去处刑奈叶香啊！！"
           },
-          "pressFeedback": {
-            "speaker": "nanoka",
-            "sprite": "cold",
-            "text": {
-              "en": "Don't waste time on its conclusion—attack the bogus Schrödinger's Cat premise right before it.",
-              "zh": "别跟结论较劲——直接驳倒它前一句关于薛定谔的猫的歪理。"
+          "highlights": [
+            {
+              "id": "ce3_h4",
+              "phrase": {
+                "en": "execute Nanoka instead",
+                "zh": "去处刑奈叶香啊"
+              },
+              "isContradiction": false,
+              "pressDialogue": [
+                {
+                  "speaker": "nanoka",
+                  "sprite": "cold",
+                  "text": {
+                    "en": "She's hiding behind a pop-science excuse. Shatter her Schrödinger's Cat claim right before this, Ema Sakuraba.",
+                    "zh": "她在拿伪科学逃避罪责。驳倒她前一句关于薛定谔的猫的歪理，樱羽艾玛。"
+                  }
+                }
+              ],
+              "wrongObjectionDialogue": [
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "We're not executing Nanoka-chan!",
+                    "zh": "我们才不会处刑奈叶香！"
+                  }
+                },
+                {
+                  "speaker": "anan",
+                  "sprite": "panic",
+                  "text": {
+                    "en": "Then disprove Schrödinger's Cat!! Prove that opening the box didn't decide her state!!",
+                    "zh": "那就驳倒薛定谔的猫啊！！证明打开盒子看一眼并没有决定她的生死啊！！"
+                  }
+                },
+                {
+                  "speaker": "ema",
+                  "sprite": "determined",
+                  "text": {
+                    "en": "(Right—I need to directly object to her Schrödinger's Cat claim!)",
+                    "zh": "（对——直接指认她前一句关于薛定谔的猫的诡辩！）"
+                  }
+                }
+              ]
             }
-          },
-          "isContradiction": false,
-          "wrongObjectionFeedback": {
-            "speaker": "warden",
-            "sprite": "amused",
-            "text": {
-              "en": "Just saying 'no' isn't a rebuttal. Disprove my Schrödinger's Cat premise if you can.",
-              "zh": "光否定结论可不算反驳。有本事就驳倒我前一句关于薛定谔的猫的前提呀。"
-            }
-          }
+          ]
         }
       ],
       "rebuttalPrompt": {
-        "en": "OBJECTION! Choose the real physics rebuttal to shatter the Warden's 'Schrödinger's Cat' myth:",
-        "zh": "异议！选出真正科学严谨的反驳，击碎典狱长关于“薛定谔的猫”的伪科学诡辩："
+        "en": "OBJECTION! Choose the real physics rebuttal to shatter An-an's 'Schrödinger's Cat' myth:",
+        "zh": "反对！选出真正科学严谨的反驳，击碎安安关于“薛定谔的猫”的伪科学诡辩："
       },
       "rebuttalChoices": [
         {
           "id": "r3_opt_cat_only",
           "label": {
-            "en": "That's wrong because Miria is human—Schrödinger's Cat only applies to cats.",
-            "zh": "不对，因为米莉亚是人类——“薛定谔的猫”只对猫有效。"
+            "en": "That's wrong because Miria is human—Schrödinger's Cat only applies to animals.",
+            "zh": "不对，因为米莉亚是人类——“薛定谔的猫”只对动物有效。"
           },
           "isCorrect": false,
-          "feedback": {
-            "speaker": "warden",
-            "sprite": "amused",
-            "text": {
-              "en": "Nice try, but physics doesn't care whether you're a cat or a human—it cares about macroscopic scale and environmental interaction. Try again.",
-              "zh": "想得美，物理定律才不管你是猫还是人呢——关键在于宏观尺度和环境相互作用。再想想吧。"
+          "feedbackDialogue": [
+            {
+              "speaker": "ema",
+              "sprite": "determined",
+              "text": {
+                "en": "That's wrong! Miria-chan is a human—Schrödinger's Cat only works on cats!",
+                "zh": "不对！米莉亚是人类——薛定谔的猫只对猫有效！"
+              }
+            },
+            {
+              "speaker": "warden",
+              "sprite": "amused",
+              "text": {
+                "en": "Uh, sorry to butt in, but physics doesn't care whether you're a cat or a human—it cares about macroscopic size and interacting with the environment.",
+                "zh": "呃，插句嘴，物理定律才不管你是猫还是人呢——关键在于宏观尺度和环境相互作用。"
+              }
+            },
+            {
+              "speaker": "ema",
+              "sprite": "worried",
+              "text": {
+                "en": "(Right... that wasn't the real reason! Remember what the Library booklet explained about macroscopic objects and 'observation'!)",
+                "zh": "（对哦……那不是真正的原因！回想一下图书室小册子关于宏观物体和“观测”的解释！）"
+              }
             }
-          }
+          ]
         },
         {
           "id": "r3_opt_decoherence",
@@ -2297,18 +3272,36 @@
         {
           "id": "r3_opt_mind",
           "label": {
-            "en": "No! I kept believing Miria was alive, so my conscious mind kept her alive!",
+            "en": "No! I kept believing Miria was alive, so my conscious mind held her in the 'alive' state!",
             "zh": "才不是！我一直坚信米莉亚活着，所以我的主观意识维持了她的生命状态！"
           },
           "isCorrect": false,
-          "feedback": {
-            "speaker": "nanoka",
-            "sprite": "cold",
-            "text": {
-              "en": "Stop, Ema Sakuraba. That's the exact same pseudoscience the Warden is using. Human thoughts do not control physical reality.",
-              "zh": "打住，樱羽艾玛。你这说法跟典狱长用的是同一种伪科学。人类的主观想法根本控制不了物理现实。"
+          "feedbackDialogue": [
+            {
+              "speaker": "ema",
+              "sprite": "determined",
+              "text": {
+                "en": "No! I kept hoping and believing Miria-chan was alive, so my thoughts kept her alive!",
+                "zh": "才不是！我一直祈祷并坚信米莉亚活着，所以我的意识维持了她的生命！"
+              }
+            },
+            {
+              "speaker": "nanoka",
+              "sprite": "cold",
+              "text": {
+                "en": "Stop, Ema Sakuraba. That's the exact same pseudoscience An-an is clinging to. Human thoughts and consciousness do not control physical reality.",
+                "zh": "打住，樱羽艾玛。你这说法跟安安用的是同一种伪科学。人类的主观想法和意识根本控制不了物理现实。"
+              }
+            },
+            {
+              "speaker": "ema",
+              "sprite": "worried",
+              "text": {
+                "en": "(Right... I can't fight pseudoscience with more pseudoscience! Focus on what 'observation' really means in physics!)",
+                "zh": "（对……不能拿伪科学去反驳伪科学！想想物理学里“观测”真正指的是什么！）"
+              }
             }
-          }
+          ]
         }
       ],
       "nextScene": "trial_ce3_resolved"
@@ -2317,6 +3310,7 @@
       "act": "trial",
       "bg": "courtroom",
       "type": "dialogue",
+      "unlockTiming": "end",
       "unlockQuantumFiles": [
         "qf_decoherence_cat"
       ],
@@ -2325,8 +3319,8 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "Quit twisting pop science, Warden!! That booklet in the Library literally warned about people abusing Schrödinger's Cat like that!",
-            "zh": "少拿伪科学忽悠人了，典狱长！！图书室那本小册子里专门写了一整页，就是提醒大家别被这种“薛定谔的猫”歪理骗了！"
+            "en": "Stop hiding behind bad pop science, An-an-chan!! That booklet in the Library literally warned about people twisting Schrödinger's Cat like that!",
+            "zh": "别再拿伪科学逃避了，安安！！图书室那本小册子的封底专门写了一段，就是批驳这种把“薛定谔的猫”当借口的歪理！"
           }
         },
         {
@@ -2334,30 +3328,23 @@
           "sprite": "determined",
           "text": {
             "en": "Schrödinger came up with that cat to show how absurd it is to pretend everyday big objects stay in quantum superposition! Inside that cell, air molecules, heat, and light were constantly interacting with everything—causing instant decoherence!",
-            "zh": "薛定谔提出那只猫，本来就是为了反讽把微观叠加态硬套到宏观物体上有多荒唐！在那间屋子里，空气分子、热量和光线时刻都在发生碰撞——宏观状态早就瞬间“退相干”了！"
+            "zh": "薛定谔提出那只猫，本来就是为了反讽把微观叠加态硬套到日常宏观物体上有多荒唐！在那间屋子里，空气分子、热量和光线时刻都在碰撞——宏观状态早就瞬间“退相干”了！"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "And in physics, 'measurement' just means physical interaction, NOT human eyes opening a door! Miria-chan's death was caused by a real physical crime before 8 PM—not by Nanoka-chan looking inside!",
-            "zh": "而且物理学里的“观测”指的是客观的物理相互作用，绝不是人类推门看一眼！米莉亚的死是由 8 点前那场真实的行凶决定的——不是奈叶香看死的！"
-          }
-        },
-        {
-          "speaker": "narrator",
-          "text": {
-            "en": "[Witch Handbook Updated: Quantum File 'Decoherence & The Schrödinger's Cat Myth' unlocked!]",
-            "zh": "【魔女图鉴已更新：解锁量子档案《退相干与“薛定谔的猫”误区》！】"
+            "en": "And in physics, 'observation' just means physical interaction, NOT human eyes opening a door! Opening the door didn't kill Miria-chan—she died from a real physical crime before 8 PM!",
+            "zh": "而且物理学里的“观测”指的是客观的物理相互作用，绝不是人类推门看一眼！推开门看一眼根本不会杀死任何人——米莉亚是死在晚上 8 点前那场真实的行凶里！"
           }
         },
         {
           "speaker": "warden",
           "sprite": "amused",
           "text": {
-            "en": "Tch... tough crowd. Can't even slip a little pseudoscience past you, huh? Fine, debate adjourned. The unanimous vote is in: An-an Natsume is the Witch.",
-            "zh": "切……真不好糊弄啊，连点伪科学都混不过去。行吧，辩论结束。全票通过：真正的魔女是夏目安安。"
+            "en": "...Well argued, Sakuraba. Not even a shred of pseudoscience left to hide behind. Debate adjourned—the unanimous vote is in: An-an Natsume is the Witch.",
+            "zh": "……说得漂亮，樱羽。连最后一点伪科学借口都被拆穿了。辩论结束——全票通过：真正的魔女是夏目安安。"
           }
         }
       ],
@@ -2371,8 +3358,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an sank slowly to her knees beside her witness stand, clutching Miria's smartphone tightly against her chest.",
-            "zh": "安安无力地滑坐在证言台旁，把米莉亚的手机死死抱在胸口。"
+            "en": "All strength drained from An-an's legs. She sank slowly to her knees beside her witness stand, clutching Miria's smartphone tightly against her chest.",
+            "zh": "安安浑身的力气仿佛瞬间被抽空。她无力地滑坐在证言台旁，把米莉亚的手机死死抱在胸口。"
           }
         },
         {
@@ -2408,7 +3395,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_panic",
+          "sprite": "panic",
           "text": {
             "en": "...Huh? What are you talking about... Wait—aren't you Miria's soul inside Ema's body?! She told me you two swapped—!!",
             "zh": "……欸？你在说什么……等等——你不是佐伯米莉亚的灵魂吗！？她那时候明明说过，你们交换了身体——！！"
@@ -2423,7 +3410,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "Ah... ahh... NO!! Miria... she LIED to me back then?!",
             "zh": "啊、啊啊……不！！原来那时……米莉亚骗了吾辈吗——！！"
@@ -2431,7 +3418,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "I NEVER wanted to leave this prison!! Outside these walls, nobody wanted me... Here, it was quiet, and Miria sat with me watching old movies! I begged her to ruin the balloon—and because of my voice magic, she actually did it and took all the blame for me!",
             "zh": "吾辈从一开始就根本不想离开这座监牢！！高墙外面没人需要吾辈……只有这里很安静，还有米莉亚陪吾辈看旧电影！是吾辈撒娇哀求她弄坏热气球——结果触发了洗脑魔法，她竟然真的照做了，还一声不吭替吾辈扛下了所有罪名！"
@@ -2439,7 +3426,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "After dinner in the lounge, I saw you messaging Miria, Ema! I panicked—thinking you were dragging everyone into another escape plan—so I used my magic on a patrol guard to make it intercept your message in the relay room! All it brought back was garbled noise...",
             "zh": "晚饭后在会客厅，吾辈看见你在给米莉亚发消息，艾玛！吾辈怕你又拉着大家密谋越狱，就用魔法骗巡逻看守去中继室拦截消息……可看守带回来的只有一堆乱码……"
@@ -2447,15 +3434,15 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "Terrified, I tricked the guard into handing me the Punishment Cell key and went down before 8 PM just to apologize to Miria... and I blurted out how much I hated YOU, Ema Sakuraba, for trying to destroy my only home!",
-            "zh": "吾辈吓坏了，干脆骗看守交出惩罚室钥匙，8 点前下去本来只是想向米莉亚道歉……结果忍不住说出了吾辈有多恨你、恨你樱羽艾玛非要毁掉吾辈唯一的避风港！"
+            "zh": "吾辈吓坏了，干脆骗看守交出惩罚室钥匙，晚上 8 点前下去本来只是想向米莉亚道歉……结果忍不住说出了吾辈有多恨你、恨你樱羽艾玛非要毁掉吾辈唯一的避风港！"
           }
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "And then Miria smiled weakly and said... 'Your plan failed—I used [Swap] when the guards caught me, so I'm actually Ema Sakuraba right now!' Then she pulled out the key to our movie cabinet... and SWALLOWED it right in front of me!!",
             "zh": "结果米莉亚虚弱地笑了一下，对吾辈说……『你的计划失败了，被抓走时我发动了【互换】，现在这具身体里装的是樱羽艾玛』！接着她拿出我们看电影用的收纳柜钥匙……当着吾辈的面硬生生吞进了肚子里！！"
@@ -2463,7 +3450,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "I thought YOU had swallowed the key to our precious memories, Ema!! I lost my mind—I stabbed her stomach over and over thinking I'd rip our key back from Ema Sakuraba!! ...And the whole time, it was MIRIA?!",
             "zh": "吾辈以为是你吞掉了装着我们珍贵回忆的钥匙啊，艾玛！！吾辈彻底疯了——一遍又一遍捅进她的肚子，想着就算剖开樱羽艾玛的肚子也要把钥匙拿回来！！……结果从头到尾，那都是米莉亚自己吗！？"
@@ -2491,6 +3478,7 @@
       "act": "epilogue",
       "bg": "courtroom",
       "type": "dialogue",
+      "unlockTiming": "end",
       "unlockEvidence": [
         "ev_draft_msg"
       ],
@@ -2500,7 +3488,7 @@
           "sprite": "sad",
           "text": {
             "en": "An-an-chan... when the guard you tricked tried to intercept my message before 8 PM, the quantum channel aborted—so you only ever got garbled noise. Look at what I actually wrote...",
-            "zh": "安安……你让看守在 8 点前拦截消息时，量子信道因为误码中断了——你只拿到了乱码。看看我当时真正写了什么吧……"
+            "zh": "安安……你让看守在晚上 8 点前拦截消息时，量子信道因为误码中断了——你只拿到了乱码。看看我当时真正写了什么吧……"
           }
         },
         {
@@ -2519,7 +3507,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "witch_crying",
+          "sprite": "crying",
           "text": {
             "en": "...You... weren't going to throw me away...? Miria... I'm sorry... I killed you... I'm so sorry...!!",
             "zh": "……你们……本来就没打算抛下吾辈吗……？米莉亚……对不起……是吾辈亲手杀了你……对不起……！！"
@@ -2544,18 +3532,22 @@
         "zh": "结案复盘 — 真实物理 vs. 戏剧设定"
       },
       "intro": {
-        "en": "Good science popularization clearly separates established physics from storytelling shortcuts. Here is what in this mystery is real quantum information science—and what was simplified for the game:",
-        "zh": "好的科普应当坦诚区分“真实物理”与“戏剧简化”。以下是本案中严格符合量子信息科学的部分，以及为服务悬疑叙事所做的艺术加工："
+        "en": "Good science popularization clearly separates established physics from storytelling shortcuts. Below are the real CCST9077 quantum concepts used in this mystery (with their corresponding lecture slides) alongside our creative simplifications:",
+        "zh": "好的科普应当坦诚区分“真实物理”与“戏剧简化”。下方列出了本案涉及的 CCST9077 课程核心量子概念（附对应课件出处），以及为服务视觉小说叙事所做的艺术加工："
       },
       "realScience": [
         {
           "concept": {
-            "en": "Interception Leaves Errors (BB84 / Measurement Disturbance)",
-            "zh": "拦截必留误码（BB84 与测量扰动）"
+            "en": "Classical vs. Quantum Information & Interception Errors (BB84 / QKD)",
+            "zh": "经典与量子信息对比 & 拦截必留误码（BB84 量子密钥分发）"
+          },
+          "lectureSource": {
+            "en": "Lecture 1 (L1_CourseIntro+InformationAge), Lecture 2 (L2_EntersTheQuantum: Bits vs. Qubits & State Collapse) & Lecture 5 (L5_QuantumCrypto: Quantum Key Distribution / BB84)",
+            "zh": "第 1 讲（L1_CourseIntro+InformationAge）、第 2 讲（L2_EntersTheQuantum：比特与量子比特、测量坍缩）& 第 5 讲（L5_QuantumCrypto：量子密钥分发 / BB84）"
           },
           "detail": {
-            "en": "Real! In protocols like BB84, security is guaranteed by physics rather than trusting guards or admins. Any eavesdropper intercepting single photons in transit has to guess the polarization filter (+ or x); guessing wrong alters the photons and creates detectable bit errors.",
-            "zh": "真实物理！在 BB84 等协议中，安全性由物理定律保障，而不靠信任管理员或看守。任何中间拦截者不知道单光子编码所用的偏振基（+ 或 ×），猜错就会改写光子状态并在比对时暴露出明显的误码。"
+            "en": "Real! Classical recordings can be copied and replayed silently. In quantum key distribution (like BB84), security is guaranteed by physics rather than trusting guards or admins: any eavesdropper intercepting single photons in transit has to guess the polarization filter (+ or x), disturbing the states and creating detectable bit errors.",
+            "zh": "真实物理！经典录音可以无声复制重播。而在 BB84 等量子密钥分发协议中，安全性由物理定律而非“信任管理员/看守”保障：中间拦截者不知道单光子编码所用的偏振基（+ 或 ×），猜错就会扰动光子状态并在比对时暴露出明显的误码。"
           }
         },
         {
@@ -2563,19 +3555,27 @@
             "en": "The No-Cloning Theorem",
             "zh": "量子不可克隆定理"
           },
+          "lectureSource": {
+            "en": "Lecture 2 (L2_EntersTheQuantum: The No-Cloning Theorem — Wootters & Zurek, Nature 1982)",
+            "zh": "第 2 讲（L2_EntersTheQuantum：量子不可克隆定理 — Wootters & Zurek, Nature 1982）"
+          },
           "detail": {
-            "en": "Real! Proven in 1982 (Wootters & Zurek; Dieks), quantum mechanics strictly forbids making a perfect copy of an arbitrary unknown quantum state—and notice we applied it strictly to quantum keys, never to pseudoscientific 'soul cloning'.",
+            "en": "Real! Proven in 1982, quantum mechanics strictly forbids making an exact copy of an arbitrary unknown quantum state—and notice we applied it strictly to quantum device keys, never to pseudoscientific 'soul cloning'.",
             "zh": "真实物理！1982 年由物理学家严格证明，量子力学的基本规律禁止完美复制任意未知的量子态——本案严格将其应用于硬件量子密钥，而不做“克隆人类灵魂”之类的伪科学引申。"
           }
         },
         {
           "concept": {
-            "en": "Decoherence & Debunking 'Consciousness Causes Collapse'",
-            "zh": "退相干与破除“人类意识导致坍缩”误区"
+            "en": "Decoherence & Debunking 'Schrödinger's Cat / Consciousness Causes Collapse'",
+            "zh": "退相干与破除“薛定谔的猫 / 意识导致坍缩”误区"
+          },
+          "lectureSource": {
+            "en": "Lecture 8 (L8_Popular: Good, Bad, and Ugly Popularizations & Unboxing Schrödinger's Cat)",
+            "zh": "第 8 讲（L8_Popular：科普的良莠之分 & 拆解“薛定谔的猫”）"
           },
           "detail": {
-            "en": "Real! Macroscopic objects decohere virtually instantaneously via environmental interactions. 'Observation' in physics means physical interaction, never human eyes or consciousness.",
-            "zh": "真实物理！宏观物体与环境的持续相互作用会使其瞬间退相干。物理学中的“观测”指的是客观物理相互作用，绝非人类肉眼或主观意识。"
+            "en": "Real! Macroscopic objects decohere virtually instantaneously via environmental interactions. As L8 highlights ('Does it mean we killed the cat by looking at it?'), 'observation' in physics means physical interaction, never human eyes or consciousness.",
+            "zh": "真实物理！宏观物体与环境的持续相互作用会使其瞬间退相干。正如第 8 讲课件所反问的（“难道是我们看一眼把猫看死的吗？”），物理学里的“观测”指的是客观物理相互作用，绝非人类肉眼或主观意识。"
           }
         }
       ],
