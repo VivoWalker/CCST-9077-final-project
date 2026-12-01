@@ -38,8 +38,12 @@
         handbook: ["Witch Handbook", "魔女图鉴"],
         evidence: ["Case Evidence", "案件证物"],
         quantumFiles: ["Quantum Files", "量子档案"],
+        profiles: ["Profiles", "人物档案"],
+        personality: ["Personality", "性格"],
+        magic: ["Magic", "魔法"],
+        profileUpdated: ["Updated", "已更新"],
         handbookEmpty: ["No records unlocked here yet.", "这里还没有解锁的记录。"],
-        updated: ["Witch Handbook updated", "魔女图鉴已更新"],
+        updated: ["Witch Handbook Updated", "魔女图鉴已更新"],
         new: ["New", "新增"],
         unread: ["unread", "条未读"],
         disclaimer: ["Disclaimer", "Disclaimer"],
@@ -64,10 +68,10 @@
         previousStatement: ["‹ Prev", "‹ 上一句"],
         nextStatement: ["Next ›", "下一句 ›"],
         press: ["Press", "追问"],
-        object: ["Object!", "指出矛盾"],
+        object: ["Object!", "反对"],
         backToTestimony: ["Back to Testimony", "返回证词"],
-        present: ["Present Evidence / Quantum File", "出示证物 / 量子档案"],
-        objectionSustained: ["OBJECTION!", "异议成立！"],
+        present: ["Present from Witch Handbook", "出示魔女图鉴档案"],
+        objectionSustained: ["OBJECTION!", "我反对！"],
         diagnosticUnlocked: ["Diagnostic Mode Unlocked", "隐藏光子诊断页已开启"],
         photonDiagnosticUnlocked: ["Photon Diagnostic Unlocked", "光子诊断页已开启"],
         ringing: ["Ringing…", "正在呼叫…"],
@@ -113,12 +117,15 @@
     const handbookSections = {
         evidence: "unlockEvidence",
         quantumFiles: "unlockQuantumFiles",
+        profiles: "unlockProfileUpdates",
     };
+    const presentSections = ["evidence", "quantumFiles"];
     const settingsKey = "ccst9077.vn.settings";
-    const saveSchema = 1;
+    const saveSchema = 2;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const byId = (id) => document.getElementById(id);
     const stage = byId("stage");
+    const gameScreen = byId("game-screen");
     const playfield = byId("playfield");
     const scenePanel = byId("scene-panel");
     const dialogueCard = byId("dialogue-card");
@@ -199,6 +206,12 @@
         return story.handbook?.[section] ?? {};
     }
 
+    function handbookUnlocks(section) {
+        const entries = handbookEntries(section);
+        if (section !== "profiles") return entries;
+        return Object.assign({}, ...Object.values(entries).map((profile) => profile.updates));
+    }
+
     function saveKey() {
         return "ccst9077.vn." + story.meta.id;
     }
@@ -215,8 +228,9 @@
             ? story.scenes[state.sceneId] : null;
         const valid = saved?.schema === saveSchema && saved.storyVersion === story.meta.version && scene &&
             Number.isInteger(state.lineIndex) && state.lineIndex >= 0 &&
-            (scene.type !== "dialogue" || state.lineIndex < scene.lines.length) &&
+            (scene.type !== "dialogue" || state.lineIndex < dialogueLines(scene, state.entryFrom).length) &&
             Array.isArray(state.flags) && Array.isArray(state.history) && Array.isArray(state.tried) &&
+            Array.isArray(state.visitedLocations) &&
             state.samples && typeof state.samples === "object" &&
             Object.keys(handbookSections).every((type) =>
                 Array.isArray(state.unlocked?.[type]) && Array.isArray(state.unread?.[type]));
@@ -233,10 +247,18 @@
             const resolutionMode = scene.resolutionType === "present_handbook" ? "present" : "rebuttal";
             if (!Number.isInteger(exam?.index) || exam.index < 0 || exam.index >= scene.statements.length ||
                 !["testimony", resolutionMode].includes(exam.mode) ||
-                !Object.hasOwn(handbookSections, exam.section) || !Array.isArray(exam.tried)) {
-                // A v2 save written by the old engine can resume at the first statement.
-                state.examination = firstExamination();
+                !presentSections.includes(exam.section) || !Array.isArray(exam.tried)) {
+                state.examination = firstExamination(scene);
+                state.feedback = null;
+            } else {
+                const highlights = scene.statements[exam.index].highlights ?? [];
+                if (!highlights.some((highlight) => highlight.id === exam.highlightId)) {
+                    exam.highlightId = highlights[0]?.id ?? null;
+                }
             }
+        }
+        if (state.feedback && !feedbackLines(scene, state.feedback)[state.feedback.lineIndex]) {
+            state.feedback = null;
         }
         if (isTapAction(scene)) {
             state.actionTaps = Number.isInteger(state.actionTaps)
@@ -245,8 +267,14 @@
         return state;
     }
 
-    function firstExamination() {
-        return { index: 0, mode: "testimony", section: "evidence", feedback: null, tried: [] };
+    function firstExamination(scene) {
+        return {
+            index: 0,
+            highlightId: scene.statements[0]?.highlights?.[0]?.id ?? null,
+            mode: "testimony",
+            section: "evidence",
+            tried: [],
+        };
     }
 
     function firstProgress() {
@@ -254,10 +282,14 @@
         return {
             sceneId: null,
             lineIndex: 0,
+            lastLocationKey: null,
+            visitedLocations: [],
+            entryFrom: null,
             mapFloor: null,
             flags: [],
             unlocked: Object.fromEntries(sections.map((type) => [type,
-                Object.keys(handbookEntries(type)).filter((id) => handbookEntries(type)[id].unlockedByDefault === true),
+                Object.entries(handbookUnlocks(type)).filter(([, entry]) => entry.unlockedByDefault === true)
+                    .map(([id]) => id),
             ])),
             unread: Object.fromEntries(sections.map((type) => [type, []])),
             history: [],
@@ -273,8 +305,10 @@
         }
         let updated = false;
         for (const [section, field] of Object.entries(handbookSections)) {
-            for (const id of scene[field] ?? []) {
-                if (!Object.hasOwn(handbookEntries(section), id) || progress.unlocked[section].includes(id)) continue;
+            if (!scene[field]?.length) continue;
+            const entries = handbookUnlocks(section);
+            for (const id of scene[field]) {
+                if (!Object.hasOwn(entries, id) || progress.unlocked[section].includes(id)) continue;
                 progress.unlocked[section].push(id);
                 progress.unread[section].push(id);
                 updated = true;
@@ -287,24 +321,47 @@
         progress.history.push({ sceneId: progress.sceneId, ...reference });
     }
 
-    function enterScene(id) {
+    function effectsAtEnd(scene) {
+        if (scene.unlockTiming) return scene.unlockTiming === "end";
+        return scene.act === "investigation" || scene.act === "trial";
+    }
+
+    function dialogueLines(scene, entryFrom) {
+        const transitions = scene.entryTransitions;
+        if (!transitions) return scene.lines;
+        const prefix = entryFrom === null ? transitions.first
+            : (transitions.from?.[entryFrom] ?? transitions.defaultReturn);
+        return [...(prefix ?? []), ...scene.lines];
+    }
+
+    function recordDialogueLine() {
+        recordLine({ lineIndex: progress.lineIndex, entryFrom: progress.entryFrom });
+    }
+
+    function enterScene(id, handbookUpdated = false) {
         const scene = story.scenes[id];
         if (!scene) return;
-        stopTransition();
         progress.sceneId = id;
         progress.lineIndex = 0;
+        progress.entryFrom = progress.visitedLocations.length === 0 ? null : progress.lastLocationKey;
+        if (scene.locationKey) {
+            if (scene.entryTransitions && !progress.visitedLocations.includes(scene.locationKey)) {
+                progress.visitedLocations.push(scene.locationKey);
+            }
+            progress.lastLocationKey = scene.locationKey;
+        }
         progress.tried = [];
         progress.feedback = null;
         progress.samples = {};
         progress.actionTaps = 0;
-        progress.examination = scene.type === "cross_examination" ? firstExamination() : null;
-        const updated = applySceneEffects(scene);
-        if (scene.type === "dialogue" && scene.lines.length) recordLine({ lineIndex: 0 });
-        if (progress.examination) recordExaminationLine(scene, "statement");
+        progress.examination = scene.type === "cross_examination" ? firstExamination(scene) : null;
+        const updatedOnEntry = !effectsAtEnd(scene) && applySceneEffects(scene);
+        if (scene.type === "dialogue" && dialogueLines(scene, progress.entryFrom).length) recordDialogueLine();
+        if (progress.examination) recordLine({ statementId: scene.statements[0].id });
         saveProgress();
         renderGame({ animate: true, resetScroll: true });
-        if (!overlay.open) playfield.focus({ preventScroll: true });
-        if (updated) showHandbookToast();
+        if (!overlay.open && !gameScreen.inert) playfield.focus({ preventScroll: true });
+        if (handbookUpdated || updatedOnEntry) showHandbookToast();
         if (overlay.open) renderOverlay();
     }
 
@@ -507,7 +564,8 @@
     }
 
     function syncAdvance() {
-        const available = !dialogueCard.hidden && (Boolean(typingFrame) || currentScene()?.type === "dialogue");
+        const available = !dialogueCard.hidden &&
+            (Boolean(typingFrame) || Boolean(progress.feedback) || currentScene()?.type === "dialogue");
         dialogueCard.dataset.advancing = String(available);
         dialogueCard.dataset.typing = String(Boolean(typingFrame));
         const arrow = byId("advance-line");
@@ -521,12 +579,48 @@
         syncAdvance();
     }
 
+    function selectHighlight(id) {
+        const exam = progress.examination;
+        if (pendingTransition || progress.feedback || exam.mode !== "testimony" || exam.highlightId === id) return;
+        playSound("click");
+        exam.highlightId = id;
+        for (const control of lineText.querySelectorAll("[data-highlight]")) {
+            control.setAttribute("aria-pressed", String(control.dataset.highlight === id));
+        }
+        saveProgress();
+    }
+
+    function renderHighlightedLine(highlights) {
+        const exam = progress.examination;
+        const matches = highlights.map((highlight) => {
+            const phrase = storyText(highlight.phrase);
+            return { id: highlight.id, phrase, start: activeText.indexOf(phrase) };
+        }).filter(({ phrase, start }) => phrase && start >= 0).sort((a, b) => a.start - b.start);
+        lineText.replaceChildren();
+        let cursor = 0;
+        for (const { id, phrase, start } of matches) {
+            if (start < cursor) continue;
+            const control = button(phrase, "testimony-highlight", (event) => {
+                event.stopPropagation();
+                selectHighlight(id);
+            });
+            control.dataset.highlight = id;
+            control.setAttribute("aria-pressed", String(exam.highlightId === id));
+            control.disabled = exam.mode !== "testimony" || Boolean(pendingTransition?.kind);
+            lineText.append(activeText.slice(cursor, start), control);
+            cursor = start + phrase.length;
+        }
+        lineText.append(activeText.slice(cursor));
+    }
+
     function displayLine(line, animate) {
         stopTyping();
         renderPortrait(line);
         dialogueCard.hidden = !line;
+        const announcement = byId("line-announcement");
         if (!line) {
-            byId("line-announcement").textContent = "";
+            announcement.textContent = "";
+            lineText.replaceChildren();
             syncAdvance();
             return;
         }
@@ -537,8 +631,14 @@
         speakerPlate.hidden = !name;
         dialogueCard.style.setProperty("--speaker-color", color(character?.color, "#9bdce4"));
         activeText = storyText(line.text);
-        byId("line-announcement").textContent = name ? name + ". " + activeText : activeText;
+        announcement.textContent = name ? name + ". " + activeText : activeText;
         lineText.scrollTop = 0;
+        lineText.setAttribute("aria-hidden", String(!line.highlights?.length));
+        if (line.highlights?.length) {
+            renderHighlightedLine(line.highlights);
+            syncAdvance();
+            return;
+        }
         if (!animate || reducedMotion.matches || !activeText) {
             finishTyping();
             return;
@@ -569,15 +669,21 @@
             return;
         }
         const scene = currentScene();
+        if (progress.feedback) {
+            playSound("click");
+            advanceFeedback(scene);
+            return;
+        }
         if (scene.type !== "dialogue") return;
         playSound("click");
-        if (progress.lineIndex + 1 < scene.lines.length) {
+        const lines = dialogueLines(scene, progress.entryFrom);
+        if (progress.lineIndex + 1 < lines.length) {
             progress.lineIndex++;
-            recordLine({ lineIndex: progress.lineIndex });
+            recordDialogueLine();
             saveProgress();
-            displayLine(scene.lines[progress.lineIndex], true);
-        } else if (scene.next) {
-            enterScene(scene.next);
+            displayLine(lines[progress.lineIndex], true);
+        } else {
+            transitionAfter(scene.next);
         }
     }
 
@@ -588,8 +694,9 @@
     }
 
     function visitHotspot(hotspot) {
+        if (pendingTransition) return;
         playSound("click");
-        enterScene(hotspot.targetScene);
+        transitionAfter(hotspot.targetScene);
     }
 
     function investigationFooter(scene, blueprint = false) {
@@ -600,10 +707,10 @@
         const status = node("p", "investigation-progress", count);
         status.id = "investigation-progress";
         footer.append(status);
-        if (found === required.length) {
+        if (found === required.length && scene.autoProceedOnComplete !== true) {
             footer.append(button(t(blueprint ? "midnightTrial" : "proceed"), "button primary", () => {
                 playSound("click");
-                enterScene(scene.onAllCompleteScene);
+                transitionAfter(scene.onAllCompleteScene);
             }, "proceed-trial"));
         }
         return footer;
@@ -693,30 +800,62 @@
     }
 
     function stopTransition() {
-        if (pendingTransition) clearTimeout(pendingTransition.timer);
+        clearTimeout(pendingTransition?.timer);
         pendingTransition = null;
+        gameScreen.inert = false;
+        stage.classList.remove("is-fading");
     }
 
-    function transitionAfter(next, feedback, time) {
-        pendingTransition = { ...feedback, timer: setTimeout(() => enterScene(next), time) };
-        renderGame();
+    function transitionAfter(next, feedback, time = 0) {
+        if (pendingTransition || !Object.hasOwn(story.scenes, next)) return;
+        pendingTransition = { ...feedback };
+        const fade = () => {
+            const destination = story.scenes[next];
+            gameScreen.inert = true;
+            const scene = currentScene();
+            const updated = effectsAtEnd(scene) && applySceneEffects(scene);
+            // Resolve a completed investigation before the map has a chance to render.
+            const autoProceed = destination.type === "investigation_hub" && destination.autoProceedOnComplete === true &&
+                destination.requiredFlags?.every((flag) => progress.flags.includes(flag)) &&
+                Object.hasOwn(story.scenes, destination.onAllCompleteScene);
+            const target = autoProceed ? destination.onAllCompleteScene : next;
+            const image = assetUrl(story.backgrounds?.[story.scenes[target].bg]?.asset);
+            if (image) loadImage(image);
+
+            if (!reducedMotion.matches) stage.classList.add("is-fading");
+            const swap = () => {
+                // Keep input locked through the fade-in while clearing the previous scene's animation.
+                pendingTransition = {};
+                enterScene(target, updated);
+                stage.classList.remove("is-fading");
+                const finish = () => {
+                    stopTransition();
+                    playfield.focus({ preventScroll: true });
+                };
+                if (reducedMotion.matches) finish();
+                else pendingTransition.timer = setTimeout(finish, 260);
+            };
+            if (reducedMotion.matches) swap();
+            else pendingTransition.timer = setTimeout(swap, 220);
+        };
+        if (time) {
+            pendingTransition.timer = setTimeout(fade, time);
+            renderGame();
+        } else {
+            fade();
+        }
     }
 
     function choose(option) {
-        if (pendingTransition) return;
+        if (pendingTransition || progress.feedback) return;
         if (option.isCorrect) {
             playSound("impact");
-            progress.feedback = null;
             transitionAfter(option.nextScene, { kind: "correct", optionId: option.id }, 330);
             return;
         }
         playSound("click");
         if (!progress.tried.includes(option.id)) progress.tried.push(option.id);
-        progress.feedback = option.id;
-        if (option.feedback) recordLine({ choiceId: option.id });
-        saveProgress();
-        renderGame({ animate: true });
-        playfield.focus({ preventScroll: true });
+        startFeedback({ kind: "choice", choiceId: option.id });
     }
 
     function renderOptions(options, select, tried) {
@@ -724,7 +863,7 @@
         for (const option of options) {
             const control = button("", "button secondary choice-option", () => select(option));
             control.dataset.choice = option.id;
-            control.disabled = Boolean(pendingTransition);
+            control.disabled = Boolean(pendingTransition?.kind || progress.feedback);
             control.append(node("span", "", storyText(option.label)));
             if (pendingTransition?.optionId === option.id) {
                 control.classList.add("is-correct");
@@ -744,76 +883,92 @@
         return card;
     }
 
-    function examinationLine(scene, reference) {
-        const statement = scene.statements.find((item) => item.id === reference.statementId);
-        switch (reference.examinationKind) {
-            case "press": return statement?.pressFeedback;
-            case "objection": return statement?.wrongObjectionFeedback;
-            case "evidence": return scene.wrongEvidenceFeedback;
-            case "rebuttal": return scene.rebuttalChoices?.find((item) => item.id === reference.choiceId)?.feedback;
-            default: return statement;
+    function feedbackLines(scene, reference) {
+        if (reference.kind === "choice" || reference.kind === "rebuttal") {
+            const options = reference.kind === "choice" ? scene.choices : scene.rebuttalChoices;
+            const option = options?.find((item) => item.id === reference.choiceId);
+            return option?.feedbackDialogue ?? (option?.feedback ? [option.feedback] : []);
         }
+        if (reference.kind === "evidence") {
+            return scene.wrongEvidenceDialogue ?? (scene.wrongEvidenceFeedback ? [scene.wrongEvidenceFeedback] : []);
+        }
+        const statement = scene.statements?.find((item) => item.id === reference.statementId);
+        const highlight = statement?.highlights?.find((item) => item.id === reference.highlightId);
+        if (reference.kind === "press") {
+            return highlight?.pressDialogue ?? (statement?.pressFeedback ? [statement.pressFeedback] : []);
+        }
+        return highlight?.wrongObjectionDialogue ?? (statement?.wrongObjectionFeedback ? [statement.wrongObjectionFeedback] : []);
     }
 
-    function recordExaminationLine(scene, kind, choiceId) {
-        const statement = scene.statements[progress.examination.index];
-        if (statement) recordLine({ examinationKind: kind, statementId: statement.id, choiceId });
-    }
-
-    function currentExaminationLine(scene) {
-        const { index, feedback } = progress.examination;
-        const statement = scene.statements[index];
-        if (!feedback || feedback.kind === "evidence") return statement;
-        return examinationLine(scene, {
-            examinationKind: feedback.kind, statementId: statement?.id, choiceId: feedback.choiceId,
-        }) ?? statement;
-    }
-
-    function updateExamination(animate = false) {
+    function redrawScene(animate = false) {
         saveProgress();
         renderGame({ animate });
         playfield.focus({ preventScroll: true });
     }
 
+    function startFeedback(reference) {
+        const feedback = { ...reference, lineIndex: 0 };
+        if (!feedbackLines(currentScene(), feedback).length) {
+            saveProgress();
+            if (!overlay.open) renderGame();
+            return;
+        }
+        progress.feedback = feedback;
+        recordLine({ feedback });
+        if (overlay.open && overlayMode === "present") overlay.close();
+        redrawScene(true);
+    }
+
+    function advanceFeedback(scene) {
+        const { feedback } = progress;
+        const lines = feedbackLines(scene, feedback);
+        const nextIndex = feedback.lineIndex + 1;
+        if (nextIndex < lines.length) {
+            progress.feedback = { ...feedback, lineIndex: nextIndex };
+            recordLine({ feedback: progress.feedback });
+            saveProgress();
+            displayLine(lines[nextIndex], true);
+        } else {
+            progress.feedback = null;
+            redrawScene();
+            if (feedback.kind === "evidence") openOverlay("present", false);
+        }
+    }
+
     function selectStatement(index) {
         const scene = currentScene();
         const exam = progress.examination;
-        if (pendingTransition || exam.mode !== "testimony" || exam.feedback ||
+        if (pendingTransition || exam.mode !== "testimony" || progress.feedback ||
             index === exam.index || index < 0 || index >= scene.statements.length) return;
         playSound("click");
         exam.index = index;
-        recordExaminationLine(scene, "statement");
-        updateExamination(true);
+        const statement = scene.statements[index];
+        exam.highlightId = statement.highlights?.[0]?.id ?? null;
+        recordLine({ statementId: statement.id });
+        redrawScene(true);
     }
 
     function returnToTestimony() {
         const exam = progress.examination;
         exam.mode = "testimony";
-        exam.feedback = null;
         if (overlay.open && overlayMode === "present") overlay.close();
         playSound("click");
-        updateExamination();
+        redrawScene();
     }
 
-    function showExaminationFeedback(scene, kind, choiceId) {
-        progress.examination.feedback = { kind, choiceId };
-        recordExaminationLine(scene, kind, choiceId);
-        if (kind === "evidence") {
-            saveProgress();
-            renderOverlay();
-            byId("present-feedback")?.focus();
-        } else {
-            updateExamination(true);
-        }
+    function startTestimonyFeedback(scene, kind) {
+        const { index, highlightId } = progress.examination;
+        startFeedback({ kind, statementId: scene.statements[index].id, highlightId });
     }
 
     function objectToStatement(scene) {
         const exam = progress.examination;
-        if (pendingTransition || exam.mode !== "testimony" || exam.feedback) return;
+        if (pendingTransition || exam.mode !== "testimony" || progress.feedback) return;
         const statement = scene.statements[exam.index];
-        if (!statement.isContradiction) {
+        const target = statement.highlights?.find((highlight) => highlight.id === exam.highlightId) ?? statement;
+        if (!target.isContradiction) {
             playSound("error");
-            showExaminationFeedback(scene, "objection");
+            startTestimonyFeedback(scene, "objection");
             if (!reducedMotion.matches) {
                 playfield.animate([
                     { transform: "translateX(0)" },
@@ -825,12 +980,12 @@
             }
         } else if (scene.resolutionType === "present_handbook") {
             exam.mode = "present";
-            updateExamination();
+            redrawScene();
             openOverlay("present");
         } else {
             exam.mode = "rebuttal";
             playSound("click");
-            updateExamination();
+            redrawScene();
         }
     }
 
@@ -838,14 +993,13 @@
         if (pendingTransition) return;
         const exam = progress.examination;
         exam.mode = "testimony";
-        exam.feedback = null;
         if (overlay.open && overlayMode === "present") overlay.close();
         playSound("impact");
         transitionAfter(scene.nextScene, { kind: "objection" }, 850);
     }
 
     function answerRebuttal(scene, option) {
-        if (pendingTransition) return;
+        if (pendingTransition || progress.feedback) return;
         if (option.isCorrect) {
             resolveObjection(scene);
             return;
@@ -853,7 +1007,7 @@
         playSound("error");
         const tried = progress.examination.tried;
         if (!tried.includes(option.id)) tried.push(option.id);
-        showExaminationFeedback(scene, "rebuttal", option.id);
+        startFeedback({ kind: "rebuttal", choiceId: option.id });
     }
 
     function renderTestimonyNavigation(scene, exam, blocked) {
@@ -886,19 +1040,19 @@
             card.append(node("h3", "rebuttal-prompt", storyText(scene.rebuttalPrompt)),
                 renderOptions(scene.rebuttalChoices, (option) => answerRebuttal(scene, option), exam.tried));
         } else {
-            const blocked = exam.mode !== "testimony" || Boolean(exam.feedback) || Boolean(pendingTransition);
+            const blocked = exam.mode !== "testimony" || Boolean(progress.feedback || pendingTransition?.kind);
             card.append(renderTestimonyNavigation(scene, exam, blocked));
-            if (!exam.feedback) {
+            if (!progress.feedback) {
                 const press = button(t("press"), "button secondary", () => {
                     playSound("click");
-                    showExaminationFeedback(scene, "press");
+                    startTestimonyFeedback(scene, "press");
                 }, "cross-press");
                 const object = button(t("object"), "button primary", () => objectToStatement(scene), "cross-object");
                 press.disabled = object.disabled = blocked;
                 actions.append(press, object);
             }
         }
-        if (exam.mode === "rebuttal" || (exam.mode === "testimony" && exam.feedback)) {
+        if (exam.mode === "rebuttal" && !progress.feedback) {
             actions.append(button(t("backToTestimony"), "button secondary", returnToTestimony, "cross-back"));
         }
         card.append(actions);
@@ -959,7 +1113,7 @@
             control.append(clock);
         }
         control.setAttribute("aria-describedby", "tap-hint tap-counter");
-        control.disabled = Boolean(pendingTransition);
+        control.disabled = Boolean(pendingTransition?.kind);
 
         const progressRow = node("div", "tap-progress");
         const hint = node("span", "tap-hint", storyText(scene.buttonLabel));
@@ -986,7 +1140,7 @@
             playSound("ring");
             transitionAfter(scene.nextScene, { kind: "ringing" }, 1150);
         }, "trial-action");
-        control.disabled = Boolean(pendingTransition);
+        control.disabled = Boolean(pendingTransition?.kind);
         card.append(control);
         if (pendingTransition?.kind === "ringing") {
             control.classList.add("is-ringing");
@@ -1007,6 +1161,7 @@
             for (const entry of scene[key]) {
                 const item = node("article", "recap-entry");
                 item.append(node("h4", "", storyText(entry[itemTitle])), node("p", "", storyText(entry.detail)));
+                if (entry.lectureSource) item.append(lectureCitation(entry.lectureSource));
                 section.append(item);
             }
             comparison.append(section);
@@ -1148,7 +1303,7 @@
             }, "minigame-retry"),
             button(t("continueInvestigation"), "button primary", () => {
                 playSound("click");
-                enterScene(game.nextScene);
+                transitionAfter(game.nextScene);
             }, "minigame-continue"),
         );
         outcome.append(score, node("p", "", storyText(resultText)), controls);
@@ -1196,10 +1351,6 @@
         recap_card: renderRecap,
     };
 
-    function feedbackLine(scene, choiceId) {
-        return scene?.choices?.find((option) => option.id === choiceId)?.feedback;
-    }
-
     function renderGame({ animate = false, resetScroll = false } = {}) {
         showScreen("game");
         syncLanguage();
@@ -1213,9 +1364,10 @@
 
         const scroll = resetScroll ? 0 : scenePanel.scrollTop;
         scenePanel.hidden = scene.type === "dialogue";
-        let line = feedbackLine(scene, progress.feedback);
-        if (scene.type === "dialogue") line = scene.lines[progress.lineIndex];
-        if (scene.type === "cross_examination") line = currentExaminationLine(scene);
+        let line;
+        if (progress.feedback) line = feedbackLines(scene, progress.feedback)[progress.feedback.lineIndex];
+        else if (scene.type === "dialogue") line = dialogueLines(scene, progress.entryFrom)[progress.lineIndex];
+        else if (scene.type === "cross_examination") line = scene.statements[progress.examination.index];
         displayLine(line, animate);
         if (!scenePanel.hidden) {
             const renderer = sceneRenderers[scene.type];
@@ -1228,7 +1380,9 @@
 
     function renderHandbookTabs(active, select, showUnread = false) {
         const tabs = node("div", "handbook-tabs");
-        for (const section of Object.keys(handbookSections)) {
+        const sections = showUnread && Object.keys(handbookEntries("profiles")).length
+            ? Object.keys(handbookSections) : presentSections;
+        for (const section of sections) {
             const count = showUnread ? progress.unread[section].length : 0;
             const tab = button(t(section) + (count ? " (" + count + ")" : ""), "button secondary", () => {
                 playSound("click");
@@ -1243,24 +1397,72 @@
         return tabs;
     }
 
+    function lectureCitation(source) {
+        return node("span", "lecture-source", storyText(source));
+    }
+
+    function renderProfileCard(profile, summary) {
+        const character = story.characters?.[profile.characterId];
+        const name = storyText(profile.fullName);
+        const accent = color(character?.color, "#9bdce4");
+        summary.style.setProperty("--profile-color", accent);
+        const avatar = node("span", "profile-avatar");
+        avatar.setAttribute("aria-hidden", "true");
+        const image = node("img");
+        image.alt = "";
+        image.hidden = true;
+        const monogram = node("span", "", initials(name));
+        avatar.append(image, monogram);
+        summary.prepend(avatar);
+        const avatarPath = character?.profilePortrait ?? Object.values(character?.sprites ?? {})[0];
+        setImage(image, avatarPath, (visible) => { monogram.hidden = visible; });
+
+        const updates = progress.unlocked.profiles.map((id) => profile.updates?.[id]).filter(Boolean);
+        const magic = updates.reduce((current, update) => update.magic ?? current, profile.magic);
+        const content = node("div", "profile-copy");
+        const fields = node("dl", "profile-fields");
+        fields.append(node("dt", "", t("personality")), node("dd", "", storyText(profile.personality)),
+            node("dt", "", t("magic")), node("dd", "profile-magic", storyText(magic)));
+        content.append(fields);
+
+        const notes = node("ul", "profile-notes");
+        for (const note of profile.notes ?? []) notes.append(node("li", "", storyText(note)));
+        for (const update of updates) {
+            if (!update.note) continue;
+            const note = node("li", "");
+            note.append(node("span", "profile-update", t("profileUpdated")), storyText(update.note));
+            notes.append(note);
+        }
+        if (notes.children.length) content.append(notes);
+        return content;
+    }
+
     function renderHandbook() {
         const body = node("div");
         const tabs = renderHandbookTabs(handbookTab, (section) => { handbookTab = section; }, true);
         const list = node("div", "handbook-items");
-        for (const [id, entry] of Object.entries(handbookEntries(handbookTab))) {
-            if (!progress.unlocked[handbookTab].includes(id)) continue;
-            const section = handbookTab;
+        const section = handbookTab;
+        const profiles = section === "profiles";
+        for (const [id, entry] of Object.entries(handbookEntries(section))) {
+            if (!profiles && !progress.unlocked[section].includes(id)) continue;
             const details = node("details", "handbook-item");
             details.dataset.entry = id;
             details.open = openedHandbookEntries.has(id);
-            const summary = node("summary", "", storyText(entry.title));
+            const summary = node("summary", "", storyText(profiles ? entry.fullName : entry.title));
             if (entry.lectureRef) summary.append(node("span", "lecture-badge", storyText(entry.lectureRef)));
             const newLabel = node("span", "new-label", t("new"));
-            if (progress.unread[section].includes(id)) {
+            const entryIds = profiles ? Object.keys(entry.updates ?? {}) : [id];
+            if (entryIds.some((key) => progress.unread[section].includes(key))) {
                 details.classList.add("is-new");
                 summary.append(newLabel);
             }
-            details.append(summary, node("p", "", storyText(entry.summary)));
+            if (profiles) {
+                details.append(summary, renderProfileCard(entry, summary));
+            } else {
+                const copy = node("p", "", storyText(entry.summary));
+                if (entry.lectureSource) copy.append(node("br"), lectureCitation(entry.lectureSource));
+                details.append(summary, copy);
+            }
             details.addEventListener("toggle", () => {
                 if (!details.isConnected) return;
                 if (!details.open) {
@@ -1269,12 +1471,13 @@
                 }
                 openedHandbookEntries.add(id);
                 const unread = progress.unread[section];
-                if (!unread.includes(id)) return;
-                progress.unread[section] = unread.filter((item) => item !== id);
+                const remainingIds = unread.filter((key) => !entryIds.includes(key));
+                if (remainingIds.length === unread.length) return;
+                progress.unread[section] = remainingIds;
                 details.classList.remove("is-new");
                 newLabel.remove();
                 const sectionLabel = tabs.querySelector('[data-handbook-tab="' + section + '"]');
-                const remaining = progress.unread[section].length;
+                const remaining = remainingIds.length;
                 sectionLabel.textContent = t(section) + (remaining ? " (" + remaining + ")" : "");
                 updateHandbookBadge();
                 saveProgress();
@@ -1286,44 +1489,11 @@
         return body;
     }
 
-    function renderPresentationFeedback(line) {
-        const feedback = node("article", "presentation-feedback");
-        feedback.id = "present-feedback";
-        feedback.tabIndex = -1;
-        feedback.setAttribute("role", "status");
-        const character = story.characters?.[line.speaker];
-        const name = storyText(character?.name);
-        const text = node("div");
-        if (name) {
-            const avatar = node("div", "presentation-avatar");
-            avatar.setAttribute("aria-hidden", "true");
-            const image = node("img");
-            image.alt = "";
-            image.hidden = true;
-            const initialsLabel = node("span", "", initials(name));
-            avatar.style.setProperty("--speaker-color", color(character.color, "#9bdce4"));
-            avatar.append(image, initialsLabel);
-            const sprite = character.sprites?.[line.sprite ?? "neutral"];
-            const avatarPath = sprite && sprite !== character.standingSprite ? sprite : character.profilePortrait ?? sprite;
-            setImage(image, avatarPath, (visible) => { initialsLabel.hidden = visible; });
-            feedback.append(avatar);
-            text.append(node("strong", "", name));
-        }
-        const dialogue = node("p", "", storyText(line.text));
-        dialogue.id = "present-feedback-text";
-        text.append(dialogue);
-        feedback.append(text);
-        return feedback;
-    }
-
     function renderPresentation() {
         const scene = currentScene();
         const exam = progress.examination;
         const body = node("div", "presentation");
         body.append(node("p", "presentation-prompt", storyText(scene.presentPrompt)));
-        if (exam.feedback?.kind === "evidence" && scene.wrongEvidenceFeedback) {
-            body.append(renderPresentationFeedback(scene.wrongEvidenceFeedback));
-        }
         body.append(renderHandbookTabs(exam.section, (section) => {
             exam.section = section;
             saveProgress();
@@ -1335,7 +1505,7 @@
                 if (scene.acceptedItemIds.includes(id)) resolveObjection(scene);
                 else {
                     playSound("error");
-                    showExaminationFeedback(scene, "evidence");
+                    startFeedback({ kind: "evidence" });
                 }
             });
             control.dataset.presentItem = id;
@@ -1354,8 +1524,10 @@
         // Keeping references rather than copies makes the full backlog switch languages too.
         for (const reference of progress.history) {
             const scene = story.scenes[reference.sceneId];
-            let line = reference.choiceId ? feedbackLine(scene, reference.choiceId) : scene?.lines?.[reference.lineIndex];
-            if (reference.examinationKind && scene?.type === "cross_examination") line = examinationLine(scene, reference);
+            if (!scene) continue;
+            const line = reference.feedback ? feedbackLines(scene, reference.feedback)[reference.feedback.lineIndex]
+                : reference.statementId ? scene.statements?.find((statement) => statement.id === reference.statementId)
+                    : dialogueLines(scene, reference.entryFrom)?.[reference.lineIndex];
             if (!line) continue;
             const speaker = story.characters?.[line.speaker];
             const item = node("li");
@@ -1420,8 +1592,9 @@
         overlayBody.scrollTop = scroll;
     }
 
-    function openOverlay(mode) {
-        playSound("click");
+    function openOverlay(mode, sound = true) {
+        if (pendingTransition) return;
+        if (sound) playSound("click");
         overlayMode = mode;
         renderOverlay();
         if (!overlay.open) overlay.showModal();
@@ -1493,8 +1666,12 @@
         language = next;
         writeStorage(settingsKey, { language, muted });
         playSound("click");
-        if (stage.dataset.screen === "game") renderGame();
-        else renderTitle();
+        if (stage.dataset.screen === "game") {
+            renderGame();
+            if (!overlay.open && !gameScreen.inert) playfield.focus({ preventScroll: true });
+        } else {
+            renderTitle();
+        }
         if (overlay.open) renderOverlay();
     }
 
@@ -1542,7 +1719,7 @@
             return;
         }
         renderGame({ resetScroll: true });
-        if (currentScene().type === "cross_examination" && progress.examination.mode === "present") {
+        if (progress.examination?.mode === "present" && !progress.feedback) {
             openOverlay("present");
         } else {
             playSound("click");
@@ -1567,15 +1744,15 @@
         if (overlay.open) return;
         const closed = overlayMode;
         overlayMode = null;
-        if (closed === "present" && progress.examination?.mode === "present") returnToTestimony();
+        if (closed === "present" && progress.examination?.mode === "present" && !progress.feedback) returnToTestimony();
     });
     dialogueCard.addEventListener("click", advance);
     document.addEventListener("keydown", (event) => {
-        if (event.defaultPrevented || overlay.open || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.defaultPrevented || overlay.open || pendingTransition || event.altKey || event.ctrlKey || event.metaKey) return;
         const scene = currentScene();
         if (scene?.type === "cross_examination" && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
             const exam = progress.examination;
-            if (exam.mode === "testimony" && !exam.feedback && !pendingTransition) {
+            if (exam.mode === "testimony" && !progress.feedback) {
                 event.preventDefault();
                 if (!event.repeat) selectStatement(exam.index + (event.key === "ArrowLeft" ? -1 : 1));
             }
@@ -1583,7 +1760,7 @@
         }
         if (dialogueCard.hidden) return;
         if (![" ", "Enter"].includes(event.key) || event.target.closest?.("button, summary, input, textarea, select, a")) return;
-        if (scene?.type !== "dialogue" && !typingFrame) return;
+        if (dialogueCard.dataset.advancing !== "true") return;
         event.preventDefault();
         if (!event.repeat) advance();
     });

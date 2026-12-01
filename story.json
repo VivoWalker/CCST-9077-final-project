@@ -102,12 +102,14 @@
         "en": "Protagonist",
         "zh": "主角"
       },
+      "profilePortrait": "assets/sprites/ema_profile.png",
+      "standingSprite": "assets/sprites/ema_standing.png",
       "sprites": {
-        "neutral": "assets/sprites/ema_neutral.png",
-        "worried": "assets/sprites/ema_worried.png",
-        "determined": "assets/sprites/ema_determined.png",
-        "shocked": "assets/sprites/ema_shocked.png",
-        "sad": "assets/sprites/ema_sad.png"
+        "neutral": "assets/sprites/ema_standing.png",
+        "worried": "assets/sprites/ema_standing.png",
+        "determined": "assets/sprites/ema_standing.png",
+        "shocked": "assets/sprites/ema_standing.png",
+        "sad": "assets/sprites/ema_standing.png"
       }
     },
     "miria": {
@@ -120,10 +122,12 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
+      "profilePortrait": "assets/sprites/miria_profile.png",
+      "standingSprite": "assets/sprites/miria_standing.png",
       "sprites": {
-        "smile": "assets/sprites/miria_smile.png",
-        "worried": "assets/sprites/miria_worried.png",
-        "sad": "assets/sprites/miria_sad.png"
+        "smile": "assets/sprites/miria_standing.png",
+        "worried": "assets/sprites/miria_standing.png",
+        "sad": "assets/sprites/miria_standing.png"
       }
     },
     "anan": {
@@ -136,12 +140,16 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
+      "profilePortrait": "assets/sprites/anan_profile.png",
+      "standingSprite": "assets/sprites/anan_standing.png",
       "sprites": {
-        "quiet": "assets/sprites/anan_quiet.png",
-        "nervous": "assets/sprites/anan_nervous.png",
-        "defensive": "assets/sprites/anan_defensive.png",
-        "panic": "assets/sprites/anan_panic.png",
-        "crying": "assets/sprites/anan_crying.png"
+        "quiet": "assets/sprites/anan_standing.png",
+        "nervous": "assets/sprites/anan_standing.png",
+        "defensive": "assets/sprites/anan_standing.png",
+        "panic": "assets/sprites/anan_standing.png",
+        "crying": "assets/sprites/anan_standing.png",
+        "witch_panic": "assets/sprites/anan_witch_panic.png",
+        "witch_crying": "assets/sprites/anan_witch_crying.png"
       }
     },
     "nanoka": {
@@ -154,10 +162,12 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
+      "profilePortrait": "assets/sprites/nanoka_profile.png",
+      "standingSprite": "assets/sprites/nanoka_standing.png",
       "sprites": {
-        "cold": "assets/sprites/nanoka_cold.png",
-        "serious": "assets/sprites/nanoka_serious.png",
-        "relieved": "assets/sprites/nanoka_relieved.png"
+        "cold": "assets/sprites/nanoka_standing.png",
+        "serious": "assets/sprites/nanoka_standing.png",
+        "relieved": "assets/sprites/nanoka_standing.png"
       }
     },
     "hanna": {
@@ -170,10 +180,12 @@
         "en": "Prisoner",
         "zh": "囚犯"
       },
+      "profilePortrait": "assets/sprites/hanna_profile.png",
+      "standingSprite": "assets/sprites/hanna_standing.png",
       "sprites": {
-        "neutral": "assets/sprites/hanna_neutral.png",
-        "worried": "assets/sprites/hanna_worried.png",
-        "shocked": "assets/sprites/hanna_shocked.png"
+        "neutral": "assets/sprites/hanna_standing.png",
+        "worried": "assets/sprites/hanna_standing.png",
+        "shocked": "assets/sprites/hanna_standing.png"
       }
     },
     "warden": {
@@ -2942,7 +2954,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "——Enough...!! Turn it off...!! Stop playing it...!!",
             "zh": "——够了……！！别放了……！！快关掉啊……！！"
@@ -2965,7 +2977,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "...Don't say something so foolish... How could I erase... the last memory I had with my best friend...",
             "zh": "……说什么蠢话呢……吾辈……怎么可能删掉……和挚友留下的最后回忆……"
@@ -2980,7 +2992,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "panic",
+          "sprite": "witch_panic",
           "text": {
             "en": "W-wait!! Don't vote yet!! You're the one who kept bringing up quantum physics, Ema!! Well, I've seen sci-fi movies and books about quantum mechanics too—and by YOUR OWN quantum rules, I'm not the one who killed her!!",
             "zh": "等、等等！！别急着投票！！明明是你一直拿量子物理说事的，艾玛！！吾辈看过的科幻电影和书里也讲过量子力学——按你自己的量子规则，真正杀死她的人根本不是吾辈！！"
@@ -3014,7 +3026,7 @@
         {
           "id": "ce3_s1",
           "speaker": "anan",
-          "sprite": "panic",
+          "sprite": "witch_panic",
           "text": {
             "en": "Fine—even if I went into the cell before 8 PM, that doesn't mean I decided her fate!",
             "zh": "好吧——就算吾辈晚上 8 点前确实进过惩罚室，也不能说明是吾辈决定了她的生死！"
@@ -3038,7 +3050,7 @@
                 },
                 {
                   "speaker": "anan",
-                  "sprite": "panic",
+                  "sprite": "witch_panic",
                   "text": {
                     "en": "Shut up and listen to what quantum physics says about a sealed room!",
                     "zh": "闭嘴，听吾辈说说量子物理对封闭房间是怎么讲的！"
@@ -3056,7 +3068,7 @@
                 },
                 {
                   "speaker": "anan",
-                  "sprite": "panic",
+                  "sprite": "witch_panic",
                   "text": {
                     "en": "Let me finish my quantum argument first—you haven't heard why the sealed room changes everything!",
                     "zh": "听吾辈把量子物理的道理说完——你还没听到为什么封闭的房间会改变一切！"
@@ -3077,7 +3089,7 @@
         {
           "id": "ce3_s2",
           "speaker": "anan",
-          "sprite": "panic",
+          "sprite": "witch_panic",
           "text": {
             "en": "Until Nanoka opened the door just after 8 PM, the Punishment Cell was a completely sealed, opaque room—nobody looked inside!",
             "zh": "在晚上 8 点刚过奈叶香推开门之前，惩罚室一直关得严严实实、完全不透光——谁都没往里面看过！"
@@ -3132,7 +3144,7 @@
         {
           "id": "ce3_s3",
           "speaker": "anan",
-          "sprite": "panic",
+          "sprite": "witch_panic",
           "text": {
             "en": "Just like Schrödinger's Cat, until Nanoka opened the door and observed inside with her human eyes, Miria stayed BOTH dead and alive—so Nanoka's eyes actually collapsed her into being dead!!",
             "zh": "就像书里和电影里说的薛定谔的猫一样，在奈叶香推开门用人眼观测之前，里面的米莉亚明明同时处于既死又活的状态——所以真正把她看死的是开门的奈叶香！！"
@@ -3169,7 +3181,7 @@
         {
           "id": "ce3_s4",
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "So it wasn't my fault!! Don't vote for me—execute Nanoka instead!!",
             "zh": "所以根本不是吾辈的错！！不要投给吾辈——去处刑奈叶香啊！！"
@@ -3203,7 +3215,7 @@
                 },
                 {
                   "speaker": "anan",
-                  "sprite": "panic",
+                  "sprite": "witch_panic",
                   "text": {
                     "en": "Then disprove Schrödinger's Cat!! Prove that opening the box didn't decide her state!!",
                     "zh": "那就驳倒薛定谔的猫啊！！证明打开盒子看一眼并没有决定她的生死啊！！"
@@ -3395,7 +3407,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "panic",
+          "sprite": "witch_panic",
           "text": {
             "en": "...Huh? What are you talking about... Wait—aren't you Miria's soul inside Ema's body?! She told me you two swapped—!!",
             "zh": "……欸？你在说什么……等等——你不是佐伯米莉亚的灵魂吗！？她那时候明明说过，你们交换了身体——！！"
@@ -3410,7 +3422,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "Ah... ahh... NO!! Miria... she LIED to me back then?!",
             "zh": "啊、啊啊……不！！原来那时……米莉亚骗了吾辈吗——！！"
@@ -3418,7 +3430,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "I NEVER wanted to leave this prison!! Outside these walls, nobody wanted me... Here, it was quiet, and Miria sat with me watching old movies! I begged her to ruin the balloon—and because of my voice magic, she actually did it and took all the blame for me!",
             "zh": "吾辈从一开始就根本不想离开这座监牢！！高墙外面没人需要吾辈……只有这里很安静，还有米莉亚陪吾辈看旧电影！是吾辈撒娇哀求她弄坏热气球——结果触发了洗脑魔法，她竟然真的照做了，还一声不吭替吾辈扛下了所有罪名！"
@@ -3426,7 +3438,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "After dinner in the lounge, I saw you messaging Miria, Ema! I panicked—thinking you were dragging everyone into another escape plan—so I used my magic on a patrol guard to make it intercept your message in the relay room! All it brought back was garbled noise...",
             "zh": "晚饭后在会客厅，吾辈看见你在给米莉亚发消息，艾玛！吾辈怕你又拉着大家密谋越狱，就用魔法骗巡逻看守去中继室拦截消息……可看守带回来的只有一堆乱码……"
@@ -3434,7 +3446,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "Terrified, I tricked the guard into handing me the Punishment Cell key and went down before 8 PM just to apologize to Miria... and I blurted out how much I hated YOU, Ema Sakuraba, for trying to destroy my only home!",
             "zh": "吾辈吓坏了，干脆骗看守交出惩罚室钥匙，晚上 8 点前下去本来只是想向米莉亚道歉……结果忍不住说出了吾辈有多恨你、恨你樱羽艾玛非要毁掉吾辈唯一的避风港！"
@@ -3442,7 +3454,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "And then Miria smiled weakly and said... 'Your plan failed—I used [Swap] when the guards caught me, so I'm actually Ema Sakuraba right now!' Then she pulled out the key to our movie cabinet... and SWALLOWED it right in front of me!!",
             "zh": "结果米莉亚虚弱地笑了一下，对吾辈说……『你的计划失败了，被抓走时我发动了【互换】，现在这具身体里装的是樱羽艾玛』！接着她拿出我们看电影用的收纳柜钥匙……当着吾辈的面硬生生吞进了肚子里！！"
@@ -3450,7 +3462,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "I thought YOU had swallowed the key to our precious memories, Ema!! I lost my mind—I stabbed her stomach over and over thinking I'd rip our key back from Ema Sakuraba!! ...And the whole time, it was MIRIA?!",
             "zh": "吾辈以为是你吞掉了装着我们珍贵回忆的钥匙啊，艾玛！！吾辈彻底疯了——一遍又一遍捅进她的肚子，想着就算剖开樱羽艾玛的肚子也要把钥匙拿回来！！……结果从头到尾，那都是米莉亚自己吗！？"
@@ -3507,7 +3519,7 @@
         },
         {
           "speaker": "anan",
-          "sprite": "crying",
+          "sprite": "witch_crying",
           "text": {
             "en": "...You... weren't going to throw me away...? Miria... I'm sorry... I killed you... I'm so sorry...!!",
             "zh": "……你们……本来就没打算抛下吾辈吗……？米莉亚……对不起……是吾辈亲手杀了你……对不起……！！"
