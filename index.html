@@ -7,7 +7,7 @@
     <title>Visual Novel</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css?v=4.1.0-half-body">
-    <script src="app.js?v=4.1.0-standing" defer></script>
+    <script src="app.js?v=4.1.0-disclaimer" defer></script>
 </head>
 <body>
     <main id="stage" class="stage" data-screen="loading">
@@ -34,7 +34,7 @@
                 <h1 id="case-title"></h1>
                 <p id="case-subtitle" class="case-subtitle"></p>
                 <div class="button-row title-actions">
-                    <button type="button" id="start-case" class="button primary"></button>
+                    <button type="button" id="start-case" class="button primary" aria-haspopup="dialog"></button>
                     <button type="button" id="continue-case" class="button secondary" hidden></button>
                 </div>
                 <p id="case-credits" class="case-credits"></p>
@@ -103,5 +103,9 @@
             <div id="overlay-body" class="overlay-body"></div>
         </div>
     </dialog>
+
+    <template id="disclaimer-copy">
+        <p lang="en">This demo was created solely for the CCST9077 final project presentation. It is an independent student adaptation of <cite>Magical Girl Witch Trials</cite> by Acacia (Re,AER), with changes to the story and fictional technology to illustrate concepts from the course on quantum information. The original game, characters, and artwork belong to their respective rights holders.</p>
+    </template>
 </body>
 </html>

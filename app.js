@@ -42,6 +42,7 @@
         updated: ["Witch Handbook updated", "魔女图鉴已更新"],
         new: ["New", "新增"],
         unread: ["unread", "条未读"],
+        disclaimer: ["Disclaimer", "Disclaimer"],
         restart: ["Restart", "重新开始"],
         restartPrompt: ["Start the case over? This replaces your current progress.", "要从头调查吗？当前进度将被覆盖。"],
         cancel: ["Cancel", "取消"],
@@ -1367,16 +1368,36 @@
         return list.children.length ? list : node("p", "", t("backlogEmpty"));
     }
 
+    function startCaseFromOverlay() {
+        playSound("click");
+        overlay.close();
+        beginCase();
+    }
+
+    function renderDisclaimer() {
+        const body = byId("disclaimer-copy").content.cloneNode(true);
+        const actions = node("div", "button-row");
+        actions.append(
+            button(t("cancel"), "button secondary", () => overlay.close(), "cancel-disclaimer"),
+            button(t("start"), "button primary", () => {
+                if (loadProgress()) {
+                    openOverlay("restart");
+                    byId("cancel-restart").focus();
+                } else {
+                    startCaseFromOverlay();
+                }
+            }, "confirm-disclaimer"),
+        );
+        body.append(actions);
+        return body;
+    }
+
     function renderRestart() {
         const body = node("div");
         const actions = node("div", "button-row");
         actions.append(
             button(t("cancel"), "button secondary", () => overlay.close(), "cancel-restart"),
-            button(t("restart"), "button primary", () => {
-                playSound("click");
-                overlay.close();
-                beginCase();
-            }, "confirm-restart"),
+            button(t("restart"), "button primary", startCaseFromOverlay, "confirm-restart"),
         );
         body.append(node("p", "", t("restartPrompt")), actions);
         return body;
@@ -1385,12 +1406,15 @@
     const overlayRenderers = {
         handbook: renderHandbook,
         backlog: renderBacklog,
+        disclaimer: renderDisclaimer,
         restart: renderRestart,
         present: renderPresentation,
     };
 
     function renderOverlay() {
-        byId("overlay-title").textContent = t(overlayMode);
+        const title = byId("overlay-title");
+        title.textContent = t(overlayMode);
+        title.lang = overlayMode === "disclaimer" ? "en" : document.documentElement.lang;
         const scroll = overlayBody.scrollTop;
         overlayBody.replaceChildren(overlayRenderers[overlayMode]());
         overlayBody.scrollTop = scroll;
@@ -1510,13 +1534,7 @@
     document.querySelectorAll("[data-lang]").forEach((control) => {
         control.addEventListener("click", () => setLanguage(control.dataset.lang));
     });
-    byId("start-case").addEventListener("click", () => {
-        if (loadProgress()) openOverlay("restart");
-        else {
-            playSound("click");
-            beginCase();
-        }
-    });
+    byId("start-case").addEventListener("click", () => openOverlay("disclaimer"));
     byId("continue-case").addEventListener("click", () => {
         progress = loadProgress();
         if (!progress) {
