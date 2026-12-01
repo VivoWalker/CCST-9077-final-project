@@ -9,7 +9,7 @@
       "en": "An Interactive Quantum Information Mystery (CCST9077 Final Project)",
       "zh": "互动量子信息悬疑推理 Demo（CCST9077 期末项目）"
     },
-    "version": "6.0.0",
+    "version": "6.0.1",
     "defaultLang": "en",
     "supportedLangs": [
       "en",
@@ -191,7 +191,7 @@
       "profilePortrait": "assets/sprites/hanna_profile.png",
       "standingSprite": "assets/sprites/hanna_standing.png",
       "sprites": {
-        "neutral": "assets/sprites/hanna_standing.png",
+        "neutral": "assets/sprites/hanna_neutral.png",
         "worried": "assets/sprites/hanna_standing.png",
         "shocked": "assets/sprites/hanna_standing.png"
       }
@@ -221,7 +221,7 @@
           "zh": "樱羽艾玛"
         },
         "personality": {
-          "en": "Earnest, compassionate, and determined to keep everyone together. She proposed the hot-air balloon escape plan after the first trial.",
+          "en": "Earnest, warm-hearted, and determined to keep everyone alive. She proposed the hot-air balloon escape plan after the first trial.",
           "zh": "认真善良、珍视同伴，一心想带大家一起活下去。第一次审判后主动发起了热气球越狱计划。"
         },
         "magic": {
@@ -237,8 +237,8 @@
           "zh": "佐伯米莉亚"
         },
         "personality": {
-          "en": "Warm and easygoing. She often watches old films in the Recreation Room with An-an.",
-          "zh": "温和随和，常和安安一起在娱乐室看旧电影。"
+          "en": "Gentle and easygoing. She often watched old films in the Recreation Room with An-an.",
+          "zh": "温和随和，常和安安一起待在二楼娱乐室看旧电影。"
         },
         "magic": {
           "en": "Unknown",
@@ -247,12 +247,12 @@
         "updates": {
           "upd_miria_magic": {
             "magic": {
-              "en": "[Swap] · Miria is said to be able to exchange bodies with someone she touches.",
-              "zh": "【互换】· 据说米莉亚能和自己碰到的人互换身体。"
+              "en": "[Swap] · Said to allow exchanging bodies with someone she touches.",
+              "zh": "【互换】· 据传可以与触碰到的人互换身体。"
             },
             "note": {
               "en": "Nanoka warned everyone about Miria's [Swap] magic before the balloon was destroyed.",
-              "zh": "热气球被毁前，奈叶香曾警告大家提防米莉亚的【互换】魔法。"
+              "zh": "热气球被毁前，奈叶香曾警告众人提防米莉亚的【互换】魔法。"
             }
           }
         }
@@ -264,8 +264,8 @@
           "zh": "夏目安安"
         },
         "personality": {
-          "en": "Quiet, timid, and withdrawn. Rarely speaks aloud, preferring to write short words in her sketchbook. Very close to Miria.",
-          "zh": "内向沉默、胆小寡言，平时极少开口说话，习惯用素描本写简短的词语交流，与米莉亚关系很好。"
+          "en": "Quiet, timid, and withdrawn. Rarely speaks aloud, preferring to write short phrases in her sketchbook. Very close to Miria.",
+          "zh": "内向沉默、胆小寡言，平时极少开口说话，习惯用素描本写短句交流，与米莉亚关系十分亲近。"
         },
         "magic": {
           "en": "Unknown",
@@ -274,12 +274,12 @@
         "updates": {
           "upd_anan_magic": {
             "magic": {
-              "en": "[Brainwash] · Her voice can gently sway someone who already finds a request believable.",
-              "zh": "【洗脑】· 当对方本就觉得请求可信时，她的声音能稍微影响对方的判断。"
+              "en": "[Brainwash] · Her spoken voice can gently nudge someone who already finds a request plausible.",
+              "zh": "【洗脑】· 当对方本就觉得请求合情合理时，她开口说话的声音能轻度诱导对方的判断。"
             },
             "note": {
-              "en": "Nanoka glimpsed the effect through [Vision]. Hanna recalls how readily she turned away from the door when An-an spoke.",
-              "zh": "奈叶香通过【幻视】见过这种效果。汉娜也想起安安一开口，自己就放下了查看小窗的念头。"
+              "en": "Nanoka glimpsed this effect through [Vision]. Hanna also recalled how easily she gave up checking the cell window once An-an spoke.",
+              "zh": "奈叶香通过【幻视】见过这种效果。汉娜也回忆起安安一开口，自己就鬼使神差地放弃了查看小窗。"
             }
           }
         }
@@ -301,12 +301,12 @@
         "updates": {
           "upd_nanoka_magic": {
             "magic": {
-              "en": "[Vision] — occasionally glimpses fragments of the past upon touching objects.",
-              "zh": "【幻视】——触碰物品时偶尔能以影像形式看到过去的片段。"
+              "en": "[Vision] · Occasionally glimpses fragments of the past when touching objects.",
+              "zh": "【幻视】· 触碰物品时偶尔能以影像形式窥见过去的片段。"
             },
             "note": {
-              "en": "Nanoka told the group about her magic in the Lounge.",
-              "zh": "奈叶香在会客厅向大家透露了自己的魔法。"
+              "en": "Nanoka revealed her magic in the Lounge while warning everyone about Miria.",
+              "zh": "奈叶香在会客厅警告众人提防米莉亚时亲口透露。"
             }
           }
         }
@@ -318,7 +318,7 @@
           "zh": "远野汉娜"
         },
         "personality": {
-          "en": "Lively, sincere, and quick to worry about her friends. Sometimes panics under pressure, but genuinely wants everyone to escape safely.",
+          "en": "Lively, sincere, and quick to worry about her friends. Easily flustered under pressure, but genuinely wants everyone to escape safely.",
           "zh": "坦率热心、重情义，遇事容易慌张，但发自内心希望大家能平安逃离监牢。"
         },
         "magic": {
@@ -363,19 +363,19 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "Shortly after 20:00, Nanoka alone entered through the unlocked door and found Miria dead. She picked up a brass cell key from the floor and locked the door from the outside. Around 21:00, a guard used a separate master key to admit the group.",
-          "zh": "20:00 刚过，奈叶香独自推开未上锁的门，发现米莉亚已经死亡。她捡起地上的惩罚室黄铜钥匙，从外侧锁门。21:00 左右，看守用另一把总钥匙带众人进门。"
+          "en": "Just after 20:00, Nanoka entered the unlocked Punishment Cell alone and found Miria already dead. She picked up a brass cell key from the floor and locked the door from outside. Around 21:00, a guard used a separate master key to let everyone in.",
+          "zh": "20:00 刚过，奈叶香独自推开未上锁的铁门，发现米莉亚已经断气。她捡起地上的黄铜门钥匙，从外侧锁上了门。21:00 左右，看守用另一把总钥匙带众人进屋。"
         }
       },
       "ev_scream_2005": {
         "title": {
-          "en": "20:00 Corridor Recording and Note",
+          "en": "20:00 Corridor Recording & Lounge Note",
           "zh": "20:00 走廊录音与匿名便条"
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "An unsigned note advertised a punishment show at 20:00. Hanna recorded a scream outside the cell, with An-an beside her. Hanna left for the infirmary without looking through the window.",
-          "zh": "一张匿名便条预告 20:00 有场拷问秀。汉娜在惩罚室外录下尖叫，安安当时在她身边。汉娜没有从小窗看进去，随后去了医务室。"
+          "en": "An unsigned note in the Lounge announced a 'Punishment Show' at 20:00. Hanna recorded a scream outside the cell while standing with An-an, then left for the infirmary without looking through the small window.",
+          "zh": "会客厅里贴着一张预告 20:00 举行拷问秀的匿名便条。汉娜与安安站在惩罚室门外时录下了一声惨叫，两人没透过小窗往里看便去了医务室。"
         },
         "recordings": [
           "hall_recording"
@@ -388,19 +388,19 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "A few minutes after the group entered around 21:00, An-an handed Ema a phone she said she had found by Miria's feet. It showed factory setup, with its classical storage cleared.",
-          "zh": "21:00 左右进门后没几分钟，安安递给艾玛一部手机，说是在米莉亚脚边捡的。手机停留在出厂设置界面，经典存储区已清空。"
+          "en": "A few minutes after the group entered around 21:00, An-an handed Ema a phone she claimed to have found by Miria's feet. It was back at the initial setup screen with all classical storage wiped.",
+          "zh": "21:00 左右众人进屋没几分钟，安安递给艾玛一部声称在米莉亚脚边捡到的手机。手机停在出厂设置画面，经典存储区已被彻底清空。"
         }
       },
       "ev_qseal_log": {
         "title": {
-          "en": "19:40 Key Check",
+          "en": "19:40 Key-Check Diagnostic Log",
           "zh": "19:40 密钥检查记录"
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "The 19:40 exchange failed its key check. One of the four sampled same-basis bits differed (25%). The terminal held the classical message locally and sent no message body. The log gives the failure and its time.",
-          "zh": "19:40 的密钥交换未通过检查。抽样中，收发双方使用同一基的四位有一位不同（25%）。终端把经典消息正文留在本机，未向对方发送。记录标明了失败及其时间。"
+          "en": "The 19:40 key exchange failed its verification check: 1 out of 4 sampled same-basis bits disagreed (25% error). The terminal kept the message text locally on Ema's phone and never transmitted it.",
+          "zh": "19:40 的密钥交换未通过校验：抽样中收发双方使用同一偏振基的 4 位里有 1 位出错（25% 误码）。终端将消息正文留在了艾玛本机，并未发出。"
         }
       },
       "ev_manual_reset": {
@@ -410,14 +410,14 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "A secure reset overwrites classical storage and takes at least 30 minutes. A separate authentication seal is registered to the handset and survives a reset.",
-          "zh": "安全重置要覆写经典存储区，至少需要 30 分钟。另有一枚认证印记登记在硬件名下，重置后仍能校验。"
+          "en": "A secure factory reset overwrites classical storage and takes at least 30 minutes. A separate hardware authentication seal is bound to the device and survives a reset.",
+          "zh": "安全重置需彻底覆写经典存储区，至少耗时 30 分钟。另有一枚认证印记绑定在独立硬件上，重置后依然有效。"
         }
       },
       "ev_draft_msg": {
         "title": {
           "en": "Ema's Undelivered Message",
-          "zh": "艾玛未送达的消息"
+          "zh": "艾玛未送达的消息原文"
         },
         "unlockedByDefault": false,
         "summary": {
@@ -428,12 +428,12 @@
       "ev_movie_recording": {
         "title": {
           "en": "Recreation Room Voice Memo",
-          "zh": "娱乐室语音备忘录"
+          "zh": "娱乐室恐怖片语音备忘录"
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "An-an recorded Miria's startled scream during a horror film and shared copies with Ema and Miria.",
-          "zh": "安安录下了米莉亚看恐怖片时被吓到的尖叫，并把录音分别发给了艾玛和米莉亚。"
+          "en": "An-an recorded Miria's startled scream while watching a horror film in the Recreation Room and sent copies to Ema and Miria.",
+          "zh": "安安在娱乐室看恐怖片时录下了米莉亚被吓到的尖叫，并把录音发给了艾玛和米莉亚。"
         },
         "recordings": [
           "movie_scream"
@@ -446,8 +446,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "Ema found a small key inside Miria's cheek. It has a film-reel mark and a different shape from the cell key. The intake record confirms both wrists were strapped in at 17:20.",
-          "zh": "艾玛在米莉亚的脸颊内侧发现一把小钥匙。钥匙上刻着胶片卷标记，形状与惩罚室钥匙不同。收押记录显示，她的双手在 17:20 就已被绑好。"
+          "en": "Ema found a small key tucked inside Miria's cheek. It bears a film-reel mark and has a different shape from the cell key. Intake records confirm both wrists were strapped down at 17:20.",
+          "zh": "艾玛在米莉亚脸颊内侧找到一把小钥匙，柄上刻着胶片卷标记，与惩罚室门钥匙形状完全不同。收押记录显示她 17:20 就已被绑住双手。"
         }
       },
       "ev_recreation_cabinet": {
@@ -457,19 +457,19 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "The film cabinet in the upstairs Recreation Room is locked. The lock bears a tiny film-reel mark.",
-          "zh": "二楼娱乐室的电影收纳柜锁着，锁上有个小小的胶片卷标记。"
+          "en": "The film cabinet in the upstairs Recreation Room is locked, with a tiny film-reel mark stamped beside the keyhole.",
+          "zh": "二楼娱乐室的电影收纳柜上着锁，钥匙孔旁刻着小小的胶片卷标记。"
         }
       },
       "ev_infirmary": {
         "title": {
-          "en": "Infirmary Sign-in Slip",
+          "en": "Infirmary Sign-In Sheet",
           "zh": "医务室签到单"
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "The infirmary slip shows An-an checked in at 20:08 and signed out at 20:51. The 43-minute stay was long enough for a secure reset.",
-          "zh": "医务室签到单显示，安安 20:08 签到，20:51 签退。这 43 分钟足以完成一次安全重置。"
+          "en": "The infirmary log shows An-an signed in at 20:08 and signed out at 20:51—a 43-minute stay, plenty of time to complete a 30-minute secure reset.",
+          "zh": "医务室签到单显示，安安 20:08 签到、20:51 离开——整整 43 分钟，足够完成一次 30 分钟的安全重置。"
         }
       },
       "ev_device_receipts": {
@@ -479,19 +479,19 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "The Warden checked both physical devices against the hardware registry. Evidence desk terminal P-04 is registered to An-an. The terminal taken from An-an's pocket, P-02, is registered to Miria.",
-          "zh": "典狱长将两部实机分别与硬件登记表核验。证物台上的 P-04 登记在安安名下，安安从口袋里取出的 P-02 登记在米莉亚名下。"
+          "en": "The Warden scanned both physical handsets against the hardware registry. The reset exhibit (P-04) belongs to An-an; the handset from An-an's pocket (P-02) belongs to Miria.",
+          "zh": "典狱长对照硬件登记表扫描了两部实机：证物台上的空白机（P-04）归属夏目安安，安安口袋里的那部（P-02）归属佐伯米莉亚。"
         }
       },
       "ev_relay_log": {
         "title": {
-          "en": "Warden's Relay Access Log",
+          "en": "Warden's Relay Room Access Log",
           "zh": "典狱长的中继室权限记录"
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "At 19:35 a guard badged into the relay room. At 19:36 the same badge opened line diagnostics. The record identifies the badge holder.",
-          "zh": "19:35，看守凭巡逻证进入中继室。19:36，同一张巡逻证开启线路诊断。记录只登记持证看守。"
+          "en": "At 19:35 a patrol guard badged into the relay room, and at 19:36 opened line diagnostics using the same badge.",
+          "zh": "19:35 一名巡逻看守刷证进入中继室，19:36 同一张巡逻证开启了线路诊断。"
         }
       },
       "ev_escape_plan": {
@@ -501,8 +501,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "en": "Behind the film canisters was an old prison floor plan. A handwritten note marks an escape route toward the lake, with an X just beyond the prison walls.",
-          "zh": "胶片盒后面藏着一张旧监牢平面图。前人手写标出一条通向湖边的逃脱路线，围墙外不远处画着一个叉号。"
+          "en": "Hidden behind the film canisters was a weathered prison blueprint. A handwritten note traces a route toward the lake with an X marked beyond the outer wall.",
+          "zh": "胶片盒后面藏着一张发黄的监牢平面图，前人手写标出一条通往湖边的逃生路线，并在围墙外画了一个叉号。"
         }
       }
     },
@@ -516,8 +516,8 @@
         "lectureSource": "L2_EntersTheQuantum.key.pdf · pp. 45–49",
         "unlockedByDefault": false,
         "summary": {
-          "en": "Text, contact labels and recordings are classical data. A copy of a recording can preserve every bit. Quantum information can instead be carried by a prepared state, such as a photon's polarization.",
-          "zh": "文字、联系人标签和录音都是经典数据。复制录音可以保留每一个比特。量子信息可以由制备出的量子态承载，比如单个光子的偏振态。"
+          "en": "Text, contact names, and recordings are classical data—copying a recording preserves every bit cleanly. Quantum information is carried by fragile quantum states such as single-photon polarization.",
+          "zh": "文字、联系人名称和录音都属于经典数据，复制录音可以一字不差地保留所有比特。量子信息则由单光子偏振等脆弱的量子态承载。"
         }
       },
       "qf_measurement_disturbance": {
@@ -529,21 +529,21 @@
         "lectureSource": "L5_QuantumCrypto.pdf · pp. 48–50",
         "unlockedByDefault": false,
         "summary": {
-          "en": "BB84 establishes a key. Keep rounds in which the sender and receiver used the same basis, then compare a sample of those bits. Intercept-and-resend can introduce differences, and an imperfect channel can as well. Too many errors can cause the key exchange to abort.",
-          "zh": "BB84 用于建立密钥。先保留收发双方选同一基的轮次，再抽取其中的比特进行比对。截获再发送可能引入误码，信道本身不理想也可能产生误码。误码过多可能导致密钥交换中止。"
+          "en": "BB84 establishes a shared key by keeping rounds where sender and receiver chose the same basis and comparing a sample of those bits. Intercept-and-resend—or channel noise—introduces bit errors, aborting the key exchange if the error rate is too high.",
+          "zh": "BB84 协议只保留收发双方选用同一偏振基的轮次，并抽取部分比特公开比对。中间截获重发或信道噪声都会引入误码；一旦误码过高，密钥交换就会自动中止。"
         }
       },
       "qf_no_cloning": {
         "title": {
-          "en": "No-Cloning and the Authentication Seal",
-          "zh": "不可克隆定理与认证印记"
+          "en": "No-Cloning Theorem and Authentication Seals",
+          "zh": "量子不可克隆定理与认证印记"
         },
         "lectureRef": "L2 pp. 45–49, 53",
         "lectureSource": "L2_EntersTheQuantum.key.pdf · pp. 45–49, 53",
         "unlockedByDefault": false,
         "summary": {
-          "en": "There is no general process that makes an exact copy of an arbitrary unknown quantum state. The fictional prison seal borrows the idea of quantum banknotes. The registered hardware is checked separately against the Warden's records.",
-          "zh": "不存在能精确复制任意未知量子态的通用方法。虚构的监牢认证印记借鉴了量子钞票的构想。硬件归属需要另行对照典狱长的登记表校验。"
+          "en": "Physics forbids building a universal copier that duplicates an arbitrary unknown quantum state. Inspired by Wiesner's quantum banknotes, each handset's hardware seal cannot be cloned onto another phone.",
+          "zh": "物理定律禁止制造能完美复制任意未知量子态的通用机器。借鉴维斯纳量子钞票的构想，每部手机的硬件认证印记都无法被原样克隆到第二部手机上。"
         }
       },
       "qf_decoherence_cat": {
@@ -555,8 +555,8 @@
         "lectureSource": "L8_Popular.pdf · pp. 16–23",
         "unlockedByDefault": false,
         "summary": {
-          "en": "The cat thought experiment couples a microscopic event to an apparatus and a macroscopic system. Interaction with the environment suppresses locally observable interference between alternatives. Decoherence alone does not select a single outcome.",
-          "zh": "猫的思想实验把一个微观事件、装置和宏观系统耦合起来。与环境相互作用会抑制不同分支间在局部可观察的干涉。退相干本身并不选定唯一结果。"
+          "en": "Schrödinger's thought experiment couples a microscopic event through a detector and apparatus to a macroscopic cat. Environmental interactions suppress locally observable interference, while decoherence alone does not select a single outcome.",
+          "zh": "薛定谔的思想实验通过探测器与装置把微观事件和宏观猫耦合在一起。与环境的相互作用会抑制局部可观察的干涉，而退相干本身并不替系统选定单一结果。"
         }
       }
     }
@@ -641,15 +641,15 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "The next day, Ema went upstairs to the Recreation Room to tell Miria and An-an about her idea. An old horror film flickered on the wall.",
-            "zh": "第二天，艾玛上楼去娱乐室，想把自己的点子告诉米莉亚和安安。一部老恐怖片正在墙上闪动。"
+            "en": "The next day, Ema headed up to the second-floor Recreation Room to share her escape idea with Miria and An-an. An old horror film was flickering across the projector screen.",
+            "zh": "第二天，艾玛上楼来到二楼娱乐室，想把自己的越狱点子告诉米莉亚和安安。银幕上正闪烁着一部老式恐怖片。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an had her phone out to record Miria's running commentary. Then a face appeared in the dark on-screen, and Miria shrieked.",
-            "zh": "安安正用手机录米莉亚一路的吐槽。银幕的暗处突然冒出一张脸，米莉亚吓得尖叫起来。"
+            "en": "An-an had her phone aimed at the screen to record Miria's commentary—until a pale face lunged out of the dark, and Miria let out a shrill shriek.",
+            "zh": "安安正举着手机录下米莉亚的吐槽——就在这时，一张惨白的鬼脸猛地从银幕暗处扑出，吓得米莉亚尖叫出声。"
           },
           "playRecording": "movie_scream",
           "recordings": [
@@ -660,46 +660,46 @@
           "speaker": "miria",
           "sprite": "smile",
           "text": {
-            "en": "An-an! You're keeping that? Just let me pick the next film, okay?",
-            "zh": "安安！你还真要留着这段？下回可得让我挑片子哦。"
+            "en": "H-hey, An-an! Are you seriously keeping that?! Next time you have to let me pick the movie, okay?",
+            "zh": "欸、安安！你居然真录下来了！？下回可一定要让我来挑片子哦！"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Laughing, Miria touched a little key beside her phone. The pattern on its bow matched the film reel on the cabinet lock.",
-            "zh": "米莉亚笑着碰了碰手机旁的小钥匙。钥匙柄上的图案和收纳柜锁上的胶片卷一模一样。"
+            "en": "Laughing softly, Miria picked up a tiny key resting beside her phone—its bow engraved with the same film-reel emblem as the cabinet lock.",
+            "zh": "米莉亚不好意思地笑着，顺手收起桌边的一把小钥匙——钥匙柄上的胶片卷花纹，正和收纳柜锁孔旁的印记一模一样。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "neutral",
           "text": {
-            "en": "I think I've found a way we can all get out of here. Come down to the lounge later and I'll show you.",
-            "zh": "我好像想到办法，能让大家一起逃出去。待会儿来会客厅，我说给你们听。"
+            "en": "Sorry to interrupt movie time! Actually, I think I came up with a way we can all get out of here. Come down to the Lounge later and I'll explain!",
+            "zh": "打扰你们看电影啦！其实我好像想到一个能带大家一起逃出去的办法，待会儿来会客厅，我说给你们听！"
           }
         },
         {
           "speaker": "anan",
           "sprite": "quiet",
           "text": {
-            "en": "『Will there still be a seat next to you?』",
-            "zh": "『出去了，还能坐在你身边吗？』"
+            "en": "『...Will there still be a seat next to you?』",
+            "zh": "『……出去了，还能坐在你身边吗？』"
           }
         },
         {
           "speaker": "miria",
           "sprite": "smile",
           "text": {
-            "en": "I'll save you one, wherever we end up.",
-            "zh": "不管去了哪儿，我都给你留个座。"
+            "en": "Of course! Wherever we go, I'll always save the seat right next to me for you.",
+            "zh": "那是当然啦！不管去了哪里，我都会把身边的位置留给安安的。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an looked from Miria to Ema and slowly closed her sketchbook. Later she sent copies of the recording to Ema and Miria, just between the three of them.",
-            "zh": "安安先看向米莉亚，又看向艾玛，慢慢合上素描本。后来她把录音分别发给了艾玛和米莉亚，说好只在三个人之间留着。"
+            "en": "An-an glanced from Miria to Ema and slowly closed her sketchbook. Later that afternoon, she sent copies of that funny scream clip to both Ema and Miria.",
+            "zh": "安安看了看米莉亚，又看了一眼艾玛，默默合上了素描本。那天下午，她把这段被吓到尖叫的录音分别发给了艾玛和米莉亚。"
           }
         }
       ],
@@ -718,8 +718,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Later, Ema gathered everyone in the Lounge and laid out her idea.",
-            "zh": "后来，艾玛把大家叫到会客厅，说起自己的点子。"
+            "en": "Later that day, Ema gathered everyone in the Lounge and laid out her plan.",
+            "zh": "晚些时候，艾玛把大家召集到会客厅，说出了自己的计划。"
           }
         },
         {
@@ -749,8 +749,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Over the next few days, the girls brought fabric to the Lounge and sewed whenever they could. They finished the canopy one afternoon.",
-            "zh": "接下来几天，少女们把布料带到会客厅，逮着空就一块儿缝。到了一个下午，气囊终于缝好了。"
+            "en": "Over the next few days, the girls brought scrap cloth to the Lounge and stitched whenever the guards weren't watching. By afternoon, the canopy was finally done.",
+            "zh": "接下来的几天里，少女们趁看守不注意把布料带到会客厅，一针一线地缝制。到了这天下午，气囊终于完工了。"
           }
         },
         {
@@ -773,15 +773,15 @@
           "speaker": "miria",
           "sprite": "smile",
           "text": {
-            "en": "Don't worry, An-an-chan! And thank you for getting those seams so neat. I'll take it from here.",
-            "zh": "别担心啦，安安！也谢谢你把缝线收得这么整齐。剩下的交给我吧。"
+            "en": "Don't worry, An-an-chan! And thank you for getting those seams so neat. Leave the hiding spot to me!",
+            "zh": "别担心啦，安安！也谢谢你把边角缝得这么工整。藏匿的事就包在我身上吧！"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "The Lounge door opened. Nanoka stood in the hall, looking straight at Miria.",
-            "zh": "会客厅的门开了。奈叶香站在走廊里，直直地盯着米莉亚。"
+            "en": "Just then, the Lounge door swung open. Nanoka stood in the doorway, glaring straight at Miria.",
+            "zh": "就在这时，会客厅的门被推开了。奈叶香站在门口，目光冷冷地钉在米莉亚身上。"
           }
         },
         {
@@ -804,31 +804,31 @@
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "My magic is [Vision]. I see fragments of the past when I touch certain objects. I believe whoever runs this game is among the prisoners. Think about it. With [Swap], Miria can take the place of someone she touches.",
-            "zh": "我的魔法是【幻视】。触碰某些东西时，我会看到过去的片段。我怀疑策划这场游戏的人就在囚犯当中。想想看，米莉亚的【互换】能让她和碰到的人交换身体。"
+            "en": "My magic is [Vision]—touching objects sometimes shows me fragments of the past. I already know the mastermind behind this game is hiding among us prisoners. With [Swap], Miria can exchange bodies with anyone she touches.",
+            "zh": "我的魔法是【幻视】——触碰物品时偶尔能窥见过去的片段。我早就知道，策划这场游戏的幕后黑手就混在囚犯中间。而米莉亚的【互换】，能让她和触碰到的人交换身体。"
           }
         },
         {
           "speaker": "miria",
           "sprite": "worried",
           "text": {
-            "en": "You've got the wrong person, Nanoka-chan. I want to help, just like everyone else.",
-            "zh": "奈叶香，你怀疑错人了。我也想帮忙，就和大家一样。"
+            "en": "N-no, Nanoka-chan! You've got the wrong person—I just want to help everyone escape!",
+            "zh": "不、不是的，奈叶香！你真的怀疑错人了——我也只是想帮大家一起逃出去而已！"
           }
         },
         {
           "speaker": "nanoka",
           "sprite": "cold",
           "text": {
-            "en": "You're asking us to trust her with our only way out. Think carefully before you do.",
-            "zh": "你们要把唯一的出路交给她。先想清楚吧。"
+            "en": "Handing our only escape plan to her is suicide. Believe her if you want—you'll regret it.",
+            "zh": "把唯一的越狱计划交给她简直是自寻死路。你们爱信不信——早晚会后悔的。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Nanoka left. Miria folded the canopy into the basket and carried it away by herself. Nobody followed her.",
-            "zh": "奈叶香转身离开了。米莉亚把气囊叠进吊篮，独自带走了它。没有人跟上去。"
+            "en": "Nanoka turned and walked away. Miria folded the canopy into the basket and carried it off alone to hide it.",
+            "zh": "留下这句话，奈叶香转身离开了。米莉亚把气囊叠进吊篮，独自一人抱出去藏了起来。"
           }
         }
       ],
@@ -873,16 +873,16 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema followed the sound. The door was ajar, and Hanna stood just inside with a torn strip of their fabric in her hands.",
-            "zh": "艾玛循着声音跑过去。门虚掩着，汉娜就站在门内，手里捏着一条她们缝过的碎布。"
+            "en": "Ema ran down the hall and pushed open the door. Hanna stood frozen just inside, clutching a torn strip of cloth.",
+            "zh": "艾玛循声跑过去推开门。汉娜僵在门内，手里攥着一条被割破的碎布。"
           }
         },
         {
           "speaker": "hanna",
           "sprite": "shocked",
           "text": {
-            "en": "I only came in to put away the spare thread. Look at the floor...",
-            "zh": "我只是来收拾剩下的线。你看看地上……"
+            "en": "I only came in to put away the spare thread... Look at the floor!!",
+            "zh": "我只是来放剩下的线团……你看看地上啊！！"
           }
         },
         {
@@ -933,15 +933,15 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Heavy footsteps stopped at the door. A guard took Miria by the arm and led her downstairs. She went without defending herself.",
-            "zh": "沉重的脚步声在门口停下。一名看守拉住米莉亚的胳膊，把她带下楼。她没有为自己辩解。"
+            "en": "Heavy footsteps stopped at the doorway. A silent guard took Miria by the arm and led her down toward the basement Punishment Cell. She didn't say a word in her own defense.",
+            "zh": "沉重的脚步声在门口停下。沉默的看守拉住米莉亚的胳膊，将她押往地下惩罚室。她一句辩解也没有。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an clutched her sketchbook shut and watched Miria go.",
-            "zh": "安安紧紧按着合上的素描本，目送米莉亚离开。"
+            "en": "An-an pressed her sketchbook tightly against her chest and watched Miria disappear down the stairs.",
+            "zh": "安安紧紧把素描本抱在胸口，静静目送米莉亚走下楼梯。"
           }
         }
       ],
@@ -955,37 +955,37 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "After dinner that evening, at 19:25, Ema opened Miria's chat in the Lounge. An-an saw the name at the top of the screen and slipped out while Ema was still writing.",
-            "zh": "当天 19:25，晚饭过后，艾玛在会客厅点开了米莉亚的聊天窗口。安安瞥见屏幕上方的名字，在艾玛还没写完时悄悄离开了。"
+            "en": "After dinner that evening, at 19:25, Ema lingered in the Lounge and opened Miria's chat window. Across the room, An-an noticed the name on Ema's screen and quietly slipped out.",
+            "zh": "当天 19:25，晚饭过后，艾玛留在会客厅点开了米莉亚的聊天界面。会客厅另一头，安安瞥见屏幕上的名字，趁艾玛还没写完便悄悄离开了。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "(I should have said something when everyone turned on her. How do I tell her I still want her with us?)",
-            "zh": "（大家指责她的时候，我就该说句话。要怎么告诉她，我还是希望她和我们在一起？）"
+            "en": "(When everyone turned on her earlier, I froze and couldn't say a word... I have to let her know I still believe in her.)",
+            "zh": "（刚才大家指责她的时候，我却僵住什么也没说出口……得告诉她，我还是相信她的才行。）"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema reread what she had written. At 19:40, she finally tapped Send.",
-            "zh": "艾玛又把写好的话读了一遍。19:40，她终于点下发送。"
+            "en": "Checking the wording one last time, Ema hit Send at 19:40.",
+            "zh": "确认好措辞后，艾玛在 19:40 按下了发送键。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
             "en": "I still believe in you, Miria-chan. Tell me what really happened—we won't leave anyone behind, and once we're out, let's make sure An-an-chan has a safe, quiet home too.",
-            "zh": "我依然相信你，米莉亚。告诉我真相吧——我们绝不会丢下任何人，等逃出去以后，也要一起给安安找一个安静安稳的家。"
+            "zh": "『我依然相信你，米莉亚。告诉我真相吧——我们绝不会丢下任何人，等逃出去以后，也要一起给安安找一个安静安稳的家。』"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema waited in her room. At around 21:00, her phone still lay silent on the bed.",
-            "zh": "艾玛回到房间等消息。到了 21:00 左右，床上的手机依然没有动静。"
+            "en": "Ema returned to her cell and waited. Even by 21:00, her phone screen stayed completely dark.",
+            "zh": "艾玛回到牢房一直等着。可直到 21:00 左右，手机屏幕始终没有亮起回信。"
           }
         }
       ],
@@ -1029,8 +1029,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "The iron door was locked from the outside. The guard turned a master key and silently held the door open.",
-            "zh": "铁门从外面锁着。看守拧动总钥匙，默默替她们撑住门。"
+            "en": "The iron door was locked from the outside. With a heavy metallic clack, the guard turned its master key and swung the door open.",
+            "zh": "铁门从外侧紧锁着。随着一声沉重的金属脆响，看守拧开主控锁，推开了房门。"
           }
         },
         {
@@ -1044,15 +1044,15 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Miria hung motionless on the wooden restraint frame, both wrists still strapped. She had been stabbed. A blade from the room lay beside her.",
-            "zh": "米莉亚一动不动地垂在木制拘束架上，双手仍被绑住。她身上有刺伤，旁边落着一把惩罚室里的小刀。"
+            "en": "Miria hung motionless on the wooden restraint frame, both wrists still tightly strapped. Her abdomen had been stabbed repeatedly, and a small blade from the room lay stained beside her.",
+            "zh": "佐伯米莉亚一动不动地垂在木制拘束架上，双手仍被死死绑住。她的腹部布满反复刺击的伤口，旁边落着一把惩罚室里的备用品小刀。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "While everyone stared at the frame, An-an crouched by Miria's feet. A few minutes after they came in, she held out a phone to Ema.",
-            "zh": "众人盯着拘束架时，安安蹲到了米莉亚脚边。进门没过几分钟，她就把一部手机递给了艾玛。"
+            "en": "Everyone stood frozen for a few moments. Then An-an crept forward, trembling, and crouched down beside Miria's feet.",
+            "zh": "众人在震惊中呆立了片刻。随后安安颤抖着走上前，蹲在了米莉亚脚边。"
           }
         },
         {
@@ -1064,11 +1064,18 @@
           }
         },
         {
+          "speaker": "narrator",
+          "text": {
+            "en": "An-an picked up a smartphone lying near Miria's feet and quietly held it out to Ema. Her fingers were ice-cold.",
+            "zh": "安安从米莉亚脚边捡起一部手机，静静递给了艾玛。她的指尖冰凉。"
+          }
+        },
+        {
           "speaker": "warden",
           "sprite": "smug",
           "text": {
-            "en": "The Witch Trial starts at midnight. You may search the prison until then. You'll find a map in the Witch Handbook.",
-            "zh": "【魔女审判】在午夜开始。这之前你们可以在监牢里搜查。地图在【魔女图鉴】里。"
+            "en": "Special schedule tonight—the Witch Trial begins at midnight sharp. You have free roam of the prison to investigate until then. Check the map in your Witch Handbook.",
+            "zh": "今晚特殊处理——午夜 0 点整准时召开【魔女审判】。在此之前允许自由走动搜查，地图就在【魔女图鉴】里。"
           }
         }
       ],
@@ -1080,8 +1087,8 @@
       "type": "investigation_hub",
       "autoProceedOnComplete": true,
       "prompt": {
-        "en": "Investigate the four main leads before the midnight Witch Trial. The upstairs Recreation Room is optional.",
-        "zh": "午夜审判前，请查完四条主要线索。二楼娱乐室可自由探索。"
+        "en": "Investigate the four main leads across B1F, 1F, and 2F before the midnight Witch Trial. The upstairs Recreation Room is optional.",
+        "zh": "午夜审判前，请查完地下一层、一层与二层的四条主要线索。二楼娱乐室可自由探索。"
       },
       "mapLayout": {
         "floors": [
@@ -1239,8 +1246,8 @@
                 "active": true,
                 "hotspotId": "hs_door_key",
                 "hint": {
-                  "en": "Inspect door & talk to Nanoka",
-                  "zh": "调查铁门并询问奈叶香"
+                  "en": "Inspect cell & talk to Nanoka",
+                  "zh": "调查惩罚室并询问奈叶香"
                 }
               }
             ]
@@ -1253,8 +1260,8 @@
           "floor": "B1F",
           "roomId": "room_punishment",
           "label": {
-            "en": "[B1F] Punishment Cell — Door & Nanoka",
-            "zh": "【B1F】惩罚室 — 调查铁门与奈叶香"
+            "en": "[B1F] Punishment Cell — Scene & Nanoka",
+            "zh": "【B1F】惩罚室 — 勘查现场与奈叶香"
           },
           "flag": "checked_door_key",
           "targetScene": "inv_door_key"
@@ -1368,7 +1375,7 @@
               "speaker": "narrator",
               "text": {
                 "en": "From the Recreation Room, Ema made her way back down to the Punishment Cell.",
-                "zh": "艾玛离开娱乐室，下楼回到惩罚室。"
+                "zh": "艾玛离开二楼娱乐室，顺着楼梯回到了地下惩罚室。"
               }
             }
           ]
@@ -1387,62 +1394,84 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an was still crouched by Miria's feet, her sketchbook closed beside her. Ema knelt on the other side of the frame.",
-            "zh": "安安还蹲在米莉亚脚边，合上的素描本搁在一旁。艾玛在拘束架另一侧蹲下。"
+            "en": "An-an was still kneeling beside Miria's feet, her narrow shoulders trembling with quiet sobs. Ema crouched gently on the other side of the frame.",
+            "zh": "安安仍跪在米莉亚脚边，瘦小的肩膀一颤一颤地小声抽泣着。艾玛轻手轻脚地在拘束架另一侧蹲了下来。"
+          }
+        },
+        {
+          "speaker": "ema",
+          "sprite": "sad",
+          "text": {
+            "en": "An-an-chan... are you okay? Do you want to go rest in the infirmary...?",
+            "zh": "安安……你还好吗？要不要先回医务室休息一会儿……？"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "A glint caught Ema's eye. She found a tiny key tucked inside Miria's cheek, with a film reel engraved on its bow.",
-            "zh": "一点反光吸引了艾玛的注意。米莉亚的脸颊内侧藏着一把小钥匙，钥匙柄上刻着一卷胶片。"
+            "en": "An-an kept her head buried near her knees, sobbing softly without answering a single word.",
+            "zh": "安安低着头只是不断抽泣，没有回应艾玛哪怕一句话。"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "As Ema looked closer at Miria, a faint metallic glint caught her eye—a tiny key was tucked carefully inside Miria's cheek, stamped with a film-reel mark.",
+            "zh": "艾玛正准备起身，视线却忽然被米莉亚唇边一点微弱的金属反光吸引——她的脸颊内侧，竟然小心翼翼地含藏着一把刻有胶片卷标记的小钥匙。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "It's the one from the Recreation Room. The intake card says both wrists were strapped at 17:20. She couldn't have brought her hand to her mouth after that.",
-            "zh": "是娱乐室那把。收押卡上写着，17:20 她的两只手腕就已经绑好了。之后她不可能再把手抬到嘴边。"
+            "en": "(That's the key to the Recreation Room film cabinet...! And the intake log says her wrists were strapped at 17:20, so she must have hidden it in her mouth before she was tied up...)",
+            "zh": "（这是娱乐室电影收纳柜的钥匙……！收押记录写着她 17:20 就被绑住了双手，说明她在被绑起来之前就把钥匙含在嘴里了……）"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": {
+            "en": "Tucking the tiny key away, Ema walked over to the heavy iron door where Nanoka was standing.",
+            "zh": "艾玛收好小钥匙，转身走到铁门口，看向站在一旁的奈叶香。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "Nanoka-chan, the door was locked when we arrived around nine. Did you see who closed it?",
-            "zh": "奈叶香，我们九点左右到的时候门上了锁。你看见是谁锁的吗？"
+            "en": "Nanoka-chan... the door was locked from the outside when we got here around 21:00, right? How could the killer lock it?",
+            "zh": "奈叶香……21:00 左右我们赶到时，铁门是从外面锁着的对吧？凶手到底是怎么锁门的？"
           }
         },
         {
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "I locked it. I was the only one who went inside just after eight. I saw Hanna and An-an leave the hall, then tried the door. It opened. Miria had no pulse.",
-            "zh": "是我锁的。八点刚过，只有我一个人进过这间屋子。我看见汉娜和安安离开走廊，就去推门。门没锁。米莉亚已经没有脉搏了。"
+            "en": "...I locked it. Just after 20:00, right after I saw Hanna and An-an leave the hall, I came down to check on Miria. The door wasn't locked—and she was already dead.",
+            "zh": "……是我锁的。20:00 刚过，我亲眼看着汉娜和安安离开走廊后，就下来确认情况。当时门没锁——而她已经死了。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Nanoka held up a brass cell key. It was larger than the film-cabinet key in Ema's hand.",
-            "zh": "奈叶香举起一把黄铜门钥匙。它比艾玛手里的电影收纳柜钥匙大得多。"
+            "en": "Nanoka held up a heavy brass cell key—much larger than the film-cabinet key Ema had just found.",
+            "zh": "奈叶香举起一把沉甸甸的黄铜门钥匙——比艾玛刚才找到的电影柜钥匙大得多。"
           }
         },
         {
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "I picked this up off the floor. I locked the room to keep it intact and tried to find the guard it belonged to. Around nine I gave up and called the Warden.",
-            "zh": "我在地上捡到的。我锁了门，想保住现场，再去查它是哪名看守的。快到九点也没查到，我才通知典狱长。"
+            "en": "I picked this up off the floor. I locked the door to keep anyone from tampering with the scene, then went to find which guard dropped it. When I couldn't find out by 21:00, I called the Warden.",
+            "zh": "这把钥匙是我当时在地上捡到的。我把门锁上是为了防止有人破坏现场，接着想去查是哪个看守落下的。快到 21:00 也没查出头绪，我才通知典狱长。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "(She had the cell key when we arrived. When she says she found it is a separate question.)",
-            "zh": "（我们到的时候，她确实拿着惩罚室钥匙。至于她是什么时候捡到的，还得再核对。）"
+            "en": "(She had the cell key when we arrived... Still, if she were the killer, why would she admit to locking the door right away?)",
+            "zh": "（我们到的时候钥匙确实在她手里……可如果她是凶手，干嘛这么爽快地承认自己锁了门呢？）"
           }
         }
       ],
@@ -1514,24 +1543,24 @@
           "speaker": "ema",
           "sprite": "neutral",
           "text": {
-            "en": "Hanna-chan, were you down here earlier tonight?",
-            "zh": "汉娜，你今晚早些时候来过这儿吗？"
+            "en": "Hanna-chan... Nanoka-chan said she saw you and An-an-chan leaving here just after 20:00. What happened?",
+            "zh": "汉娜……奈叶香说 20:00 刚过的时候看到你和安安离开这里。当时发生什么事了吗？"
           }
         },
         {
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "Just before eight I found a note in the Lounge. It said '[8 PM · Punishment Show in the Punishment Cell]'. There was no name on it. I turned on my recorder in case it was true.",
-            "zh": "快到八点时，我在会客厅看到一张便条，写着【晚上八点 · 惩罚室拷问秀】，没署名。我怕有这回事，就打开了录音。"
+            "en": "Ah, Ema-san... Just before 20:00, I found an unsigned note in the Lounge saying '[20:00 · Punishment Show in the Punishment Cell]'. I turned on my phone's voice recorder just in case...",
+            "zh": "啊，艾玛……快到 20:00 的时候，我在会客厅看到一张匿名便条，写着【20:00 · 惩罚室拷问秀】。我心里发慌，就顺手打开了手机录音……"
           }
         },
         {
           "speaker": "hanna",
           "sprite": "shocked",
           "text": {
-            "en": "An-an-san came by, and we went down together. At exactly eight, right outside the door, we heard this.",
-            "zh": "安安正好经过，我们就一起下去了。八点整，我们站在门外，听见了这个。"
+            "en": "Then An-an-san walked by, so we came down together at 20:00. Right outside the iron door, we heard this—!",
+            "zh": "正好安安路过，20:00 整我们就一起下来了。结果刚站到铁门外，里面突然传出这个声音——！"
           },
           "playRecording": "hall_recording",
           "recordings": [
@@ -1542,16 +1571,16 @@
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "Did either of you see Miria through the little window?",
-            "zh": "你俩有谁从小窗看见米莉亚了吗？"
+            "en": "Did either of you peek through the little window on the door?",
+            "zh": "你们有透过门上的小窗往里看吗？"
           }
         },
         {
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "I almost looked. An-an-san was pale and said we should go back. I went with her to the infirmary. It sounded so much like Miria that I barely thought about it.",
-            "zh": "我差一点就看了。安安脸色发白，说我们该回去了。我就跟她去了医务室。那声音太像米莉亚了，我当时根本没多想。"
+            "en": "I almost did! Then I saw An-an-san looking really pale, and she quietly said, 'Let's go back.' It sounded so clearly like Miria-san screaming that I didn't even think twice—we hurried straight back to the infirmary.",
+            "zh": "我差点就看了！可我一看安安脸色特别苍白，她也低声说了一句“回去吧”。那声音听起来完全就是米莉亚在惨叫，我当时根本没多想，就陪她一起回医务室了。"
           }
         }
       ],
@@ -1630,16 +1659,16 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "The phone was back at its welcome screen. The setup check listed empty message, call and recording folders.",
-            "zh": "手机停留在欢迎界面。设置检查显示，消息、通话记录和录音文件夹都已清空。"
+            "en": "Ema swiped through the menus. Messages, call history, voice memos—every single folder was completely empty.",
+            "zh": "艾玛翻了翻菜单。聊天记录、通话记录、语音备忘录——里面空空如也，一条数据都没有。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "(A factory reset. An-an picked it up by Miria's feet. How did it get there already wiped?)",
-            "zh": "（恢复出厂设置了。安安是在米莉亚脚边捡到的。它怎么会已经被清空了？）"
+            "en": "(It's been factory-reset... An-an-chan picked it up right beside Miria-chan's feet. Why would it already be wiped clean?)",
+            "zh": "（被恢复出厂设置了……安安明明是在米莉亚脚边捡到的，怎么会已经被清空得干干净净？）"
           }
         }
       ],
@@ -1662,8 +1691,8 @@
           {
             "speaker": "narrator",
             "text": {
-              "en": "On her way upstairs, Ema decided to stop by the Recreation Room.",
-              "zh": "上楼时，艾玛决定去娱乐室看看。"
+              "en": "On her way upstairs, Ema decided to stop by the second-floor Recreation Room.",
+              "zh": "上楼时，艾玛顺路走进了二楼的娱乐室。"
             }
           }
         ],
@@ -1672,8 +1701,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "en": "Ema crossed the landing from the Library to the Recreation Room.",
-                "zh": "艾玛从图书室出来，穿过楼梯平台，走进娱乐室。"
+                "en": "Stepping out of the Library, Ema crossed the landing into the Recreation Room.",
+                "zh": "走出图书室，艾玛穿过楼梯平台，走进了斜对面的娱乐室。"
               }
             }
           ]
@@ -1682,8 +1711,8 @@
           {
             "speaker": "narrator",
             "text": {
-              "en": "Ema climbed to the Recreation Room.",
-              "zh": "艾玛上楼来到娱乐室。"
+              "en": "Ema climbed up to the second-floor Recreation Room.",
+              "zh": "艾玛上楼来到了二楼娱乐室。"
             }
           }
         ]
@@ -1692,15 +1721,15 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "The projector in the upstairs Recreation Room was dark. Ema spotted the cabinet where Miria kept the films.",
-            "zh": "二楼娱乐室的放映机已经熄了。艾玛认出了米莉亚放电影胶片的收纳柜。"
+            "en": "The projector in the Recreation Room had gone dark. Ema walked over to the wooden cabinet where Miria stored the old film reels.",
+            "zh": "娱乐室里的放映机已经熄了。艾玛走到木制收纳柜前——平时米莉亚总把旧胶片存放在这里。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "She tugged the handle. The cabinet was locked. She made a note of the tiny film reel stamped beside its keyhole and left Miria's things undisturbed.",
-            "zh": "她轻拉把手，柜门锁着。她记下钥匙孔旁刻的小小胶片卷，没再动米莉亚的东西。"
+            "en": "She tugged the handle. The cabinet door was locked tight, with a tiny film-reel mark stamped beside the keyhole.",
+            "zh": "她轻轻拉了拉把手。柜门锁得严严实实，钥匙孔旁边刻着一枚小小的胶片卷标记。"
           }
         }
       ],
@@ -1753,7 +1782,7 @@
             {
               "speaker": "narrator",
               "text": {
-                "en": "The Library was just across the landing from the Recreation Room.",
+                "en": "The Library sat right across the landing from the Recreation Room.",
                 "zh": "图书室就在娱乐室斜对面，隔着一个楼梯平台。"
               }
             }
@@ -1781,30 +1810,30 @@
           "speaker": "narrator",
           "text": {
             "en": "Ema flipped it open. Tucked inside the front cover was a slim popular-science booklet titled 'Quantum Information in Plain Words', with several passages underlined in pencil.",
-            "zh": "艾玛翻开封面。扉页里还夹着一本薄薄的科普小册子，叫《傻瓜也能读懂的量子信息》，里面有不少地方用铅笔画了横线。"
+            "zh": "艾玛翻开封面。扉页里还夹着一本薄薄的科普小册子，叫《大白话量子信息》，里面有不少地方用铅笔画了横线。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "neutral",
           "text": {
-            "en": "The terminal manual says they use BB84 to set up a key. The text itself stays on the sending phone if the key check fails.",
-            "zh": "终端手册上说，手机用 BB84 建立密钥。如果密钥检查失败，正文就会留在发送方的手机上。"
+            "en": "Let's see... 'Private chats establish a shared key via the BB84 protocol. If the key check fails, the message text remains strictly on the sender's phone and is never transmitted.'",
+            "zh": "我看看……“终端私信采用 BB84 协议协商密钥。若密钥检查未通过，消息正文将仅保留在发送方本机，不会向对方发出。”"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "A note in the margin explained how to compare the bases used to prepare and measure each photon. The terminal could display a small diagnostic sample after five taps on a message.",
-            "zh": "页边说明了怎么对照每个光子的制备基和测量基。连续点击一条消息五次，终端就会显示一组诊断样本。"
+            "en": "A handwritten margin note explained how to inspect the bases used to prepare and measure each photon: tapping any sent message 5 times opens a small diagnostic sample.",
+            "zh": "页边还用铅笔注了一行小字：在消息界面连续点击已发消息 5 次，就能调出收发双方制备与测量光子的偏振基对比样本。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "(I can open the record for the message I tried to send Miria-chan at 19:40.)",
-            "zh": "（看看我 19:40 试着发给米莉亚的那条消息记录吧。）"
+            "en": "(I can check what happened to the message I tried to send Miria-chan at 19:40!)",
+            "zh": "（快看看我 19:40 发给米莉亚的那条消息到底怎么样了！）"
           }
         }
       ],
@@ -1831,12 +1860,12 @@
         }
       },
       "prompt": {
-        "en": "Tap the message five times to open the key-check sample.",
-        "zh": "点击这条消息五次，调出密钥检查样本。"
+        "en": "Tap Ema's 19:40 message 5 times to open the BB84 key-check sample.",
+        "zh": "连续点击艾玛 19:40 的消息 5 次，调出 BB84 密钥检查样本。"
       },
       "buttonLabel": {
-        "en": "Tap message",
-        "zh": "点击消息"
+        "en": "📱 Tap Message",
+        "zh": "📱 点击消息"
       },
       "nextScene": "inv_library_bb84"
     },
@@ -1846,17 +1875,17 @@
       "type": "evidence_task",
       "activity": "bb84",
       "title": {
-        "en": "Compare the BB84 samples",
-        "zh": "比对 BB84 样本"
+        "en": "Sift & Compare the BB84 Key Samples",
+        "zh": "筛选并比对 BB84 密钥样本"
       },
       "prompt": {
-        "en": "Select the rows with matching bases, then check your selection.",
-        "zh": "勾选收发双方使用同一基的行，再检查选择。"
+        "en": "Select every row where Sender and Receiver chose the SAME polarization basis (+ or ×), then check your result.",
+        "zh": "勾选发送端与接收端选用了【相同偏振基（+ 或 ×）】的样本行，再核对结果。"
       },
       "normal": {
         "title": {
-          "en": "Reference log · Delivered",
-          "zh": "正常日志 · 已送达"
+          "en": "Reference Log · Delivered",
+          "zh": "正常通信记录 · 已送达"
         },
         "status": {
           "en": "Delivered",
@@ -1899,8 +1928,8 @@
           "zh": "19:40 · 艾玛发给米莉亚"
         },
         "status": {
-          "en": "Message body retained locally. It was never sent.",
-          "zh": "正文仅保留在本地，未发送"
+          "en": "Message body retained locally. Never transmitted.",
+          "zh": "正文仅保留在本地，未发出"
         },
         "rows": [
           {
@@ -1948,8 +1977,8 @@
         ]
       },
       "resultText": {
-        "en": "One of four same-basis bits differs (25%) in this sample. The 19:40 key check failed. Noise or interference can both cause errors.",
-        "zh": "这组样本中，选同一基的四位有一位不同（25%）。19:40 的密钥检查失败。信道噪声和人为干预都有可能引入误码。"
+        "en": "1 of the 4 same-basis bits disagrees (25% error rate), whereas the reference log has 0 errors. The 19:40 key check aborted—note that either eavesdropping or line noise can produce bit errors.",
+        "zh": "4 组同基样本中有 1 位出错（25% 误码率），而正常记录为 0 误码。19:40 的密钥检查因此中止——注意，中间窃听或信道噪声都可能造成误码。"
       },
       "nextScene": "inv_library_log_found"
     },
@@ -1976,29 +2005,29 @@
           "speaker": "ema",
           "sprite": "sad",
           "text": {
-            "en": "I kept waiting for a reply. The terminal says none of what I wrote reached Miria-chan.",
-            "zh": "我还一直等她回信。终端显示，我写的话一句也没到米莉亚那里。"
+            "en": "I waited all evening for her reply... The terminal says my message never even left my phone.",
+            "zh": "我还傻傻等了一晚上回信……原来终端根本没把我说的话发出去。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Below the diagnostics instructions, a manual page said a secure reset takes at least 30 minutes to overwrite classical storage.",
-            "zh": "诊断说明下面的一页写着，彻底覆写经典存储区的安全重置至少要花 30 分钟。"
+            "en": "Right below the diagnostic guide, the next page noted that a secure factory reset overwrites classical storage and takes at least 30 minutes.",
+            "zh": "紧挨着诊断说明的下一页写着：为彻底覆写经典存储区，安全恢复出厂设置至少需要 30 分钟。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Each handset also has a registered authentication seal, separate from the reset storage. The primer compared it to a quantum banknote.",
-            "zh": "每部手机还带有一枚登记在硬件名下的认证印记，和可重置的存储区分开。小册子把它比作量子钞票。"
+            "en": "It also explained that each handset carries a hardware authentication seal separate from resettable storage—likened in the booklet to Wiesner's unclonable quantum banknotes.",
+            "zh": "手册还提到，每部手机在可重置的存储区之外，都带有一枚登记在硬件名下的认证印记——小册子把它比作无法伪造的“量子钞票”。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema pocketed the primer. A diagram of Schrödinger's cat on the back showed arrows running from a tiny atom to a detector and a box.",
-            "zh": "艾玛把小册子揣进口袋。封底画着薛定谔的猫，箭头从一颗小原子一路连到探测器和箱子。"
+            "en": "Ema slipped the slim booklet into her pocket. On its back cover was a diagram of Schrödinger's cat, with arrows linking a single unstable atom to a detector and a sealed box.",
+            "zh": "艾玛把这本薄薄的科普小册揣进口袋。封底印着一张薛定谔的猫示意图，箭头从一颗不稳定原子一路连向探测器和封闭的箱子。"
           }
         }
       ],
@@ -2058,39 +2087,39 @@
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "Nanoka-san, you accused Miria yesterday, and you had the key to her cell when we got there. What were we supposed to think?",
-            "zh": "奈叶香，你昨天才指认米莉亚是幕后黑手。我们赶到时，惩罚室钥匙又在你手里。你叫我们怎么想？"
+            "en": "U-um... Nanoka-san, you accused Miria-san of being the mastermind yesterday, and the Punishment Cell key was in your hand when we got there. What else are we supposed to think?!",
+            "zh": "那、那个……奈叶香，你昨天才指认米莉亚是幕后黑手，我们赶到时惩罚室钥匙又在你手里，你让我们怎么想嘛！？"
           }
         },
         {
           "speaker": "nanoka",
           "sprite": "cold",
           "text": {
-            "en": "I was wrong about her. But when I went in just after eight, she had already died. I found the key and locked the door.",
-            "zh": "我之前误会了她。可八点刚过我进去时，她已经死了。我捡到钥匙，才把门锁上。"
+            "en": "...I misjudged her yesterday. For that, I apologize. Still, when I entered just after 20:00, she was already dead. I found the key on the floor and locked the door.",
+            "zh": "……昨天是我判断失误，这点我道歉。但 20:00 刚过我进门时，她已经死了。我在地上捡到钥匙，才把门锁上。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "At 19:40 I tried to send Miria-chan a message. I waited all evening and never got a reply.",
-            "zh": "19:40，我试着给米莉亚发了条消息。等了一晚上，她也没回。"
+            "en": "Wait... I actually tried sending Miria-chan a message at 19:40, right after dinner, and never heard back.",
+            "zh": "等一下……其实晚饭后的 19:40，我试着给米莉亚发过一条消息，一直没收到回信。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an lowered her sketchbook and spoke out loud, startlingly steady.",
-            "zh": "安安放下素描本，直接开了口。她的声音稳得叫人意外。"
+            "en": "Quietly, An-an lowered her sketchbook and spoke aloud, her voice unsettlingly calm.",
+            "zh": "安安缓缓放下素描本，直接开了口——声音冷静得让人发毛。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "The first person in that room was Nanoka. Let's start there.",
-            "zh": "率先进屋的人是奈叶香。先从她说起吧。"
+            "en": "The first person to enter that room was Nanoka. Let us begin there.",
+            "zh": "率先进屋的人就是奈叶香。不妨先从她说起。"
           }
         }
       ],
@@ -2101,12 +2130,12 @@
       "bg": "courtroom",
       "type": "cross_examination",
       "title": {
-        "en": "Debate 1 · What got through?",
-        "zh": "辩论一 · 什么传了出去？"
+        "en": "Debate 1 · Did the Message Get Through?",
+        "zh": "庭审质询 1 · 消息真的送到了吗？"
       },
       "instruction": {
-        "en": "Press for details or object to a marked phrase.",
-        "zh": "选中标出的短语，追问细节或提出反驳。"
+        "en": "Select a highlighted phrase (< / >), then click [Press] for details or [Object!] if it contradicts your Witch Handbook.",
+        "zh": "点选证词中的高亮短语（可左右切换），点击【追问】套取细节，或对矛盾之处点击【反对】！"
       },
       "resolutionType": "present_handbook",
       "acceptedItemIds": [
@@ -2118,15 +2147,15 @@
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "I found a note in the Lounge. An-an-san and I went to the cell at eight exactly.",
-            "zh": "我在会客厅看到一张便条。我和安安八点整就到了惩罚室门口。"
+            "en": "I found an unsigned note in the Lounge, so An-an-san and I went down to the cell at 20:00 sharp.",
+            "zh": "我在会客厅看到那张便条后，20:00 整就和安安一起下楼去了惩罚室。"
           },
           "highlights": [
             {
               "id": "ce1_h1",
               "phrase": {
-                "en": "at eight exactly",
-                "zh": "八点整"
+                "en": "at 20:00 sharp",
+                "zh": "20:00 整"
               },
               "isContradiction": false,
               "pressDialogue": [
@@ -2134,8 +2163,8 @@
                   "speaker": "hanna",
                   "sprite": "worried",
                   "text": {
-                    "en": "My phone was already recording. It gives the time as 20:00.",
-                    "zh": "手机当时已经在录音，时间是 20:00。"
+                    "en": "I already had my phone recorder running—the file timestamp says 20:00!",
+                    "zh": "我当时已经打开手机录音了——录音文件的时间戳就是 20:00！"
                   }
                 }
               ],
@@ -2144,8 +2173,8 @@
                   "speaker": "nanoka",
                   "sprite": "serious",
                   "text": {
-                    "en": "I saw them leave the hall shortly after eight. Check the recording time against my account.",
-                    "zh": "八点刚过，我看见她们离开走廊。可以把录音时间和我的证词对照。"
+                    "en": "I saw them leave the hall just after 20:00. Their arrival time matches my account.",
+                    "zh": "20:00 刚过我就看见她们离开走廊了，这个时间点没有矛盾。"
                   }
                 }
               ]
@@ -2157,15 +2186,15 @@
           "speaker": "hanna",
           "sprite": "shocked",
           "text": {
-            "en": "I heard Miria-san's voice, right through the door. We left without looking in.",
-            "zh": "我隔着门听见了米莉亚的声音。我们没往里看就离开了。"
+            "en": "Right outside the iron door, I heard Miria-san screaming! Then we hurried away without looking through the window.",
+            "zh": "站在铁门外时，我清清楚楚听见了米莉亚的惨叫！后来没往小窗里看我们就赶紧走了。"
           },
           "highlights": [
             {
               "id": "ce1_h2",
               "phrase": {
-                "en": "heard Miria-san's voice",
-                "zh": "听见了米莉亚的声音"
+                "en": "heard Miria-san screaming",
+                "zh": "听见了米莉亚的惨叫"
               },
               "isContradiction": false,
               "pressDialogue": [
@@ -2173,8 +2202,8 @@
                   "speaker": "hanna",
                   "sprite": "worried",
                   "text": {
-                    "en": "I'm sure about what I heard. The recording is still on my phone.",
-                    "zh": "我记得那声音。录音还在我手机里。"
+                    "en": "I'm positive I heard her voice! It's saved right on my phone!",
+                    "zh": "我绝对没听错！那声音现在还存在我手机里呢！"
                   }
                 }
               ],
@@ -2183,8 +2212,8 @@
                   "speaker": "ema",
                   "sprite": "worried",
                   "text": {
-                    "en": "(The recording is real. I can question what produced the sound when we have something to compare.)",
-                    "zh": "（录音是真的。等找到能对照的东西，再判断声音是从哪儿来的。）"
+                    "en": "(Hanna-chan really did record a scream at 20:00... I need something to compare it against before challenging where the sound came from.)",
+                    "zh": "（汉娜 20:00 确实录到了惨叫……得先找到能对照的东西，再判断声音是从哪儿来的。）"
                   }
                 }
               ]
@@ -2196,15 +2225,15 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "Your message reached Miria before eight. She was upset about the balloon and didn't want to answer.",
-            "zh": "你的消息八点前就到了米莉亚那儿。她为气球的事难过，所以不想回。"
+            "en": "Your 19:40 message reached Miria just fine—she was simply too ashamed about ruining the balloon to write back.",
+            "zh": "你 19:40 发的消息早就顺利送到米莉亚那儿了——她只是因为毁了热气球没脸见你，才故意不回罢了。"
           },
           "highlights": [
             {
               "id": "ce1_h3",
               "phrase": {
-                "en": "message reached Miria",
-                "zh": "消息八点前就到了米莉亚那儿"
+                "en": "message reached Miria just fine",
+                "zh": "消息早就顺利送到米莉亚那儿了"
               },
               "isContradiction": true,
               "pressDialogue": [
@@ -2212,8 +2241,8 @@
                   "speaker": "anan",
                   "sprite": "defensive",
                   "text": {
-                    "en": "You said you pressed Send. What else would have happened?",
-                    "zh": "你自己说点了发送。那还能是怎么回事？"
+                    "en": "You pressed Send yourself, didn't you? What else could have happened?",
+                    "zh": "你自己都说按了发送键，不是送到她手机上了还能怎样？"
                   }
                 }
               ]
@@ -2225,14 +2254,14 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "Nanoka had the cell key when we arrived. She could go in whenever she wanted.",
-            "zh": "我们到的时候，惩罚室钥匙就在奈叶香手里。她想进去随时都行。"
+            "en": "Nanoka had the Punishment Cell key in her hand when we arrived. She could have unlocked that door anytime.",
+            "zh": "我们赶到时，惩罚室钥匙就在奈叶香手里。她想什么时候开门进去都行。"
           },
           "highlights": [
             {
               "id": "ce1_h4",
               "phrase": {
-                "en": "had the cell key when we arrived",
+                "en": "Punishment Cell key in her hand",
                 "zh": "惩罚室钥匙就在奈叶香手里"
               },
               "isContradiction": false,
@@ -2241,8 +2270,8 @@
                   "speaker": "nanoka",
                   "sprite": "serious",
                   "text": {
-                    "en": "I had it when the group arrived at nine. I can account for how I got it.",
-                    "zh": "你们九点到的时候，钥匙确实在我手里。我也交代过它是怎么来的。"
+                    "en": "I had it at 21:00 when everyone arrived, and I already explained where I picked it up.",
+                    "zh": "21:00 大家赶到时钥匙确实在我手里，我也已经交代过是在哪儿捡到的了。"
                   }
                 }
               ],
@@ -2251,8 +2280,8 @@
                   "speaker": "ema",
                   "sprite": "worried",
                   "text": {
-                    "en": "(She did have it at nine. That alone leaves its earlier whereabouts open.)",
-                    "zh": "（九点时钥匙确实在她手里。再早之前去了哪儿，还没有定论。）"
+                    "en": "(She really did have the key at 21:00... Attacking this statement won't disprove their timeline.)",
+                    "zh": "（21:00 时钥匙确实在她手里……光指认这句没法推翻她们的时间线。）"
                   }
                 }
               ]
@@ -2261,16 +2290,16 @@
         }
       ],
       "presentPrompt": {
-        "en": "Which record bears on whether the message arrived?",
-        "zh": "哪条记录能判断消息有没有送达？"
+        "en": "OBJECTION! Present the record proving Ema's 19:40 message NEVER reached Miria:",
+        "zh": "反对！出示能证明艾玛 19:40 的消息根本没送达米莉亚手中的记录："
       },
       "wrongEvidenceDialogue": [
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "(That item leaves delivery unresolved. What can I check to see whether she received the text?)",
-            "zh": "（这件证物还无法判断消息有没有送达。哪条记录能看出她收没收到正文？）"
+            "en": "(No, that doesn't show whether the message was delivered... Check the 19:40 key-check diagnostic record!)",
+            "zh": "（不对，这个看不出消息到底发没发出去……应该出示 19:40 的密钥检查记录！）"
           }
         }
       ],
@@ -2285,32 +2314,32 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "The key check failed at 19:40. The terminal kept the text on my phone. Miria-chan never received it.",
-            "zh": "19:40 的密钥检查失败了。终端把正文留在我手机里，米莉亚没有收到。"
+            "en": "That's not true!! The BB84 key check failed at 19:40—my phone kept the message text locally, so Miria-chan never received a single word!",
+            "zh": "不对！！19:40 的 BB84 密钥检查根本没通过——手机把正文留在了我本地，米莉亚压根就没收到过那条消息！"
           }
         },
         {
           "speaker": "warden",
           "sprite": "amused",
           "text": {
-            "en": "The rejection in the log tells us the exchange failed. A noisy line could cause that too.",
-            "zh": "记录上的拒收状态表明密钥交换失败。线路有噪声也会这样。"
+            "en": "Well, a failed key check certainly means the message stayed unsent. Though keep in mind, a noisy line can cause bit errors too—not necessarily an eavesdropper.",
+            "zh": "嗯，密钥检查失败确实说明消息没发出去。不过提醒一句，线路本身有噪声也会产生误码——单凭这个可不能直接断定有人窃听哦。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "nervous",
           "text": {
-            "en": "She could still have been alive at eight. Hanna and I heard her ourselves.",
-            "zh": "她八点的时候还是可能活着。我和汉娜亲耳听见了。"
+            "en": "Even so, she was still alive at 20:00! Hanna and I heard her screaming with our own ears!",
+            "zh": "就算没收到消息，20:00 的时候她也肯定还活着！吾辈和汉娜亲耳听见她惨叫了！"
           }
         },
         {
           "speaker": "ema",
           "sprite": "neutral",
           "text": {
-            "en": "I remember a scream like that from the Recreation Room. An-an-chan sent me a copy. Hanna-chan, let's play the two recordings.",
-            "zh": "我在娱乐室听过一声很像的尖叫。安安给我发过一份录音。汉娜，我们把两段录音放在一起听听。"
+            "en": "Wait... I've heard that exact scream before—in the Recreation Room when we watched that horror movie! Hanna-chan, let's play both recordings side by side!",
+            "zh": "等等……我以前听过一模一样的尖叫——就在娱乐室看那部恐怖片的时候！汉娜，我们把两段录音放出来对照一下！"
           },
           "recordings": [
             "movie_scream",
@@ -2321,8 +2350,8 @@
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "Through the door it was muffled, but listen to where the voice breaks off. It's the same in both.",
-            "zh": "隔着门听起来有点闷。可你听，那声音都是在同一个地方断掉的。"
+            "en": "Wh-what?! Through the door it sounded muffled, b-but listen to how the scream cuts off at the exact same note—they're identical!!",
+            "zh": "欸——！？隔着门听起来虽然有点闷，可、可你听最后那个尾音断掉的地方——完全一模一样啊！！"
           }
         }
       ],
@@ -2333,15 +2362,15 @@
       "bg": "courtroom",
       "type": "choice",
       "prompt": {
-        "en": "What best explains the sound Hanna recorded at 20:00?",
-        "zh": "什么最能解释汉娜在 20:00 录到的声音？"
+        "en": "What best explains the scream Hanna recorded outside the cell at 20:00?",
+        "zh": "汉娜 20:00 在惩罚室门外录到的惨叫声，最合理的解释是什么？"
       },
       "choices": [
         {
           "id": "r1b_opt_ringtone",
           "label": {
-            "en": "A phone in the cell could play the earlier recording.",
-            "zh": "惩罚室里的手机可以播放先前的录音。"
+            "en": "Someone set the movie voice memo as a ringtone and called Miria's phone inside the cell.",
+            "zh": "有人把恐怖片录音设成了来电铃声，在 20:00 拨通了屋里米莉亚的手机。"
           },
           "isCorrect": true,
           "nextScene": "trial_r2_phone_setup"
@@ -2349,8 +2378,8 @@
         {
           "id": "r1b_opt_live",
           "label": {
-            "en": "It must have been Miria screaming live at the door.",
-            "zh": "一定是米莉亚在门后又喊了一次。"
+            "en": "Miria happened to scream in the exact same way again at 20:00.",
+            "zh": "米莉亚在 20:00 刚好又用一模一样的腔调惨叫了一声。"
           },
           "isCorrect": false,
           "feedbackDialogue": [
@@ -2358,8 +2387,8 @@
               "speaker": "nanoka",
               "sprite": "serious",
               "text": {
-                "en": "Hanna had no look inside, and the two recordings have the same sound. A live scream is an assumption.",
-                "zh": "汉娜没看见里面，两段录音的声音又一样。说那是她当场喊的，还只是猜测。"
+                "en": "Even the cutoff at the end matches down to the millisecond. Nobody screams identically to a recording like that.",
+                "zh": "连最后断音的瞬间都分毫不差，大活人不可能喊出跟录音完全一致的声音。"
               }
             }
           ]
@@ -2367,8 +2396,8 @@
         {
           "id": "r1b_opt_hanna_lied",
           "label": {
-            "en": "Hanna must have invented the sound afterward.",
-            "zh": "一定是汉娜事后编造的声音。"
+            "en": "Hanna edited the audio afterward to frame someone.",
+            "zh": "汉娜事后自己剪辑了录音来嫁祸别人。"
           },
           "isCorrect": false,
           "feedbackDialogue": [
@@ -2376,8 +2405,8 @@
               "speaker": "ema",
               "sprite": "worried",
               "text": {
-                "en": "(I have the hallway audio itself. It was captured at 20:00.)",
-                "zh": "（走廊录音就在这儿。我能直接听到 20:00 录下的声音。）"
+                "en": "(No, Hanna-chan's recording has the muffled echo of the corridor and iron door—she really recorded it outside at 20:00.)",
+                "zh": "（不对，汉娜的录音里带着走廊和厚铁门的闷响——确实是她 20:00 在门外实录的。）"
               }
             }
           ]
@@ -2400,56 +2429,56 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "A voice memo is ordinary data. Someone could set the film clip as Miria's ringtone and call at eight.",
-            "zh": "语音备忘录是普通数据。有人可以把那段电影录音设成米莉亚的铃声，再在八点打过去。"
+            "en": "Voice memos are ordinary classical data—you can copy them and set them as a ringtone! Whoever planned this called Miria-chan's phone right at 20:00 so it would play through the door!",
+            "zh": "语音备忘录是普通的经典数据，可以随便复制、设成来电铃声！布置这一切的人在 20:00 整拨通了米莉亚的手机，让铃声隔着门传了出来！"
           }
         },
         {
           "speaker": "hanna",
           "sprite": "shocked",
           "text": {
-            "en": "An-an-san had a hand in her pocket before the sound. I meant to check the window. When she said we should go back, it suddenly felt like the sensible thing to do.",
-            "zh": "响之前，安安有一只手放在口袋里。我本想看一眼小窗。她一说该回去，我忽然觉得那样做最妥当。"
+            "en": "W-wait a second...! An-an-san had her hand in her pocket right before the scream! And when I reached for the window, she whispered 'Let's go back'—and I just agreed without even questioning it...!",
+            "zh": "等、等一下……！惨叫响起来之前，安安的手一直插在口袋里！而且我刚想看小窗，她低声说了句“回去吧”，我居然连犹豫都没犹豫就跟着走了……！"
           }
         },
         {
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "My [Vision] once showed someone complying when An-an spoke. Her voice can gently sway someone who already finds a request believable. That might explain why you left.",
-            "zh": "我的【幻视】曾看到有人在安安开口后照她说的做。对方本就觉得请求可信时，她的声音能稍微影响对方的判断。你或许就是这样被劝走的。"
+            "en": "My [Vision] once showed someone obeying An-an's spoken words. When a request already sounds plausible, her voice can mildly sway the listener. That's why you walked away.",
+            "zh": "我曾通过【幻视】见过别人对安安开口说出的话言听计从。只要请求本身听起来合情合理，她的声音就能轻度诱导对方。你就是这样被劝走的。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "Then where is the ringtone? The phone I gave Ema was completely wiped.",
-            "zh": "那铃声在哪儿？我给艾玛的手机明明什么都清空了。"
+            "en": "Absurd!! If Miria's phone had a fake ringtone on it, then show it to us! The phone I picked up beside her and handed Ema was completely wiped!",
+            "zh": "荒谬！！如果米莉亚的手机里真设了什么惨叫铃声，那你拿出来看啊！吾辈在尸体旁捡起递给艾玛的那部手机，里面明明被清空得干干净净！"
           }
         },
         {
           "speaker": "warden",
           "sprite": "amused",
           "text": {
-            "en": "As the manual says, a secure reset takes at least thirty minutes. You handed Ema that one a few minutes after the group came in.",
-            "zh": "手册上写着，安全重置至少要三十分钟。你们进屋没几分钟，你就把那部手机递给了艾玛。"
+            "en": "Speaking of that—to prevent data recovery, a secure factory reset overwrites all classical storage and takes at least 30 minutes. You handed Ema that phone just a few minutes after entering the cell.",
+            "zh": "说到这个——为了防止数据复原，安全恢复出厂设置需要彻底覆写经典存储区，最少也得花【30 分钟】。可你们进屋没几分钟，你就把手机递给艾玛了。"
           }
         },
         {
           "speaker": "warden",
           "sprite": "smug",
           "text": {
-            "en": "The infirmary slip does give you a longer window earlier. You signed in at 20:08 and left at 20:51.",
-            "zh": "医务室签到单倒是记着一段更长的时间。你 20:08 签到，20:51 离开。"
+            "en": "Though looking at the infirmary sign-in sheet... An-an signed in at 20:08 and signed out at 20:51. That's 43 minutes all by herself.",
+            "zh": "不过看看医务室的签到单……安安 20:08 签到，20:51 离开。一个人足足待了 43 分钟呢。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "(Forty-three minutes upstairs, a few minutes by the frame. What can that actually tell us?)",
-            "zh": "（在楼上有四十三分钟，在拘束架旁只有几分钟。这两段时间能说明什么？）"
+            "en": "(43 minutes alone in the infirmary... and only a few minutes inside the Punishment Cell! That means—)",
+            "zh": "（一个人待在医务室 43 分钟……进惩罚室却只有短短几分钟！也就是说——）"
           }
         }
       ],
@@ -2460,15 +2489,15 @@
       "bg": "courtroom",
       "type": "choice",
       "prompt": {
-        "en": "Which explanation fits the reset duration and the time at the scene?",
-        "zh": "哪种解释符合重置时长和在现场停留的时间？"
+        "en": "How did a freshly factory-reset phone end up in Ema's hands despite the 30-minute reset rule?",
+        "zh": "既然恢复出厂设置最少要 30 分钟，那部空白手机究竟是怎么来到艾玛手里的？"
       },
       "choices": [
         {
           "id": "r2_opt_shortcut",
           "label": {
-            "en": "Start and finish a secure reset in the few minutes after entering.",
-            "zh": "在进屋后的几分钟里开始并完成安全重置。"
+            "en": "An-an finished a full secure reset inside the cell in just a few minutes.",
+            "zh": "安安进惩罚室后，在短短几分钟内就完成了完整的安全重置。"
           },
           "isCorrect": false,
           "feedbackDialogue": [
@@ -2476,8 +2505,8 @@
               "speaker": "warden",
               "sprite": "amused",
               "text": {
-                "en": "The hardware needs at least thirty minutes for that overwrite.",
-                "zh": "硬件完成覆写至少需要三十分钟。"
+                "en": "Impossible—the hardware overwrite takes at least 30 minutes no matter who presses the button.",
+                "zh": "不可能——不管谁来操作，硬件覆写最少都要 30 分钟。"
               }
             }
           ]
@@ -2485,8 +2514,8 @@
         {
           "id": "r2_opt_swap",
           "label": {
-            "en": "Reset a second phone in advance, then make a quick swap.",
-            "zh": "事先重置另一部手机，再快速掉包。"
+            "en": "An-an reset HER OWN phone during those 43 minutes in the infirmary, then swapped it for Miria's.",
+            "zh": "安安趁待在医务室的 43 分钟提前重置了自己的手机，进屋后趁乱和米莉亚的手机掉了包。"
           },
           "isCorrect": true,
           "nextScene": "trial_ce2_setup"
@@ -2494,8 +2523,8 @@
         {
           "id": "r2_opt_miria_reset",
           "label": {
-            "en": "Use the old voice memo from the phone after it has already been wiped.",
-            "zh": "先把手机清空，再用它播放原来的录音。"
+            "en": "Miria's phone was already reset before 20:00 and still played the ringtone afterward.",
+            "zh": "米莉亚的手机在 20:00 前就已经重置清空，之后照样播放了惨叫铃声。"
           },
           "isCorrect": false,
           "feedbackDialogue": [
@@ -2503,8 +2532,8 @@
               "speaker": "nanoka",
               "sprite": "serious",
               "text": {
-                "en": "A completed reset erases the stored file. How would that handset play that saved ringtone?",
-                "zh": "重置完成就会删掉存好的录音。那部手机还怎么播放原来的铃声？"
+                "en": "A factory reset wipes all stored audio files. A wiped phone couldn't play that recording at 20:00.",
+                "zh": "恢复出厂设置会清空所有音频文件，清空后的手机 20:00 根本没法放那段录音。"
               }
             }
           ]
@@ -2520,24 +2549,24 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "A swap would fit the timing. One phone had enough time to reset in the infirmary. It would take seconds to exchange it for the one by the frame.",
-            "zh": "掉包说得通。医务室那段时间足够重置一部手机，再用几秒钟换掉拘束架旁的那部。"
+            "en": "You didn't wipe Miria-chan's phone in the cell—you wiped YOUR OWN phone during those 43 minutes in the infirmary, and swapped it for Miria-chan's when we entered at 21:00!",
+            "zh": "你根本不是在现场清空了米莉亚的手机——你是趁待在医务室的 43 分钟提前重置了【你自己】的手机，21:00 进屋时再趁乱和米莉亚的手机【掉包】了！"
           }
         },
         {
           "speaker": "anan",
           "sprite": "panic",
           "text": {
-            "en": "That sounds neat. Can you tell me whose phone is on the desk just by looking at it?",
-            "zh": "说得真顺。你光看一眼，就知道桌上是谁的手机吗？"
+            "en": "N-no!! Not true!! All the prison phones look identical—you can't tell whose phone is on that desk just by looking!",
+            "zh": "不、不是的！！胡说八道！！监牢发下来的手机长得一模一样——你光看一眼，怎么可能分清证物台上是谁的手机！"
           }
         },
         {
           "speaker": "nanoka",
           "sprite": "cold",
           "text": {
-            "en": "Let's establish what the evidence can tell us before voting.",
-            "zh": "投票之前，一件件看证据能说明什么。"
+            "en": "Let's hear her full excuse first, then dismantle it.",
+            "zh": "先听她把借口说完，再一条条拆穿。"
           }
         }
       ],
@@ -2548,12 +2577,12 @@
       "bg": "courtroom",
       "type": "cross_examination",
       "title": {
-        "en": "Debate 2 · Two identical handsets",
-        "zh": "辩论二 · 两部外观相同的手机"
+        "en": "Debate 2 · Two Identical Phones",
+        "zh": "庭审质询 2 · 两部一模一样的手机"
       },
       "instruction": {
-        "en": "Press for details or object to a marked phrase.",
-        "zh": "选中标出的短语，追问细节或提出反驳。"
+        "en": "Select a highlighted phrase (< / >), then click [Press] for details or [Object!] to refute it.",
+        "zh": "点选证词中的高亮短语（可左右切换），点击【追问】套取细节，或对破绽点击【反对】！"
       },
       "resolutionType": "present_handbook",
       "acceptedItemIds": [
@@ -2565,15 +2594,15 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "Those handsets have the same casing. You'd never distinguish them with a glance.",
-            "zh": "每部手机的外壳都一样。扫一眼根本分不出来。"
+            "en": "Every prison handset uses the exact same blank casing—you'd never tell them apart by sight!",
+            "zh": "每部手机用的都是完全一样的空白外壳——光凭肉眼根本分不出来！"
           },
           "highlights": [
             {
               "id": "ce2_h1",
               "phrase": {
-                "en": "have the same casing",
-                "zh": "外壳都一样"
+                "en": "exact same blank casing",
+                "zh": "完全一样的空白外壳"
               },
               "isContradiction": false,
               "pressDialogue": [
@@ -2581,8 +2610,8 @@
                   "speaker": "ema",
                   "sprite": "neutral",
                   "text": {
-                    "en": "I checked the phone you gave me. There's nothing distinctive on the case.",
-                    "zh": "我检查过你给我的那部，外壳没有特别的记号。"
+                    "en": "I checked the phone you gave me—there really aren't any scratches or stickers on the outside.",
+                    "zh": "我仔细看过你递给我的那部——外壳上确实没有任何划痕或记号。"
                   }
                 }
               ],
@@ -2591,8 +2620,8 @@
                   "speaker": "nanoka",
                   "sprite": "cold",
                   "text": {
-                    "en": "Appearance only gets us so far. Look at what else is being claimed.",
-                    "zh": "外观能看出的就这么多。再听听她还有什么说法。"
+                    "en": "Appearance won't settle this. Listen to how she tries to dodge a hardware check.",
+                    "zh": "光看外观分不出胜负。听听她后面怎么躲避硬件校验。"
                   }
                 }
               ]
@@ -2604,15 +2633,15 @@
           "speaker": "anan",
           "sprite": "panic",
           "text": {
-            "en": "Hearing a phone ring only tells you the call reached that handset.",
-            "zh": "听见哪部手机响，只能说明电话打到了那部手机。"
+            "en": "Even if you dial Miria's number right now, hearing a phone ring only tells you the call reached that handset!",
+            "zh": "就算你现在当庭拨打米莉亚的号码，听见哪部手机响，也只能说明电话打到了那部机子上！"
           },
           "highlights": [
             {
               "id": "ce2_h2",
               "phrase": {
-                "en": "the call reached that handset",
-                "zh": "电话打到了那部手机"
+                "en": "only tells you the call reached that handset",
+                "zh": "只能说明电话打到了那部机子上"
               },
               "isContradiction": false,
               "pressDialogue": [
@@ -2620,8 +2649,8 @@
                   "speaker": "anan",
                   "sprite": "defensive",
                   "text": {
-                    "en": "You'd still have to show who the hardware belongs to.",
-                    "zh": "它的硬件到底登记在谁名下，还得拿证据。"
+                    "en": "Ringtone and call routing don't prove who originally owned the hardware!",
+                    "zh": "铃声和来电号码本来就能改，根本证明不了机器原本是谁的！"
                   }
                 }
               ],
@@ -2630,8 +2659,8 @@
                   "speaker": "ema",
                   "sprite": "worried",
                   "text": {
-                    "en": "(The ringtone is one clue. A device check would tell me more.)",
-                    "zh": "（铃声是一条线索。校验设备能告诉我更多。）"
+                    "en": "(Right... dialing alone proves the ringtone, while the hardware registry proves ownership. Listen to her next claim!)",
+                    "zh": "（对……拨号能验证铃声，硬件登记表才能验证归属。听听她下一句怎么说！）"
                   }
                 }
               ]
@@ -2643,15 +2672,15 @@
           "speaker": "anan",
           "sprite": "panic",
           "text": {
-            "en": "Anyone with a copier could make an exact duplicate of an unknown authentication state and put it on a second phone.",
-            "zh": "只要有台复制机，谁都能把未知的认证量子态原样复制到第二部手机上。"
+            "en": "And even with hardware checks, anyone could copy an unknown quantum authentication seal onto a second phone to frame someone!",
+            "zh": "就算查硬件印记也一样，只要有人把未知的量子认证印记原样复制到第二部手机上，就能随便嫁祸给别人！"
           },
           "highlights": [
             {
               "id": "ce2_h3",
               "phrase": {
-                "en": "exact duplicate of an unknown authentication state",
-                "zh": "把未知的认证量子态原样复制"
+                "en": "copy an unknown quantum authentication seal onto a second phone",
+                "zh": "把未知的量子认证印记原样复制到第二部手机上"
               },
               "isContradiction": true,
               "pressDialogue": [
@@ -2659,16 +2688,16 @@
                   "speaker": "ema",
                   "sprite": "neutral",
                   "text": {
-                    "en": "You're talking about reproducing the physical state in the seal itself?",
-                    "zh": "你说的是把印记里的那个物理状态再做一份？"
+                    "en": "You're claiming someone could duplicate the physical quantum state inside the seal itself?",
+                    "zh": "你的意思是，有人能把印记里的物理量子态原封不动再造一份？"
                   }
                 },
                 {
                   "speaker": "anan",
                   "sprite": "defensive",
                   "text": {
-                    "en": "Exactly. The duplicate would match the original in every way.",
-                    "zh": "对。做出来的那枚会和原来那枚完全相同。"
+                    "en": "Digital credentials get cloned all the time! Why couldn't the real killer duplicate it onto another phone?!",
+                    "zh": "数字凭证本来就能克隆啊！凭什么真凶就不能把印记复制到另一部手机上！？"
                   }
                 }
               ]
@@ -2680,15 +2709,15 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "You can keep guessing who owns the phone, or we can get on with the vote.",
-            "zh": "你们可以接着猜手机是谁的，也可以现在就投票。"
+            "en": "So checking the phones settles nothing! Stop stalling and cast your votes!",
+            "zh": "所以验机根本说明不了任何问题！别再拖延时间了，快投票吧！"
           },
           "highlights": [
             {
               "id": "ce2_h4",
               "phrase": {
-                "en": "get on with the vote",
-                "zh": "现在就投票"
+                "en": "cast your votes",
+                "zh": "快投票吧"
               },
               "isContradiction": false,
               "pressDialogue": [
@@ -2696,8 +2725,8 @@
                   "speaker": "nanoka",
                   "sprite": "cold",
                   "text": {
-                    "en": "There's still something we can check here, Ema. Take a moment.",
-                    "zh": "艾玛，这里还有东西可以查。先想一想。"
+                    "en": "Don't let her rush the vote, Ema. Refute her claim about copying the quantum seal first.",
+                    "zh": "别被她催着投票，艾玛。先驳倒她“复制量子印记”的借口。"
                   }
                 }
               ],
@@ -2706,8 +2735,8 @@
                   "speaker": "ema",
                   "sprite": "worried",
                   "text": {
-                    "en": "(Arguing about the vote won't tell me whose phone is whose.)",
-                    "zh": "（争什么时候投票，也查不出两部手机各是谁的。）"
+                    "en": "(Arguing over when to vote won't prove whose phone is whose—attack her claim about copying the quantum seal!)",
+                    "zh": "（争什么时候投票没用——得直接反驳她“复制量子认证印记”那句！）"
                   }
                 }
               ]
@@ -2716,16 +2745,16 @@
         }
       ],
       "presentPrompt": {
-        "en": "Which file addresses that claim?",
-        "zh": "哪份资料能回应这句话？"
+        "en": "OBJECTION! Present the Quantum File proving an unknown quantum seal CANNOT be copied onto a second phone:",
+        "zh": "反对！从【魔女图鉴 → 量子档案】出示物理定理，证明“未知的量子认证印记绝对无法复制”："
       },
       "wrongEvidenceDialogue": [
         {
           "speaker": "ema",
           "sprite": "worried",
           "text": {
-            "en": "(That file doesn't settle whether the proposed copy could work. I should look for a more specific match.)",
-            "zh": "（这份资料还判断不了那种复制能不能办到。我得找更贴合的依据。）"
+            "en": "(No, that doesn't address whether an unknown quantum state can be copied... Check the No-Cloning Theorem!)",
+            "zh": "（不对，这份资料没法直接说明未知量子态能不能复制……应该出示《量子不可克隆定理》！）"
           }
         }
       ],
@@ -2740,31 +2769,31 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "A copier that perfectly duplicates arbitrary unknown quantum states can't exist. Your proposed copy of the seal would require exactly that.",
-            "zh": "不存在能完美复制任意未知量子态的机器。你说的那种印记复制，恰恰要靠这种机器。"
+            "en": "That's impossible!! By the No-Cloning Theorem, physics strictly forbids making an exact copy of an arbitrary unknown quantum state!",
+            "zh": "那是不可能的！！根据【量子不可克隆定理】，物理定律从根本上禁止完美复制任意未知的量子态！"
           }
         },
         {
           "speaker": "ema",
           "sprite": "neutral",
           "text": {
-            "en": "A contact name or a ringtone is still ordinary data. Warden, can you check both physical seals against the hardware registry?",
-            "zh": "联系人名字和铃声都是普通数据。典狱长，能用硬件登记表校验两部实机的印记吗？"
+            "en": "Contact names and ringtones are classical data, so they can be copied—but the hardware quantum seal cannot! Warden, can you scan both physical handsets against the registry?",
+            "zh": "联系人名字和铃声是经典数据，确实能复制——但硬件里的量子认证印记绝对仿造不了！典狱长，能对照登记表扫描一下这两部实机吗？"
           }
         },
         {
           "speaker": "warden",
           "sprite": "amused",
           "text": {
-            "en": "Yes. A reset touches the classical storage. The seal is on separate hardware and stays registered. I'll scan the exhibit first, then the phone An-an is carrying.",
-            "zh": "可以。重置会覆写经典存储区。印记在独立硬件上，登记照常有效。我先扫证物台这部，再扫安安带在身上的。"
+            "en": "Certainly. A factory reset only wipes classical storage; the hardware seal stays intact. Let's scan the wiped phone on the desk first, then the one An-an is carrying.",
+            "zh": "可以哦。恢复出厂设置只会清空经典存储区，独立硬件上的印记不受影响。先扫证物台上那部空白机，再扫安安身上那部。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an took a phone from her cardigan pocket and held it against the reader. The Warden set the two receipts on the desk. She put the phone back in her pocket.",
-            "zh": "安安从开衫口袋掏出一部手机，贴上读卡器。典狱长把两张回执放在桌上。安安把手机放回了口袋。"
+            "en": "Reluctantly, An-an pulled a phone from her cardigan pocket and held it against the scanner. The Warden printed two verification receipts and placed them on the stand.",
+            "zh": "安安僵着手指从外套口袋里掏出一部手机，贴上了扫描器。典狱长打印出两张校验回执，放在了证物台上。"
           }
         }
       ],
@@ -2776,33 +2805,33 @@
       "type": "evidence_task",
       "activity": "classification",
       "title": {
-        "en": "Read the device verification",
-        "zh": "核对设备校验"
+        "en": "Classify Properties & Read the Device Receipts",
+        "zh": "分辨信息属性并核对验机回执"
       },
       "prompt": {
-        "en": "Sort the three items, then check the Warden's receipts for both phones.",
-        "zh": "把三项内容分类，再核对典狱长出具的两张手机回执。"
+        "en": "Sort each of the three items into its proper physical category, then review the Warden's verification receipts.",
+        "zh": "将以下三项分别归入对应的物理属性类别，然后核对典狱长出具的两张验机回执。"
       },
       "categories": [
         {
           "id": "classical",
           "label": {
-            "en": "Copyable without loss",
-            "zh": "可无损复制"
+            "en": "Classical data · Copyable bit-for-bit",
+            "zh": "经典数据 · 可无损复制"
           }
         },
         {
           "id": "appearance",
           "label": {
-            "en": "Physically replaceable",
-            "zh": "可物理更换"
+            "en": "Macroscopic hardware · Physically replaceable",
+            "zh": "宏观外壳 · 可物理更换"
           }
         },
         {
           "id": "quantum",
           "label": {
-            "en": "Unknown state cannot be cloned perfectly",
-            "zh": "未知态无法完美克隆"
+            "en": "Unknown quantum state · Cannot be cloned",
+            "zh": "未知量子态 · 无法完美克隆"
           }
         }
       ],
@@ -2811,23 +2840,23 @@
           "id": "recording",
           "label": {
             "en": "Saved voice recording",
-            "zh": "已保存的声音录音"
+            "zh": "已保存的语音录音"
           },
           "categoryId": "classical"
         },
         {
           "id": "casing",
           "label": {
-            "en": "Phone casing",
-            "zh": "手机外壳"
+            "en": "Phone outer casing",
+            "zh": "手机外观外壳"
           },
           "categoryId": "appearance"
         },
         {
           "id": "seal",
           "label": {
-            "en": "Physical authentication seal",
-            "zh": "硬件上的认证印记"
+            "en": "Hardware authentication seal",
+            "zh": "硬件量子认证印记"
           },
           "categoryId": "quantum"
         }
@@ -2835,28 +2864,28 @@
       "verification": [
         {
           "label": {
-            "en": "Reset handset on the evidence desk",
-            "zh": "证物台上已重置的手机"
+            "en": "Wiped handset from the evidence desk",
+            "zh": "证物台上被清空的手机"
           },
           "detail": {
-            "en": "P-04 · Seal verified · Registered to An-an Natsume",
-            "zh": "P-04 · 印记校验通过 · 登记人 夏目安安"
+            "en": "P-04 · Seal Verified · Registered to An-an Natsume",
+            "zh": "P-04 · 印记校验通过 · 登记人：夏目安安"
           }
         },
         {
           "label": {
-            "en": "Handset from An-an's pocket",
-            "zh": "安安从口袋里取出的手机"
+            "en": "Handset from An-an's cardigan pocket",
+            "zh": "安安从外套口袋取出的手机"
           },
           "detail": {
-            "en": "P-02 · Seal verified · Registered to Miria Saeki",
-            "zh": "P-02 · 印记校验通过 · 登记人 佐伯米莉亚"
+            "en": "P-02 · Seal Verified · Registered to Miria Saeki",
+            "zh": "P-02 · 印记校验通过 · 登记人：佐伯米莉亚"
           }
         }
       ],
       "resultText": {
-        "en": "Both seals match the registry. The reset exhibit is An-an's handset. The handset she is carrying is Miria's.",
-        "zh": "两枚印记都与登记表相符。已重置的证物是安安的手机。她身上那部才是米莉亚的。"
+        "en": "Both hardware seals match the registry: the wiped phone on the desk is An-an's (P-04), while the phone in An-an's pocket is Miria's (P-02)!",
+        "zh": "两枚硬件印记均已核验：证物台上那部空白机是安安的（P-04），而安安口袋里藏着的才是米莉亚的真手机（P-02）！"
       },
       "unlockEvidence": [
         "ev_device_receipts"
@@ -2868,12 +2897,12 @@
       "bg": "courtroom",
       "type": "action_button",
       "prompt": {
-        "en": "Call Miria's registered handset to hear its ringtone.",
-        "zh": "拨打米莉亚登记的手机，听一下铃声。"
+        "en": "Dial Miria Saeki's registered handset right now to hear its ringtone!",
+        "zh": "立刻当庭拨打佐伯米莉亚的手机，听一听它的来电铃声！"
       },
       "buttonLabel": {
-        "en": "Call Miria Saeki",
-        "zh": "拨打佐伯米莉亚的号码"
+        "en": "📞 Call Miria Saeki",
+        "zh": "📞 拨打佐伯米莉亚的号码"
       },
       "nextScene": "trial_r2_ring"
     },
@@ -2885,8 +2914,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema placed the call. A familiar cry rang out from An-an's pocket.",
-            "zh": "艾玛拨通电话。安安的口袋里传出一声熟悉的尖叫。"
+            "en": "Ema tapped Call. Instantly, a familiar shrill scream rang out straight from An-an's cardigan pocket!",
+            "zh": "艾玛按下了拨号键。下一秒，一声熟悉的凄厉尖叫骤然从安安的外套口袋里炸响！"
           },
           "playRecording": "phone_ringtone"
         },
@@ -2894,8 +2923,8 @@
           "speaker": "hanna",
           "sprite": "shocked",
           "text": {
-            "en": "That's the same scream! Play it next to my recording and the one from the film.",
-            "zh": "就是那声尖叫！把它和我的录音、还有看电影时的录音一起听听。"
+            "en": "Th-that's it!! Play it right next to my 20:00 recording and the horror-movie clip—it's the exact same sound!!",
+            "zh": "就、就是这个声音！！把它跟我 20:00 的录音、还有那段恐怖片录音放一起听——分毫不差啊！！"
           },
           "recordings": [
             "movie_scream",
@@ -2906,24 +2935,24 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema ended the call. An-an curled both hands around the phone as the sound cut off.",
-            "zh": "艾玛挂断电话。铃声戛然而止，安安用双手紧紧攥着那部手机。"
+            "en": "Ema hung up. As the sound cut off, An-an curled both hands tightly around Miria's phone.",
+            "zh": "艾玛挂断了电话。铃声戛然而止，安安用双手死死攥紧了米莉亚的手机。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "sad",
           "text": {
-            "en": "The receipts identify the phones. The ringtone tells us what Hanna heard.",
-            "zh": "回执查清了两部手机是谁的，铃声也解释了汉娜听见的声音。"
+            "en": "The receipts prove which phone is whose, and the ringtone proves what Hanna-chan heard at 20:00.",
+            "zh": "验机回执证明了两部手机的归属，铃声也彻底揭开了汉娜 20:00 听到的声音真相。"
           }
         },
         {
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "Then I never saw Miria that night. Nanoka-san did, just after eight. What still bothers me is what happened while that door was closed.",
-            "zh": "那晚我根本没看见米莉亚。奈叶香八点刚过看到了她。可关着门的那段时间究竟发生了什么，我还是想不通。"
+            "en": "W-wait a second... So I never saw Miria-san alive at 20:00, and Nanoka-san found her dead just after 20:00... Then what happened while that door was closed?!",
+            "zh": "等、等一下……这么说 20:00 我根本没见到活着的米莉亚，而奈叶香 20:00 刚过推门就看见了尸体……那铁门关着的时候，里面到底算怎么回事呀！？"
           }
         }
       ],
@@ -2934,12 +2963,12 @@
       "bg": "courtroom",
       "type": "cross_examination",
       "title": {
-        "en": "Debate 3 · The closed door",
-        "zh": "辩论三 · 门关着的时候"
+        "en": "Debate 3 · Behind the Closed Door",
+        "zh": "庭审质询 3 · 紧闭的铁门背后"
       },
       "instruction": {
-        "en": "Which claim goes beyond what a witness can know?",
-        "zh": "哪句说法超出了目击者能确认的范围？"
+        "en": "Select the claim that overstates what opening the door tells us (< / >), then click [Press] or [Object!].",
+        "zh": "点选过度解读了“推门观测”含义的高亮短语（可左右切换），点击【追问】或【反对】！"
       },
       "resolutionType": "rebuttal_choice",
       "statements": [
@@ -2948,15 +2977,15 @@
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "At eight I heard the recording play. I never looked through the window.",
-            "zh": "八点我听见录音响了。我没从小窗往里看。"
+            "en": "At 20:00 I only heard the recording outside—I never looked through the little window.",
+            "zh": "20:00 的时候我只在门外听到了录音——根本没透过小窗往里看。"
           },
           "highlights": [
             {
               "id": "ce3_h1",
               "phrase": {
-                "en": "never looked through the window",
-                "zh": "没从小窗往里看"
+                "en": "never looked through the little window",
+                "zh": "根本没透过小窗往里看"
               },
               "isContradiction": false,
               "pressDialogue": [
@@ -2964,8 +2993,8 @@
                   "speaker": "hanna",
                   "sprite": "worried",
                   "text": {
-                    "en": "I was just outside with An-an. All I had to go on was the sound.",
-                    "zh": "当时我和安安就在外面。能凭的也只有声音。"
+                    "en": "Yeah, An-an-san and I turned back right from the corridor without seeing inside.",
+                    "zh": "对，我和安安在走廊就直接回去了，谁也没看到屋里的样子。"
                   }
                 }
               ],
@@ -2974,8 +3003,8 @@
                   "speaker": "ema",
                   "sprite": "worried",
                   "text": {
-                    "en": "(Hanna-chan is certain about what she heard and where she stood.)",
-                    "zh": "（汉娜能确认听到了什么，以及自己当时站在哪儿。）"
+                    "en": "(That part is true—Hanna-chan didn't look inside. Listen to what she wonders about next.)",
+                    "zh": "（这点没错——汉娜确实没往里看。听听她后面的疑惑。）"
                   }
                 }
               ]
@@ -2987,15 +3016,15 @@
           "speaker": "nanoka",
           "sprite": "serious",
           "text": {
-            "en": "I opened the door shortly after eight. When I checked Miria, she had already died.",
-            "zh": "我在八点刚过时开了门。上前查看时，米莉亚已经死了。"
+            "en": "I opened the door just after 20:00. When I checked Miria, she was already dead.",
+            "zh": "我是 20:00 刚过推开的门。上前查看时，米莉亚就已经死了。"
           },
           "highlights": [
             {
               "id": "ce3_h2",
               "phrase": {
-                "en": "shortly after eight",
-                "zh": "八点刚过时"
+                "en": "just after 20:00",
+                "zh": "20:00 刚过"
               },
               "isContradiction": false,
               "pressDialogue": [
@@ -3003,8 +3032,8 @@
                   "speaker": "nanoka",
                   "sprite": "serious",
                   "text": {
-                    "en": "That's the time I entered. When I checked her, it had already happened.",
-                    "zh": "那是我进去的时间。我上前确认的时候，她已经死了。"
+                    "en": "Right after Hanna and An-an left the hall, I went in and checked her pulse.",
+                    "zh": "汉娜和安安刚离开走廊我就进去了，当时已经没有脉搏了。"
                   }
                 }
               ],
@@ -3013,8 +3042,8 @@
                   "speaker": "ema",
                   "sprite": "worried",
                   "text": {
-                    "en": "(The entry time is consistent with the earlier recording. What did that opening actually show?)",
-                    "zh": "（开门时间和先前的录音对得上。那次开门究竟能说明什么？）"
+                    "en": "(Nanoka-chan's entry time lines up with everything we found. Look at the next statement!)",
+                    "zh": "（奈叶香进门的时间跟所有线索都对得上。看看下一句！）"
                   }
                 }
               ]
@@ -3026,14 +3055,14 @@
           "speaker": "hanna",
           "sprite": "worried",
           "text": {
-            "en": "The booklet showed a cat in a box. Could opening the door have decided whether Miria lived?",
-            "zh": "小册子画了只关在箱子里的猫。会不会是开门那一下，决定了米莉亚是死是活？"
+            "en": "Wait... didn't that science booklet show a cat in a sealed box? Could opening the door be what decided whether Miria lived or died?!",
+            "zh": "等等……那本小册子里不是画了只关在箱子里的猫吗？难道是推开门那一下，才决定了米莉亚是死是活！？"
           },
           "highlights": [
             {
               "id": "ce3_h3",
               "phrase": {
-                "en": "decided whether Miria lived",
+                "en": "decided whether Miria lived or died",
                 "zh": "决定了米莉亚是死是活"
               },
               "isContradiction": true,
@@ -3042,8 +3071,8 @@
                   "speaker": "hanna",
                   "sprite": "worried",
                   "text": {
-                    "en": "I keep thinking about that gap. The door was shut and I had no idea what was happening inside.",
-                    "zh": "我一直在想中间那段时间。门是关着的，我根本不知道里面发生了什么。"
+                    "en": "I mean, nobody looked inside while the door was shut! Doesn't quantum physics say looking at the box decides the outcome?!",
+                    "zh": "我是说，关着门的时候谁也没看过里面呀！量子物理不是说打开箱子看一眼才决定结果吗！？"
                   }
                 }
               ]
@@ -3055,15 +3084,15 @@
           "speaker": "warden",
           "sprite": "amused",
           "text": {
-            "en": "When I admitted the group around nine, the door was locked. My guard opened it with a master key.",
-            "zh": "我安排大家九点左右进屋时，门已经上锁。看守用总钥匙开的门。"
+            "en": "When I brought everyone down around 21:00, the door was locked, so my guard used a master key.",
+            "zh": "21:00 左右我带大家下楼时，门已经从外面锁上了，看守才用的总钥匙。"
           },
           "highlights": [
             {
               "id": "ce3_h4",
               "phrase": {
-                "en": "admitted the group around nine",
-                "zh": "九点左右进屋"
+                "en": "around 21:00",
+                "zh": "21:00 左右"
               },
               "isContradiction": false,
               "pressDialogue": [
@@ -3071,8 +3100,8 @@
                   "speaker": "warden",
                   "sprite": "smug",
                   "text": {
-                    "en": "That's when the group entered. Nanoka had already reported finding the body.",
-                    "zh": "那是大家进去的时间。奈叶香先前已经报告发现了尸体。"
+                    "en": "Nanoka had already reported the body before 21:00.",
+                    "zh": "21:00 之前奈叶香就已经来报告发现尸体了。"
                   }
                 }
               ],
@@ -3081,8 +3110,8 @@
                   "speaker": "ema",
                   "sprite": "worried",
                   "text": {
-                    "en": "(The group entry was later. It can't tell us what happened inside before Nanoka got there.)",
-                    "zh": "（众人进门要更晚。它没法说明奈叶香赶到前屋里发生了什么。）"
+                    "en": "(That's just when we all entered together—the confusion is about Hanna-chan's Schrödinger's cat question!)",
+                    "zh": "（那只是大家一起进门的时间——眼下要澄清的是汉娜关于“薛定谔的猫”的误解！）"
                   }
                 }
               ]
@@ -3091,15 +3120,15 @@
         }
       ],
       "rebuttalPrompt": {
-        "en": "What did opening the door establish?",
-        "zh": "开门这件事能确定什么？"
+        "en": "What did Nanoka opening the door actually establish?",
+        "zh": "奈叶香推开门这件事，真正能确定的是什么？"
       },
       "rebuttalChoices": [
         {
           "id": "r3_opt_cat_only",
           "label": {
-            "en": "That the room had been physically isolated until then.",
-            "zh": "在开门前，屋里与一切物理相互作用隔绝。"
+            "en": "That the room was completely isolated from all physical interactions until the door opened.",
+            "zh": "在推开门之前，屋里与外界一切物理相互作用完全隔绝。"
           },
           "isCorrect": false,
           "feedbackDialogue": [
@@ -3107,8 +3136,8 @@
               "speaker": "ema",
               "sprite": "worried",
               "text": {
-                "en": "Air and heat still interact with the things inside. A shut door doesn't stop those interactions.",
-                "zh": "空气和热量仍和屋里的东西相互作用。关门挡不住这些作用。"
+                "en": "No, air, heat, and sound inside the room never stopped interacting—closing a door doesn't isolate a macroscopic room.",
+                "zh": "不对，屋里的空气、热量和声音时刻都在发生相互作用——关上一扇门根本隔绝不了宏观环境。"
               }
             }
           ]
@@ -3116,16 +3145,16 @@
         {
           "id": "r3_opt_decoherence",
           "label": {
-            "en": "It let Nanoka discover Miria's condition. It gives no exact time of death.",
-            "zh": "开门让奈叶香看见了米莉亚当时的状况。它无法给出确切的死亡时间。"
+            "en": "Opening the door simply let Nanoka discover Miria's state—it doesn't mean Miria died at that moment.",
+            "zh": "推开门只是让奈叶香得知了米莉亚已经死亡的事实，并不代表她死在开门那一刻。"
           },
           "isCorrect": true
         },
         {
           "id": "r3_opt_mind",
           "label": {
-            "en": "The first witness's observation determined the victim's fate.",
-            "zh": "第一位目击者的观察决定了死者的命运。"
+            "en": "The first person to look inside determined the victim's fate.",
+            "zh": "第一个推门看进去的人，用目光决定了死者的生死。"
           },
           "isCorrect": false,
           "feedbackDialogue": [
@@ -3133,8 +3162,8 @@
               "speaker": "ema",
               "sprite": "worried",
               "text": {
-                "en": "A witness can see the effects of earlier physical events. Opening a door gives us a chance to check those effects.",
-                "zh": "目击者能看见先前物理事件留下的痕迹。开门让我们能查看这些痕迹。"
+                "en": "Looking inside only reveals the result of earlier physical events—eyes don't cause someone to die.",
+                "zh": "往里看只是看见了先前物理事件留下的结果——人的目光可不会把人看死。"
               }
             }
           ]
@@ -3148,19 +3177,19 @@
       "type": "evidence_task",
       "activity": "timeline",
       "title": {
-        "en": "Trace the scream",
-        "zh": "追查尖叫的来历"
+        "en": "Reconstruct the Timeline & Coupling Chain",
+        "zh": "排列时间线并理清观测界限"
       },
       "prompt": {
-        "en": "Put the three events in order, then decide what the first discovery can tell you.",
-        "zh": "把三件事按先后排列，再判断第一次发现遗体能说明什么。"
+        "en": "Order the three events chronologically, then choose what Nanoka's discovery establishes.",
+        "zh": "将以下三件事按先后顺序排列，再判断奈叶香发现遗体能确定的时间界限。"
       },
       "events": [
         {
           "id": "nanoka",
           "label": {
-            "en": "Nanoka finds Miria dead",
-            "zh": "奈叶香发现米莉亚死亡"
+            "en": "Nanoka opens the door and finds Miria dead",
+            "zh": "奈叶香推门发现米莉亚死亡"
           },
           "detail": {
             "en": "Just after 20:00",
@@ -3170,7 +3199,7 @@
         {
           "id": "movie",
           "label": {
-            "en": "An-an records Miria in the Recreation Room",
+            "en": "An-an records Miria's scream in the Recreation Room",
             "zh": "安安在娱乐室录下米莉亚的尖叫"
           },
           "detail": {
@@ -3181,8 +3210,8 @@
         {
           "id": "hall",
           "label": {
-            "en": "Hanna hears the playback outside the cell",
-            "zh": "汉娜在惩罚室外听见录音播放"
+            "en": "Hanna hears the ringtone playback outside the cell",
+            "zh": "汉娜在惩罚室门外听见铃声重播"
           },
           "detail": {
             "en": "20:00",
@@ -3197,18 +3226,18 @@
       ],
       "diagram": {
         "title": {
-          "en": "Schrödinger's cat · a chain of interactions",
-          "zh": "薛定谔的猫 · 相互作用的链条"
+          "en": "Schrödinger's Cat · Coupling & Decoherence",
+          "zh": "薛定谔的猫 · 耦合链与退相干"
         },
         "steps": [
           {
             "label": {
               "en": "Microscopic decay",
-              "zh": "微观衰变"
+              "zh": "微观原子衰变"
             },
             "detail": {
-              "en": "The unstable atom may decay or remain undecayed.",
-              "zh": "不稳定原子可能衰变，也可能保持未衰变。"
+              "en": "An unstable atom either decays or remains undecayed.",
+              "zh": "不稳定原子可能发生衰变，也可能保持未衰变。"
             }
           },
           {
@@ -3217,78 +3246,78 @@
               "zh": "盖革计数器"
             },
             "detail": {
-              "en": "The counter registers a decay if it happens.",
-              "zh": "如果原子发生衰变，计数器就会有响应。"
+              "en": "The detector triggers if a decay occurs.",
+              "zh": "若原子衰变，探测器就会产生响应。"
             }
           },
           {
             "label": {
-              "en": "Poison",
-              "zh": "毒剂"
+              "en": "Poison mechanism",
+              "zh": "毒气装置"
             },
             "detail": {
-              "en": "A response from the counter triggers the poison release.",
-              "zh": "计数器有响应时，装置就会释放毒剂。"
+              "en": "A counter click releases the poison.",
+              "zh": "计数器响应后便会释放毒剂。"
             }
           },
           {
             "label": {
-              "en": "Cat",
-              "zh": "猫"
+              "en": "Macroscopic cat",
+              "zh": "宏观的猫"
             },
             "detail": {
-              "en": "The state of the cat becomes coupled to the microscopic alternatives.",
-              "zh": "猫的状态与微观层面的两种可能耦合起来。"
+              "en": "The cat's state becomes coupled to the microscopic alternatives.",
+              "zh": "猫的状态由此与微观层面的两种分支耦合起来。"
             }
           }
         ],
         "explanation": {
-          "en": "The apparatus couples the microscopic event to a macroscopic system. Interaction with air and thermal radiation suppresses locally observable interference between the alternatives. Decoherence alone does not select a single outcome.",
-          "zh": "装置把微观事件与宏观系统耦合起来。与空气和热辐射的相互作用会抑制不同分支间在局部可观察的干涉。退相干本身并不选定唯一结果。"
+          "en": "In Schrödinger's setup, an apparatus couples a microscopic event to a macroscopic system. Constant interactions with air and thermal radiation suppress observable interference between branches, and decoherence itself does not select an outcome—opening the door simply reveals what already happened.",
+          "zh": "在薛定谔的思想实验里，装置把微观事件与宏观系统耦合起来。空气和热辐射的持续相互作用会迅速抑制分支间可观察的干涉，退相干本身并不选定唯一结果——推开门只是让观察者得知已经发生的事。"
         }
       },
       "question": {
         "prompt": {
-          "en": "What limit does Nanoka's discovery give us?",
-          "zh": "奈叶香发现遗体时，能确定哪个时间界限？"
+          "en": "What bound does Nanoka's discovery just after 20:00 establish?",
+          "zh": "奈叶香在 20:00 刚过发现遗体，能确定哪个时间界限？"
         },
         "choices": [
           {
             "id": "at_open",
             "label": {
-              "en": "Miria died at the instant Nanoka opened the door.",
-              "zh": "奈叶香开门的那一刻，就是米莉亚死亡的时刻。"
+              "en": "Miria died at the exact instant Nanoka opened the door.",
+              "zh": "米莉亚死在奈叶香推开门的那一瞬间。"
             },
             "isCorrect": false,
             "feedback": {
-              "en": "Opening the door let Nanoka examine the scene. The entry time tells us when she saw it.",
-              "zh": "开门让奈叶香能查看现场。进门时间记录的是她看到现场的时刻。"
+              "en": "Opening the door only gave Nanoka new information about the scene.",
+              "zh": "推开门只是让奈叶香获得了现场的新信息，不是行凶时刻。"
             }
           },
           {
             "id": "fixed_at_failure",
             "label": {
-              "en": "Miria died when the key check failed at 19:40.",
-              "zh": "19:40 密钥检查失败时，米莉亚就死了。"
+              "en": "Miria died at 19:40 when the key check failed.",
+              "zh": "米莉亚死在 19:40 密钥检查失败的那一刻。"
             },
             "isCorrect": false,
             "feedback": {
-              "en": "The 19:40 timestamp belongs to the key exchange. The discovery establishes a separate bound.",
-              "zh": "19:40 是密钥交换的时间。发现遗体能提供另一个时间界限。"
+              "en": "19:40 is the timestamp of the message key check; Nanoka's discovery gives an upper bound on the time of death.",
+              "zh": "19:40 是消息密钥检查的时间；奈叶香的发现给出的是死亡时间的上限。"
             }
           },
           {
             "id": "before_discovery",
             "label": {
-              "en": "Miria was already dead when Nanoka checked. The exact time remains unknown.",
-              "zh": "奈叶香查看时，米莉亚已经死亡。确切的死亡时间仍无法确定。"
+              "en": "Miria was already dead before Nanoka entered just after 20:00; the exact instant isn't fixed by the door opening.",
+              "zh": "在 20:00 刚过奈叶香进门之前，米莉亚就已经死了；确切死亡时刻无法仅靠开门确定。"
             },
             "isCorrect": true
           }
         ],
         "explanation": {
-          "en": "The 20:00 recording establishes a sound. Nanoka's discovery just after it establishes that Miria was already dead by then.",
-          "zh": "20:00 的录音只能确定当时响过一声尖叫。紧接着奈叶香发现遗体，才能确定米莉亚在那时已经死亡。"
+          "en": "The 20:00 sound was only a ringtone playback, and opening the door just after 20:00 confirmed Miria had already died prior to that moment.",
+          "zh": "20:00 听到的只是铃声重播，而 20:00 刚过推门发现遗体，证实米莉亚在此之前就已经遇害。"
         }
       },
       "unlockQuantumFiles": [
@@ -3309,24 +3338,24 @@
           "speaker": "ema",
           "sprite": "neutral",
           "text": {
-            "en": "The film clip came first. Hanna heard it replayed at eight. Nanoka found Miria just after that. We still have one record to account for.",
-            "zh": "最早的是看电影时的录音。接着汉娜在八点听见它重播，奈叶香又在八点刚过发现米莉亚。还有一份记录需要核对。"
+            "en": "That clears it up! First came the horror-movie recording, then the ringtone playback at 20:00, and then Nanoka-chan finding Miria-chan already dead just after 20:00. Now there's just one last piece—who interfered with my 19:40 message?",
+            "zh": "这样就全理顺了！最早是看恐怖片时的录音，接着是 20:00 的铃声重播，然后才是 20:00 刚过奈叶香发现米莉亚已经遇害。现在只剩最后一个问题——19:40 到底是谁在干扰我的消息？"
           }
         },
         {
           "speaker": "warden",
           "sprite": "amused",
           "text": {
-            "en": "I'll add my patrol record. A guard badged into the relay room at 19:35. The same badge opened line diagnostics at 19:36. The log identifies the badge holder.",
-            "zh": "我补一份巡逻记录。19:35，一名看守刷证进了中继室。19:36，同一张巡逻证开启了线路诊断。记录只登记持证看守。"
+            "en": "Oh, I pulled the relay room access log while you were talking. At 19:35 a patrol guard badged into the relay room, and at 19:36 opened the line diagnostics.",
+            "zh": "哦，趁你们刚才讨论时，我顺手调了中继室的门禁记录。19:35 有名巡逻看守刷证进了中继室，19:36 用同一张证开启了线路诊断。"
           }
         },
         {
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "That places a guard at the relay before my key check failed. We still need to find out why the guard was there.",
-            "zh": "这就确定，看守在密钥检查失败之前已经进入中继室。我们还得查清他为什么会去。"
+            "en": "19:36—four minutes before I hit Send at 19:40! And we already know whose voice magic can make a patrol guard obey a plausible order...",
+            "zh": "19:36——正好在我 19:40 点发送之前！而能用声音让巡逻看守乖乖听话去查线路的人……"
           }
         }
       ],
@@ -3341,88 +3370,88 @@
           "speaker": "ema",
           "sprite": "determined",
           "text": {
-            "en": "We know who had which phone and where the ringtone came from. An-an-chan, what happened before Hanna heard it?",
-            "zh": "哪部手机在谁手里、铃声从哪儿来，都查清了。安安，汉娜听见那声尖叫之前发生了什么？"
+            "en": "Everything lines up now—the swapped phones, the ringtone, the relay log, and the 43 minutes in the infirmary. Tell us the truth, An-an-chan.",
+            "zh": "掉包的手机、来电铃声、中继室记录，还有医务室里的 43 分钟——所有线索全都指向你了。把真相说出来吧，安安。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "nervous",
           "text": {
-            "en": "I asked Miria to ruin the balloon. My voice swayed her, and she took the blame. After dinner I saw you writing to her in the Lounge. You were still working on the message when I left.",
-            "zh": "是我叫米莉亚毁掉气球的。我用声音影响了她，她一个人把责任揽了下来。晚饭后我看到你在会客厅给她写消息。我走时你还没写完。"
+            "en": "...Yes, it was me. I begged Miria to destroy the hot-air balloon—my voice swayed her, and she silently took all the blame. After dinner in the Lounge, I saw you typing a message to her.",
+            "zh": "……没错，全都是吾辈干的。是吾辈哀求米莉亚去毁掉热气球——声音魔法起了作用，她一声不吭扛下了所有罪名。晚饭后在会客厅，吾辈看见你在给她发消息。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "I found the guard on patrol and said the Warden wanted a routine line check. It sounded like a job he could be asked to do. I used my voice, and he went to the relay.",
-            "zh": "我去找巡逻的看守，说典狱长要例行检查线路。听上去是他平常可能接到的差事。我用上了声音，他就去了中继室。"
+            "en": "Afraid you were plotting another escape behind my back, I stopped a patrol guard and said the Warden ordered a routine line check. It sounded like a normal duty, so my voice worked—and it went straight to the relay room.",
+            "zh": "吾辈怕你们背着吾辈又在密谋越狱，就拦住巡逻看守，骗它说典狱长下令例行检查线路。听起来像是正常差事，声音魔法生效了——它立刻去了中继室。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "en": "He used the diagnostic to measure the exchange. It failed the key check. I saw the failure notice when he showed me the screen. That was all I got.",
-            "zh": "他用诊断设备测了正在交换的信号。密钥检查没通过。他把屏幕转给我看，我只看见了失败通知。"
+            "en": "When it tried to measure your 19:40 exchange, the key check failed—all it showed me on the screen was an error notice. Not a single word of your message.",
+            "zh": "可它去测你 19:40 的通信时，密钥检查直接失败了——屏幕上只跳出一条报错提示，连一个字也没截到。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "nervous",
           "text": {
-            "en": "Then I told him I'd been sent to check on Miria. My voice worked again. He handed me the brass cell key without a word.",
-            "zh": "然后我又说，有人叫我去看看米莉亚。我的声音又起了作用。他一句话没说，把那把黄铜门钥匙交给了我。"
+            "en": "Panicking, I told the guard I'd been sent to check on Miria. My voice worked again, and it handed me the brass Punishment Cell key without a word.",
+            "zh": "吾辈彻底慌了，又骗看守说有人派吾辈去确认米莉亚的情况。声音魔法再次生效，它一言不发就把那把黄铜门钥匙交给了吾辈。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "crying",
           "text": {
-            "en": "I used the key and went in before eight. Her wrists were already strapped. I picked up a blade from the room and stabbed her. Then I set our film recording as the ringtone on her phone.",
-            "zh": "我八点前用钥匙进了房间。她的两只手腕早就绑住了。我拿起屋里的小刀，刺了她。然后我把我们看电影时的录音设成了她手机的铃声。"
+            "en": "I unlocked the cell before 20:00. Her wrists were already strapped to the frame. I grabbed a blade from the shelf and stabbed her... then set our horror-movie clip as her phone's ringtone.",
+            "zh": "20:00 之前，吾辈用钥匙打开了惩罚室。她的双手早就被绑在架子上。吾辈抓起架子旁的小刀刺了过去……然后把我们看恐怖片时的录音设成了她手机的铃声。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "crying",
           "text": {
-            "en": "I left her phone by the frame and dropped the key where a finder might blame the guards. The door was shut but unlocked.",
-            "zh": "我把她的手机留在拘束架旁，把钥匙扔在地上，想着谁捡到都可能怀疑看守。我带上了门，没有锁。"
+            "en": "I left her phone by her feet and dropped the brass key on the floor so anyone who found it would blame the guards, then pulled the door shut without locking it.",
+            "zh": "吾辈把她的手机留在脚边，把黄铜钥匙扔在地上，好让发现的人以为是看守干的，接着虚掩上门离开了。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "crying",
           "text": {
-            "en": "I put the unsigned notice in the Lounge on my way back and waited for Hanna. At eight I called from my pocket. When she wanted to look in, I used my voice to send her back upstairs with me.",
-            "zh": "我回来时把匿名便条放在会客厅，等汉娜看见。八点整，我在口袋里拨了电话。她想往里看，我就用声音说服她跟我一起上楼。"
+            "en": "On my way back I posted that unsigned note in the Lounge and waited for Hanna. At 20:00 sharp I dialed Miria's phone from my pocket—and when Hanna wanted to peek through the window, I used my voice to pull her back to the infirmary.",
+            "zh": "回去的路上吾辈在会客厅贴了匿名便条，等汉娜上钩。20:00 整，吾辈把手伸进口袋拨通了米莉亚的电话——汉娜想看小窗时，又用声音把她劝回了医务室。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "crying",
           "text": {
-            "en": "In the infirmary I reset my phone. Around nine I used the commotion to take Miria's and pass my blank one to Ema.",
-            "zh": "我在医务室把自己的手机重置了。九点左右，我趁大家没注意拿走米莉亚的手机，把清空的那一部递给了艾玛。"
+            "en": "While alone in the infirmary, I factory-reset my own phone. Then around 21:00, while everyone was staring in shock at the body, I swapped my blank phone for Miria's.",
+            "zh": "一个人待在医务室时，吾辈把自己的手机恢复了出厂设置。等到 21:00 大家盯着尸体震惊发愣时，吾辈趁乱把空白手机和米莉亚的真手机掉了包。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "crying",
           "text": {
-            "en": "When Nanoka admitted she had the key, I thought I could make her take the blame. That's what I did.",
-            "zh": "奈叶香一承认钥匙在她手里，我就想把罪名推给她。我做的就是这些。"
+            "en": "When Nanoka admitted she had the key, I thought I could pin everything on her... That's the whole truth.",
+            "zh": "后来奈叶香主动承认拿着钥匙，吾辈就顺水推舟想把罪名全推到她头上……事情的经过就是这样。"
           }
         },
         {
           "speaker": "warden",
           "sprite": "smug",
           "text": {
-            "en": "The confession is on the record. All four of you must cast a ballot.",
-            "zh": "供述已经记下。现在请四位各投一票。"
+            "en": "The confession is on the record. All four of you—cast your votes now.",
+            "zh": "供述已经记录在案。现在请四位各自投票吧。"
           }
         }
       ],
@@ -3438,8 +3467,8 @@
         "zh": "投下艾玛在魔女审判中的一票。"
       },
       "buttonLabel": {
-        "en": "Vote for An-an Natsume",
-        "zh": "投给夏目安安"
+        "en": "🗳️ Vote for An-an Natsume",
+        "zh": "🗳️ 投给夏目安安"
       },
       "actionStatus": {
         "en": "Ema's ballot recorded.",
@@ -3455,23 +3484,23 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema's ballot registered under An-an Natsume. Hanna submitted her vote for An-an, then Nanoka did the same.",
-            "zh": "艾玛把选票投给了夏目安安。汉娜接着投给安安，奈叶香也随后提交了同样的一票。"
+            "en": "Ema's vote registered for An-an Natsume. Hanna cast hers for An-an next, followed quietly by Nanoka.",
+            "zh": "艾玛的选票落在了夏目安安名下。汉娜紧接着投给了安安，奈叶香随后也投出了同样的一票。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an looked once at the phone in her hands. Then she pressed her own name and submitted the fourth vote.",
-            "zh": "安安看了一眼手里的手机。接着，她按下自己的名字，提交了第四票。"
+            "en": "An-an gazed down once at Miria's phone in her hands, then pressed her own name to cast the fourth ballot.",
+            "zh": "安安低头看了一眼捧在手里的米莉亚的手机，随后按下自己的名字，投出了第四票。"
           }
         },
         {
           "speaker": "warden",
           "sprite": "smug",
           "text": {
-            "en": "Four ballots, all for An-an Natsume. The court finds An-an responsible for Miria Saeki's death.",
-            "zh": "四票全部投给夏目安安。本庭认定，佐伯米莉亚之死由夏目安安负责。"
+            "en": "Four votes, unanimous—An-an Natsume is officially judged the Witch responsible for Miria Saeki's murder.",
+            "zh": "四票全票通过——本庭正式裁定，杀害佐伯米莉亚的魔女就是夏目安安。"
           }
         }
       ],
@@ -3486,71 +3515,71 @@
           "speaker": "hanna",
           "sprite": "shocked",
           "text": {
-            "en": "You went there to see her. You sat with her every day. How could you do that to Miria?",
-            "zh": "你是去看她的。你明明每天都陪着她。怎么会对米莉亚做出那种事？"
+            "en": "An-an-san... why?! You went there to apologize to her, and you two watched movies together every day! How could you stab Miria-san like that?!",
+            "zh": "安安……为什么啊！？你明明是去向她道歉的，而且你们每天都在一起看电影！你怎么下得去手那样捅米莉亚啊！？"
           }
         },
         {
           "speaker": "anan",
           "sprite": "witch_crying",
           "text": {
-            "en": "I came to apologize for the balloon. I looked through the hatch and saw her strapped to the frame. All I could think about was how you kept asking everyone to leave, Ema. This was the first place I'd ever had a friend.",
-            "zh": "我本来是去为气球道歉的。我从门上的小窗看见她被绑在架子上。可我满脑子都是你还在叫大家离开，艾玛。这里是我第一次有朋友的地方。"
+            "en": "I really did go down just to apologize for the balloon! When I peeked through the door hatch and saw her strapped to the frame, all I could think about was how you kept trying to drag everyone away, Ema... This was the first place I ever had friends!",
+            "zh": "吾辈本来真的只是去为热气球道歉的！可吾辈从小窗看见她被绑在架子上时，满脑子都是你非要拖着大家离开这里，艾玛……这里明明是吾辈人生中第一次交到朋友的地方啊！"
           }
         },
         {
           "speaker": "anan",
           "sprite": "witch_crying",
           "text": {
-            "en": "I told her, 'I've made up my mind. Tomorrow before breakfast, I'm going to kill Ema Sakuraba.' I meant every word.",
-            "zh": "我当着她的面说：“我已经决定了。明天早饭之前，我要杀了樱羽艾玛。”我说的是认真的。"
+            "en": "So I blurted out through the hatch: 'I've made up my mind. Tomorrow before breakfast, I'm going to kill Ema Sakuraba!' And I meant every word!",
+            "zh": "所以吾辈隔着小窗脱口而出：『吾辈已经决定了。明天早饭之前，吾辈就要杀了樱羽艾玛！』——吾辈当时是认真的！"
           }
         },
         {
           "speaker": "anan",
           "sprite": "witch_panic",
           "text": {
-            "en": "She answered through the hatch that she'd swapped with you when the guard took her. She said the person I could see inside was Ema in Miria's body.",
-            "zh": "她隔着小窗回答，说看守带走她的时候，她已经跟你互换了。她说，门里这个米莉亚的身体里，是樱羽艾玛。"
+            "en": "And then Miria looked at me through the hatch and said she'd used [Swap] when the guard grabbed her—claiming the soul trapped inside her body was YOU, Ema Sakuraba!",
+            "zh": "结果米莉亚隔着小窗看着吾辈，说看守抓走她的时候，她已经发动了【互换】——说现在被绑在里面这具身体里的，其实是你樱羽艾玛！"
           }
         },
         {
           "speaker": "anan",
           "sprite": "witch_crying",
           "text": {
-            "en": "She said she'd hidden the cabinet key in her mouth before they tied her hands. She tipped up her chin, and I heard her gulp through the hatch. I thought you'd swallowed it. That's when I unlocked the door and went in.",
-            "zh": "她说手被绑住之前，她就把收纳柜钥匙藏进了嘴里。她仰起下巴，我隔着小窗听见一声吞咽，以为你真把钥匙咽了下去。我这才用钥匙打开门，走了进去。"
+            "en": "She said she'd hidden our movie-cabinet key in her mouth before they tied her hands. She tilted her chin up, and I heard a gulp through the hatch—I thought YOU had swallowed our key! That's when I unlocked the door and lost my mind!",
+            "zh": "她说双手被绑住之前，她就把我们看电影用的收纳柜钥匙藏进嘴里了。说完她仰起下巴，吾辈隔着小窗听见一声吞咽——吾辈以为是你把钥匙吞下去了！这才用钥匙开门冲进去发了疯！"
           }
         },
         {
           "speaker": "ema",
           "sprite": "sad",
           "text": {
-            "en": "I remember the guard taking her away while I stood across the room. I was myself the whole time. When I examined Miria, the little key was still tucked inside her cheek.",
-            "zh": "我记得看守带走她的时候，我还站在屋子另一头。我从头到尾都是我自己。我检查米莉亚的遗体时，那把小钥匙还藏在她脸颊内侧。"
+            "en": "No... When the guard took her away, I was standing right across the room—I was myself the entire time. And when I examined Miria-chan earlier, that little key was still tucked inside her cheek...",
+            "zh": "不是的……看守带走她的时候，我就站在屋子另一头——我从头到尾都是我自己。刚才我检查米莉亚时，那把小钥匙还好好地含在她脸颊内侧……"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "An-an's grip slackened. She stared down at Miria's phone as if she had only just recognized it.",
-            "zh": "安安松了手上的力气，低头看着那部手机，仿佛这时候才认出它是米莉亚的。"
+            "en": "An-an's hands went slack. She stared down at Miria's phone in her palms as the truth finally crashed over her.",
+            "zh": "安安的手指猛地一松。她低头凝视着掌心里米莉亚的手机，直到这一刻才彻底明白过来。"
           }
         },
         {
           "speaker": "anan",
           "sprite": "witch_panic",
           "text": {
-            "en": "Then the person I left in that room was... Miria?",
-            "zh": "那我留在那间屋子里的人……是米莉亚？"
+            "en": "Then... the person I left bleeding in that room... was Miria herself?!",
+            "zh": "那……吾辈亲手刺伤、留在那间屋子里的人……从头到尾都是米莉亚吗！？"
           }
         },
         {
           "speaker": "ema",
           "sprite": "sad",
           "text": {
-            "en": "She heard what you meant to do. She told you that story because she was trying to protect me.",
-            "zh": "她听出来你是认真的。她编出那番话，是为了保护我。"
+            "en": "She heard you threaten my life... She made up that lie and pretended to swallow the key just to protect me.",
+            "zh": "她听出你是真的想杀我……她编出那个谎言、假装吞下钥匙，全都是为了保护我啊。"
           }
         }
       ],
@@ -3569,37 +3598,37 @@
           "speaker": "ema",
           "sprite": "sad",
           "text": {
-            "en": "An-an-chan. The line failed, but my phone kept the words. I want you to see them.",
-            "zh": "安安。线路出了问题，但那些话还留在我手机里。我想让你看看。"
+            "en": "An-an-chan... the key check aborted at 19:40, so the message never sent, but the words are still on my phone. Please read them.",
+            "zh": "安安……19:40 密钥检查中断后消息没发出去，但那些话还留在我手机里。请你看看吧。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Ema held out her phone. The original, undelivered message was still on the screen.",
-            "zh": "艾玛递过手机。那条没能送达的原文还留在屏幕上。"
+            "en": "Ema stepped over and held out her phone. The undelivered message from 19:40 sat quietly on the screen.",
+            "zh": "艾玛走上前递出手机。19:40 那条没能送达的消息静静停在屏幕上。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
             "en": "I still believe in you, Miria-chan. Tell me what really happened—we won't leave anyone behind, and once we're out, let's make sure An-an-chan has a safe, quiet home too.",
-            "zh": "我依然相信你，米莉亚。告诉我真相吧——我们绝不会丢下任何人，等逃出去以后，也要一起给安安找一个安静安稳的家。"
+            "zh": "『我依然相信你，米莉亚。告诉我真相吧——我们绝不会丢下任何人，等逃出去以后，也要一起给安安找一个安静安稳的家。』"
           }
         },
         {
           "speaker": "anan",
           "sprite": "witch_crying",
           "text": {
-            "en": "You had a place for me, even out there? ...Miria. I wish I'd asked you to stay for one more film.",
-            "zh": "就算到了外面，你们也愿意给我留个位置吗？……米莉亚。我要是只求你留下，再陪我看一场电影就好了。"
+            "en": "You had a place for me... even outside these walls...? Miria... I wish I'd only asked you to stay for one more movie...",
+            "zh": "就算到了外面……你们也愿意给吾辈留个位置吗……？米莉亚……我要是当初只求你留下、再陪吾辈看一场电影就好了……"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "The Warden ended the trial. A guard waited by An-an until she set Miria's phone on the stand, then led her away in silence.",
-            "zh": "典狱长宣布闭庭。看守等安安把米莉亚的手机放回证言台，然后一言不发地带她离开。"
+            "en": "The Warden closed the trial. A silent guard waited until An-an gently set Miria's phone back on the stand, then led her away.",
+            "zh": "典狱长宣布闭庭。看守静静等着安安把米莉亚的手机轻轻放回证言台，随后带她离开了审判庭。"
           }
         }
       ],
@@ -3611,16 +3640,16 @@
       "type": "action_button",
       "actionCue": "unlock",
       "prompt": {
-        "en": "Back in the Recreation Room, Ema fits Miria's small key into the film cabinet.",
-        "zh": "回到娱乐室，艾玛把米莉亚留下的小钥匙插进收纳柜锁孔。"
+        "en": "Back in the quiet Recreation Room, Ema fits Miria's small key into the locked film cabinet.",
+        "zh": "回到空荡荡的娱乐室，艾玛把米莉亚留下的小钥匙插进了收纳柜锁孔。"
       },
       "buttonLabel": {
-        "en": "Unlock the film cabinet",
-        "zh": "打开电影收纳柜"
+        "en": "🔑 Unlock the Film Cabinet",
+        "zh": "🔑 打开电影收纳柜"
       },
       "actionStatus": {
-        "en": "The cabinet opens.",
-        "zh": "柜门打开了。"
+        "en": "The cabinet door clicks open.",
+        "zh": "咔哒一声，柜门打开了。"
       },
       "nextScene": "epilogue_escape_plan"
     },
@@ -3636,30 +3665,30 @@
         {
           "speaker": "narrator",
           "text": {
-            "en": "Rows of old film canisters filled the cabinet. Behind them, Ema found a brittle, folded floor plan of the prison.",
-            "zh": "收纳柜里整整齐齐摆着旧胶片盒。艾玛在后面摸到一张发脆的折页，是监牢的平面图。"
+            "en": "Neat rows of old film canisters filled the shelves. Tucked behind them, Ema found a brittle, folded blueprint of the prison.",
+            "zh": "收纳柜里整整齐齐码着一排排旧胶片盒。艾玛在胶片盒后面摸到一张发脆的折纸——是一份古老的监牢设计图纸。"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "Someone had drawn a route toward the lake. Beside an X beyond the wall, they had written, 'To whoever finds this: there's a way out here.'",
-            "zh": "有人在图上画了一条通往湖边的路线，还在围墙外标了个叉，旁边写着：“留给找到这张图的人：这儿有条出路。”"
+            "en": "A former prisoner had sketched an escape route leading toward the lake, marking an X just beyond the outer wall: 'Leaving behind an escape method—there's a way out here.'",
+            "zh": "前人在背面画了一条通往湖边的逃脱路线，在围墙外标了一个叉号，旁边潦草地写着：『在此记下逃脱方法——这儿有条出路。』"
           }
         },
         {
           "speaker": "ema",
           "sprite": "sad",
           "text": {
-            "en": "(Come morning, I'll show Hanna and Nanoka. Tonight I think I'll sit here awhile.)",
-            "zh": "（天亮之后，我就拿给汉娜和奈叶香看。今晚，我想先在这里坐一会儿。）"
+            "en": "(First thing in the morning, I'll show this to Hanna-chan and Nanoka-chan... Tonight, I just want to sit here a little while.)",
+            "zh": "（天亮以后，我就拿去给汉娜和奈叶香看……今晚，我想先在这里坐一会儿。）"
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "en": "She folded the floor plan and sat down, leaving the space beside her empty.",
-            "zh": "她把平面图折好，在沙发上坐下，身旁的位置空着。"
+            "en": "Ema folded the blueprint carefully and sat down on the sofa, leaving the seat beside her empty.",
+            "zh": "艾玛小心翼翼地把图纸折好，在沙发上坐了下来——身旁的位置空着。"
           }
         }
       ],
@@ -3670,76 +3699,76 @@
       "bg": "black",
       "type": "recap_card",
       "title": {
-        "en": "Case closed · Science and fiction",
-        "zh": "结案 · 科学与虚构"
+        "en": "Case Closed · Real Physics vs. Creative License",
+        "zh": "结案复盘 · 真实物理与虚构设定"
       },
       "intro": {
-        "en": "Three ideas from CCST9077 help explain the evidence in this case.",
-        "zh": "CCST9077 课上的三个概念，有助于理解本案的证据。"
+        "en": "Three core ideas from CCST9077 drive the deductions in this case—here is how the real quantum physics separates from our story's fictional devices:",
+        "zh": "本案的三步核心推理分别对应 CCST9077 课程中的三个量子信息概念。下方清晰区分了真实物理原理与故事中的戏剧化设定："
       },
       "realScience": [
         {
           "concept": {
-            "en": "BB84 · Compare a sample of the sifted key",
-            "zh": "BB84 · 比对筛选后的密钥样本"
+            "en": "BB84 · Sifting Matching Bases & Sampling Errors",
+            "zh": "BB84 协议 · 筛选同基比特与抽样误码检测"
           },
           "lectureSource": {
             "en": "Lecture 5 · L5_QuantumCrypto.pdf · pp. 48–50",
             "zh": "第 5 讲 · L5_QuantumCrypto.pdf · 第 48–50 页"
           },
           "detail": {
-            "en": "Alice and Bob keep rounds with matching bases and reveal a sample to estimate errors. Intercept-and-resend can disturb the states. Noise can also cause mismatches. The remaining data can be processed into a shared key if the checks pass.",
-            "zh": "收发双方保留基相同的轮次，再公开比较其中一部分比特来估计误码。截获再发送可能扰动量子态，信道噪声也可能导致误码。检查通过后，余下的数据可以处理成共享密钥。"
+            "en": "Alice and Bob keep only the rounds where they chose the same polarization basis (+ or ×) and reveal a random sample to estimate errors. Intercept-and-resend disturbs the photon states, and channel noise can also cause mismatches; if errors exceed the threshold, key establishment aborts.",
+            "zh": "收发双方只保留选用相同偏振基（+ 或 ×）的轮次，并公开抽样比对部分比特以估计误码率。中间截获重发会扰动光子状态，信道噪声同样可能引入误码；一旦误码超标，密钥建立就会中止。"
           }
         },
         {
           "concept": {
-            "en": "No-cloning and quantum money",
-            "zh": "量子不可克隆与量子钞票"
+            "en": "No-Cloning Theorem & Quantum Money",
+            "zh": "量子不可克隆定理与量子钞票"
           },
           "lectureSource": {
             "en": "Lecture 2 · L2_EntersTheQuantum.key.pdf · pp. 45–49, 53",
             "zh": "第 2 讲 · L2_EntersTheQuantum.key.pdf · 第 45–49、53 页"
           },
           "detail": {
-            "en": "A general device cannot make an exact copy of an arbitrary unknown quantum state. Wiesner's quantum money uses secret quantum states to make copying hard. Contact names, text and recordings are classical data and can be copied bit for bit.",
-            "zh": "不存在能精确复制任意未知量子态的通用设备。维斯纳的量子钞票借助保密的量子态增加仿制难度。联系人名字、文字和录音属于经典数据，可以逐比特复制。"
+            "en": "No physical device can make an exact copy of an arbitrary unknown quantum state. Wiesner's quantum money uses secret quantum states to prevent counterfeiting, whereas classical data (contact names, text, voice recordings) can be copied bit for bit.",
+            "zh": "不存在能精确复制任意未知量子态的物理设备。维斯纳提出的“量子钞票”利用未知量子态防伪；而联系人名称、文本和语音录音属于经典数据，可以逐比特无损复制。"
           }
         },
         {
           "concept": {
-            "en": "Schrödinger's cat · Macroscopic coupling",
-            "zh": "薛定谔的猫 · 宏观耦合"
+            "en": "Schrödinger's Cat · Macroscopic Coupling & Decoherence",
+            "zh": "薛定谔的猫 · 宏观耦合与退相干"
           },
           "lectureSource": {
             "en": "Lecture 8 · L8_Popular.pdf · pp. 16–23",
             "zh": "第 8 讲 · L8_Popular.pdf · 第 16–23 页"
           },
           "detail": {
-            "en": "The thought experiment couples an atomic event through a detector and apparatus to a macroscopic system. Environmental interactions suppress locally observable interference. Decoherence alone does not select a unique outcome. As the lecture cautions, an illustration should keep the physical model and its interpretation clear. In the case, opening the cell revealed evidence of earlier events.",
-            "zh": "思想实验用探测器和装置把原子层面的事件与宏观系统耦合起来。与环境的相互作用会抑制局部可观察的干涉，退相干本身并不选定唯一结果。课件提醒，科普示例要讲清物理模型，以及从模型能推出什么。本案中，开门让目击者看到了先前事件留下的痕迹。"
+            "en": "The thought experiment couples a microscopic atomic event through a detector and apparatus to a macroscopic cat. Environmental interactions suppress locally observable interference, and decoherence alone does not select a single outcome—opening the door simply revealed evidence of earlier events.",
+            "zh": "思想实验通过探测器与装置将微观原子衰变与宏观猫耦合起来。与环境的持续相互作用会抑制局部可观察的干涉，而退相干本身并不选定唯一结果——推开门只是让目击者看到了先前事件留下的痕迹。"
           }
         }
       ],
       "creativeLicense": [
         {
           "item": {
-            "en": "The prison's six-row diagnostic",
-            "zh": "监牢的六行诊断"
+            "en": "Miniature 6-Row BB84 Diagnostic Log",
+            "zh": "简化版 6 行 BB84 诊断样本"
           },
           "detail": {
-            "en": "The demo displays a miniature sample. The reference shows 0 of 4 errors; Ema's log shows 1 of 4 (25%). These figures describe just the displayed samples. The fictional terminal holds the classical message locally when its key check fails.",
-            "zh": "游戏展示的是一小组样本。参考样本四位全对；艾玛的样本四位中错一位（25%）。这些数字只描述画面上的样本。游戏设定中，密钥检查失败时，终端把经典消息正文留在本机。"
+            "en": "For playability, the terminal displays a 6-row sample (0/4 same-basis errors in the reference log vs. 1/4 = 25% in Ema's 19:40 log) and holds the classical message text locally when the key check fails.",
+            "zh": "为便于游玩，终端只展示了 6 行微缩样本（正常记录同基 0/4 出错，艾玛 19:40 记录同基 1/4 出错即 25%），并设定密钥检查失败时终端将经典正文留在本机。"
           }
         },
         {
           "item": {
-            "en": "Hardware seals and Warden receipts",
-            "zh": "硬件印记与典狱长的回执"
+            "en": "Reset-Resistant Hardware Seals & Warden Receipts",
+            "zh": "重置后仍可核验的硬件量子印记"
           },
           "detail": {
-            "en": "The registered, reset-resistant seals are a fictional use of the quantum banknote idea. In the case, separate registry checks identify both physical handsets, and the callback demonstrates the stored ringtone.",
-            "zh": "登记在硬件上且重置后仍能校验的印记，是借鉴量子钞票的虚构设定。案中两张登记校验回执确认了两部实机的归属，拨号则验证了保存的铃声。"
+            "en": "The prison handsets' hardware authentication seals are a fictional adaptation of Wiesner's quantum banknotes. Combined with the Warden's registry scan and the live callback, they establish both physical ownership and the stored ringtone.",
+            "zh": "监牢手机内置的硬件量子认证印记是对维斯纳量子钞票构想的科幻化改编，配合典狱长的登记表扫描与当庭拨号，共同坐实了手机归属与预设铃声。"
           }
         }
       ],
@@ -3757,7 +3786,7 @@
     "hall_recording": {
       "asset": "assets/audio/hall-recording.ogg",
       "label": {
-        "en": "Play Hanna's 8 PM recording",
+        "en": "Play Hanna's 20:00 recording",
         "zh": "播放汉娜的 20:00 录音"
       }
     },
