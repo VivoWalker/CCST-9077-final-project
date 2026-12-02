@@ -360,8 +360,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "艾玛发给米莉亚：『20:00 我下去替你。你按门铃就行，我听见就开。』0% 误码，已送达。",
-          "en": "Ema to Miria: 'I'll come down at 20:00. Just ring; I'll hear you and open.' Zero errors. Delivered."
+          "zh": "艾玛发给米莉亚：『20:00 我下去替你。我到了按门铃，你听见就开。』0% 误码，已送达。",
+          "en": "Ema to Miria: 'I'll come down at 20:00. I'll ring when I get there; open up when you hear it.' Zero errors. Delivered."
         }
       },
       "ev_bb84_log": {
@@ -459,8 +459,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "娱乐室贝尔练习台的二号演示卡，从卡匣中失踪。经典策略上限 75%；它不可能让门禁放行。",
-          "en": "Demo card #2 from the recreation-room Bell console, missing from its case. Classical strategies cap at 75%; it cannot pass the gate."
+          "zh": "娱乐室贝尔练习台的二号演示卡，从卡匣中失踪。经典策略理论胜率上限为 75%，多轮检验下极难跨过 >78% 的门禁阈值。",
+          "en": "Demo card #2 from the recreation-room Bell console, missing from its case. Classical strategies have a 75% theoretical win-rate cap, making it overwhelmingly unlikely to clear the gate's >78% threshold over many rounds."
         }
       },
       "ev_console_log": {
@@ -481,8 +481,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "§4 渡舱只数印记，不数心跳；§6 封存室贝尔门禁（经典上限 75%，真印记约 85%，验证失败无开门脉冲）；§7 练习卡。",
-          "en": "§4 the pod counts seals, not heartbeats; §6 the vault's Bell gate (classical cap 75%, genuine seals about 85%, no open pulse on failure); §7 practice cards."
+          "zh": "§4 渡舱只数印记，不数心跳；§6 封存室贝尔门禁（经典理论上限 75%，真印记约 85%，验证失败无开门脉冲）；§7 练习卡。",
+          "en": "§4 the pod counts seals, not heartbeats; §6 the vault's Bell gate (75% classical theoretical cap, ~85% for genuine seals, no open pulse on failure); §7 practice cards."
         }
       },
       "ev_library_log": {
@@ -514,8 +514,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "校准模块归还时间 19:20，归还人黑部奈叶香。",
-          "en": "Calibration module returned at 19:20 by Nanoka Kurobe."
+          "zh": "19:20 校准模块归还，归还人黑部奈叶香。门禁刷卡记录：20:05:02 NANOKA-03 进入杂物间，20:07:15 离开。",
+          "en": "19:20 calibration module returned by Nanoka Kurobe. Storage door log: 20:05:02 NANOKA-03 entered, 20:07:15 exited."
         }
       },
       "ev_census": {
@@ -536,8 +536,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "外壳 S-02：登记人夏目安安，防拆 20:05:50（外壳可更换，不具证明力）。印记 C-04：登记人佐伯米莉亚，秘密基校验通过，正品，非复制。",
-          "en": "Shell S-02: registered to Anan Natsume, tamper at 20:05:50 (a shell is replaceable and proves nothing). Seal C-04: registered to Miria Saeki, secret-basis check passed, genuine, not a copy."
+          "zh": "外壳 S-02：登记人夏目安安，防拆 20:05:50（外壳可更换，不具证明力）。印记 C-04：登记人佐伯米莉亚，多比特秘密基校验通过，高可信度确认为原件而非复制品。",
+          "en": "Shell S-02: registered to Anan Natsume, tamper at 20:05:50 (a shell is replaceable and proves nothing). Seal C-04: registered to Miria Saeki, passed multi-qubit secret-basis verification—high-confidence authentication as the genuine original, not a copy."
         }
       }
     },
@@ -570,8 +570,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "贝尔游戏里，任何局域经典策略（哪怕事先共享随机表）胜率最多 75%；用量子纠缠可以到约 85%。门禁要的是“明显超过 75%”；卡在 75.0% 的，是经典模拟。验证失败，门不会自动打开。",
-          "en": "In the Bell game, any local classical strategy—even with shared randomness—wins at most 75%; quantum entanglement reaches about 85%. The gate requires a margin above 75%. A score stuck at 75.0% is a classical imitation. A failed check never opens the door."
+          "zh": "在 CHSH 贝尔游戏里，任何局域经典策略（哪怕事先共享随机表）的理论胜率上限都是 75%，量子纠缠可达约 85%。有限局数的实测结果仍可能因随机涨落超过 78%（例如 10 局赢 8 局即 80%），只有重复足够多局，经典策略超过 78% 阈值的概率才会迅速趋近于零。门禁验证失败不会自动开门。",
+          "en": "In the CHSH Bell game, any local classical strategy—even with shared randomness—has a 75% theoretical win-rate bound, whereas quantum entanglement reaches about 85%. Over a small finite number of rounds, random fluctuations can still exceed 78% (for instance, 8 wins in 10 rounds is 80%); only over many repeated rounds does the chance of a classical strategy clearing >78% drop close to zero. A failed check never opens the door."
         }
       },
       "qf_nosignaling": {
@@ -618,8 +618,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "不能完美复制任意未知量子态。经典数据（日志、录音、姓名照片）可以逐比特复制，宏观外壳可以更换，但印记不能克隆——这正是 Wiesner 量子钞票的思路。",
-          "en": "An arbitrary unknown quantum state cannot be copied perfectly. Classical data—logs, recordings, printed names and photos—can be copied bit for bit, and a macroscopic shell can be swapped, but a seal cannot be cloned. This is the idea behind Wiesner's quantum money."
+          "zh": "任意未知量子态无法被完美克隆。经典数据（日志、录音、姓名照片）可逐比特复制，宏观外壳可更换，但基于 Wiesner 量子钞票思路的量子印记在多比特秘密基校验下，伪造品通过概率趋近于零，构成极高可信度的身份防伪验证。",
+          "en": "An arbitrary unknown quantum state cannot be perfectly cloned. Classical data—logs, recordings, printed names and photos—can be copied bit for bit, and a macroscopic shell can be swapped. By contrast, a quantum seal modeled on Wiesner's quantum money uses multi-qubit secret-basis checks where a forgery's pass probability approaches zero, giving high-confidence identity verification."
         }
       }
     }
@@ -842,8 +842,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "『20:00 我下去替你。你按门铃就行，我听见就开。』",
-            "en": "'I'll come down at 20:00. Just ring; I'll hear you and open.'"
+            "zh": "『20:00 我下去替你。我到了按门铃，你听见就开。』",
+            "en": "'I'll come down at 20:00. I'll ring when I get there; open up when you hear it.'"
           },
           "sprite": "neutral"
         },
@@ -2405,8 +2405,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "杂物间里堆着备件和空箱。校准模块放在最上层，归还记录写着 19:20，奈叶香。",
-            "en": "Storage was stacked with spares and empty crates. The calibration module sat on top; the return log read 19:20, Nanoka."
+            "zh": "杂物间堆着备件和空箱。校准模块归还记录写着 19:20，奈叶香；门禁还记着她 20:05:02 刷进、20:07:15 刷出。",
+            "en": "Storage was stacked with spares and empty crates. The return log read 19:20, Nanoka; the door log showed her swiping in at 20:05:02 and out at 20:07:15."
           }
         },
         {
@@ -2560,8 +2560,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "艾玛把草稿预览、BB84 记录和空外壳放上证物台。",
-            "en": "Ema set the draft preview, the BB84 record, and the empty shell on the evidence table."
+            "zh": "艾玛只把米莉亚的空外壳放上证物台，说自己在封存室终端看到草稿，里面提到安安去要过印记。",
+            "en": "Ema set only Miria's empty shell on the table and said she'd found a draft on the vault terminal naming Anan."
           }
         },
         {
@@ -2575,16 +2575,16 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "那条所谓的“私信”是艾玛事后编的。她有终端权限，想改就能改。",
-            "en": "That \"message\"? Ema made it up afterward. She has terminal access—she could edit anything."
+            "zh": "那条所谓的“草稿”肯定是艾玛事后编的。她有终端权限，想改就能改。",
+            "en": "That \"draft\"? Ema must have typed it afterward. She has terminal access—she could edit anything."
           },
           "sprite": "defensive"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "18:50 艾玛就约好 20:00 去换班。整件事根本是艾玛把她引到门口的。",
-            "en": "Ema set up a 20:00 handover at 18:50. She lured Miria straight to the door."
+            "zh": "18:50 艾玛自己约了 20:00 换班，19:40 米莉亚又发消息催她，她明明收到了却故意没来！",
+            "en": "Ema set up the 20:00 handover at 18:50, and Miria messaged her again at 19:40—Ema got it and still didn't show!"
           },
           "sprite": "defensive"
         },
@@ -2599,8 +2599,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "（她怎么知道那封信的内容？）",
-            "en": "(How does she know what was in that message?)"
+            "zh": "（19:40 的会话我还没公开。她怎么知道米莉亚 19:40 发过消息？）",
+            "en": "(I haven't shown the 19:40 session yet. How does she know Miria tried to message me at 19:40?)"
           },
           "sprite": "determined"
         }
@@ -2660,6 +2660,9 @@
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_bb84_log"
               ]
             }
           ]
@@ -2669,8 +2672,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "那条所谓的“私信”是艾玛事后编的——她有终端权限，改得动。",
-            "en": "That so-called \"message\" was fabricated by Ema afterward—she has terminal access, she could edit it."
+            "zh": "那条所谓的“草稿”是艾玛事后编的——她有终端权限，改得动。",
+            "en": "That so-called \"draft\" was fabricated by Ema afterward—she has terminal access, she could edit it."
           },
           "highlights": [
             {
@@ -2699,6 +2702,10 @@
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_draft",
+                "ev_bb84_log"
               ]
             }
           ]
@@ -2738,6 +2745,9 @@
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_draft"
               ]
             }
           ]
@@ -2806,39 +2816,39 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "19:40 那条消息，同基 4 位错了 1 位，误码 25%。密钥校验当场中止，正文一直留在米莉亚的终端里。",
-            "en": "The 19:40 message had one mismatch in four same-basis bits—25% error. The key check aborted, and the text never left Miria's terminal."
+            "zh": "19:40 的 BB84 诊断写着：同基 4 位错了 1 位，误码 25%。密钥校验中止，正文一直留在米莉亚的终端里。",
+            "en": "The 19:40 BB84 log shows one mismatch in four same-basis bits—25% error. Key exchange aborted; the text never left Miria's terminal."
           },
           "sprite": "determined"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "我根本没收到过。可你刚才说“艾玛收到了”——你怎么知道 19:40 有条消息？",
-            "en": "I never got it. Yet you just said \"Ema received it\"—how did you even know there was a message at 19:40?"
+            "zh": "我根本没收到过。而且我还没公开 19:40 这条记录——你怎么知道米莉亚 19:40 按过发送？",
+            "en": "I never received it. And I hadn't revealed the 19:40 log yet—how did you know Miria hit send at 19:40?"
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "……她跟我说的。",
-            "en": "...She told me."
+            "zh": "……她隔着门跟我说的。",
+            "en": "...She said it through the door."
           },
           "sprite": "nervous"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "19:39:50，你还在按门铃。她 19:40:12 才开始写。",
-            "en": "At 19:39:50 you were still ringing the bell. She didn't start writing until 19:40:12."
+            "zh": "门铃记着 19:35:40 和 19:39:50，第二次响了 70 秒。你不是送完饭就走，19:40 你还堵在门外。",
+            "en": "The doorbell logged 19:35:40 and 19:39:50—the second ran seventy seconds. You didn't just drop off dinner; you were still outside at 19:40."
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "我走的时候她还好好的！",
+            "zh": "可我走的时候她还好好的！",
             "en": "She was fine when I left!"
           },
           "sprite": "panic"
@@ -2846,16 +2856,16 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "25% 说明不了有人窃听。它只说明，她的话没能送到。",
-            "en": "Twenty-five percent doesn't prove anyone listened in. It only means her words never arrived."
+            "zh": "25% 误码证明不了有人窃听。它证明的是我没收到——她的话根本没能送到。",
+            "en": "Twenty-five percent doesn't prove eavesdropping. It proves I never got it—her words never arrived."
           },
           "sprite": "sad"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "记下来：19:35 到 19:41，夏目安安在门外。动机，印记。",
-            "en": "For the record: 19:35 to 19:41, Anan Natsume was at the door. Motive: the seal."
+            "zh": "记下来：19:35 到 19:41，夏目安安在封存室门外。草稿所指动机，印记。",
+            "en": "For the record: 19:35 to 19:41, Anan Natsume was outside the vault. Motive cited in the draft: the seal."
           },
           "sprite": "amused"
         },
@@ -2908,16 +2918,16 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "75% 不也是赢吗？门开了，不然我怎么进去的——",
-            "en": "75% is still a win! The door opened—how else did I get in—"
+            "zh": "75% 不也是赢吗？门开了，不然我——不然人怎么进去的？",
+            "en": "75% is still a win! The door opened—how else did I—how else could anyone get in?"
           },
           "sprite": "panic"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（她刚才说的是，“我怎么进去的”。）",
-            "en": "(She just said \"how else did I get in.\")"
+            "zh": "（她刚才差点说成“不然我怎么进去的”。）",
+            "en": "(She almost said \"how else did I get in.\")"
           },
           "sprite": "shocked"
         }
@@ -3029,11 +3039,14 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（门禁记录写的是 75.0%，DENIED。）",
-                    "en": "(The log says 75.0%, DENIED.)"
+                    "zh": "（不对……要推翻“门开了”，得直接出示 20:02 的门禁日志。）",
+                    "en": "(No... to disprove \"the door opened,\" I need the 20:02 gate log directly.)"
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_bell_log"
               ]
             }
           ]
@@ -3068,11 +3081,14 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（纠缠不能传指令——得拿量子档案。）",
-                    "en": "(Entanglement can't carry a command—I need the quantum file.)"
+                    "zh": "（不对……要反驳“纠缠远程开门”，得拿出无信号原理的量子档案。）",
+                    "en": "(No... to refute remote opening via entanglement, I need the no-signaling quantum file.)"
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "qf_nosignaling"
               ]
             }
           ]
@@ -3107,11 +3123,14 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（图书室日志：她 19:50–20:04 和我在一起。）",
-                    "en": "(Library log: she was with me from 19:50 to 20:04.)"
+                    "zh": "（不对……要证明奈叶香 20:02 不在 B1F，得拿图书室日志：她 19:50–20:04 和我在一起。）",
+                    "en": "(No... to prove Nanoka wasn't in B1F at 20:02, I need the library log: she was with me from 19:50 to 20:04.)"
                   },
                   "sprite": "determined"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_library_log"
               ]
             }
           ]
@@ -3180,32 +3199,32 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "门根本没开。75.0% 卡死在经典上限，DENIED，没有开门脉冲。",
-            "en": "The door never opened. 75.0% hits the classical ceiling. Denied. No open pulse."
+            "zh": "门根本没开。门禁日志写着令牌 PRACTICE-CARD-02、DENIED，没有开门脉冲。",
+            "en": "The door never opened. The gate log explicitly shows token PRACTICE-CARD-02, DENIED, with no open pulse."
           },
           "sprite": "determined"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "20:04:12，是米莉亚自己从里面拉开的门。她听见外面说“是我”，以为是迟到的我。",
-            "en": "At 20:04:12, Miria pulled it open from the inside. She heard \"it's me\" and thought I'd finally made it."
+            "zh": "练习卡走的是经典局域策略，CHSH 理论胜率上限是 75%，多轮检验下极难越过 >78% 门槛，这次也停在 75.0% 被拒了——20:04:12，是米莉亚自己从里面开的门。",
+            "en": "A practice card runs classical strategies—its CHSH theoretical cap is 75%, so over many rounds it rarely clears >78%, and here it stopped at 75.0% and failed. At 20:04:12, Miria opened the door from inside."
           },
           "sprite": "sad"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "按记录，真印记的胜率都在 84% 到 86% 之间。75.0%，只可能是练习卡。",
-            "en": "For the record, genuine seals score 84 to 86%. 75.0% can only be a practice card."
+            "zh": "按日志，20:02 刷的是二号练习卡，验证失败，门禁从未放行。真印记靠量子纠缠才能到约 85%。",
+            "en": "Per the log, practice card #2 was swiped at 20:02, failed verification, and never opened the gate. Entangled genuine seals reach ~85%."
           },
           "sprite": "amused"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "……她到最后一刻都在等你。",
-            "en": "...She waited for you right up to the end."
+            "zh": "……她听见门铃，到最后一刻都在等你。",
+            "en": "...She heard the chime and waited for you right up to the end."
           },
           "sprite": "cold"
         },
@@ -3270,8 +3289,8 @@
         "en": "Round 3 · The Shut Cat Box: Timeline and Coupling"
       },
       "prompt": {
-        "zh": "把六个事件按发生顺序排好，再读猫的耦合链，回答门关着能证明什么。",
-        "en": "Put the six events in order, read the cat's coupling chain, and answer what a shut door proves."
+        "zh": "先按舱内日志把六个事件排好，确定震动与关门时间；再读猫的耦合链，回答 20:07 门关着能说明什么。",
+        "en": "Order the six logged events first to establish the impact and lock times, then read the cat's coupling chain and answer what the shut door at 20:07 shows."
       },
       "events": [
         {
@@ -3403,46 +3422,46 @@
       },
       "question": {
         "prompt": {
-          "zh": "20:07 时门是关着的，这能证明什么？",
-          "en": "The door was shut at 20:07. What does that prove?"
+          "zh": "日志已确定震动在 20:05:07、门在 20:06:40 自动上锁。那么 20:07 门关着、20:08:30 才打开，能说明什么？",
+          "en": "The log already fixes the impact at 20:05:07 and the auto-lock at 20:06:40. So what does it show that the door stayed shut at 20:07 until 20:08:30?"
         },
         "choices": [
           {
             "id": "t_nothing",
             "label": {
-              "zh": "证明 20:05 之前什么都没发生。",
-              "en": "It proves nothing happened before 20:05."
+              "zh": "说明 20:05 之前室内什么都没发生。",
+              "en": "It shows nothing happened inside before 20:05."
             },
             "isCorrect": false,
             "feedback": {
-              "zh": "门关着不等于时间暂停。",
-              "en": "A shut door doesn't pause time."
+              "zh": "门关着不等于时间暂停，日志已经记下了 20:05:07 的震动。",
+              "en": "A shut door doesn't pause time; the log already recorded the 20:05:07 impact."
             }
           },
           {
             "id": "t_auto",
             "label": {
-              "zh": "只能证明门在 20:06:40 自动关上了，不能证明室内的状态。",
-              "en": "It only proves the door closed itself at 20:06:40; it says nothing about the state inside."
+              "zh": "只说明 20:07 外面看不见里面；开门查看不会改变此前已留下的震动记录。",
+              "en": "Only that no one outside could see in at 20:07; opening the door later cannot change the vibration record already left behind."
             },
             "isCorrect": true
           },
           {
             "id": "t_after",
             "label": {
-              "zh": "证明米莉亚是在门关上之后才受伤的。",
-              "en": "It proves Miria was injured after the door closed."
+              "zh": "说明米莉亚是在 20:08:30 开门那一刻才倒下的。",
+              "en": "It shows Miria didn't fall until the door opened at 20:08:30."
             },
             "isCorrect": false,
             "feedback": {
-              "zh": "伤害记录在 20:05:07，早于门关上。",
-              "en": "The injury is recorded at 20:05:07, before the door closed."
+              "zh": "震动发生在 20:05:07，早于关门和开门；看一眼不会杀死猫。",
+              "en": "The impact happened at 20:05:07, before the door locked or opened; looking doesn't kill the cat."
             }
           }
         ],
         "explanation": {
-          "zh": "门关着只说明门关着。震动记录是环境留下的客观痕迹，不因谁看不看而改变。",
-          "en": "A shut door only means the door was shut. The vibration record is an environmental trace; it does not change because someone looks."
+          "zh": "关门时间由日志确定（20:06:40），猫箱与退相干说明的是：宏观环境早就记下了 20:05:07 的撞击，20:08:30 开门只是让目击者看见已经发生的事。",
+          "en": "The lock time comes from the log (20:06:40), while the cat box and decoherence explain why: the macroscopic environment already recorded the 20:05:07 impact, and opening the door at 20:08:30 merely revealed what had already happened."
         }
       },
       "unlockQuantumFiles": [
@@ -3503,6 +3522,9 @@
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_chamber_log"
               ]
             }
           ]
@@ -3542,6 +3564,9 @@
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_chamber_log"
               ]
             }
           ]
@@ -3581,6 +3606,9 @@
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "qf_decoherence"
               ]
             }
           ]
@@ -3681,8 +3709,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "奈叶香 20:06:30 才到杂物间。她比你晚。",
-            "en": "Nanoka didn't get to storage until 20:06:30. She was later than you."
+            "zh": "19:50 到 20:04 奈叶香一直和我在图书室，20:05 到 20:07 她在杂物间。20:02 刷练习卡、20:02:40 按门铃的人不可能是她。",
+            "en": "Nanoka was in the library with me from 19:50 to 20:04, and in storage from 20:05 to 20:07. She couldn't have swiped the card at 20:02 or rung at 20:02:40."
           },
           "sprite": "determined"
         }
@@ -3827,6 +3855,10 @@
                   },
                   "sprite": "worried"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_bell_log",
+                "ev_console_log"
               ]
             }
           ]
@@ -3861,11 +3893,15 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（门禁退卡槽里就是练习卡 #2。）",
-                    "en": "(Practice card #2 is in the gate's rejection slot.)"
+                    "zh": "（娱乐室卡匣里二号练习卡不见了，20:02:10 的门禁日志里刷的就是它。）",
+                    "en": "(Practice card #2 is missing from the console case, and the 20:02:10 gate log shows it was swiped at the vault.)"
                   },
                   "sprite": "determined"
                 }
+              ],
+              "acceptedItemIds": [
+                "ev_practice_card",
+                "ev_bell_log"
               ]
             }
           ]
@@ -4112,8 +4148,8 @@
             "en": "Seal C-04"
           },
           "detail": {
-            "zh": "登记人：佐伯米莉亚；秘密基校验通过，正品，非复制。",
-            "en": "Registered to Miria Saeki; secret-basis check passed, genuine, not a copy."
+            "zh": "登记人：佐伯米莉亚；多比特秘密基校验通过，高可信度确认为原件而非复制品。",
+            "en": "Registered to Miria Saeki; passed multi-qubit secret-basis verification—high-confidence authentication as the original, not a copy."
           }
         },
         {
@@ -4128,8 +4164,8 @@
         }
       ],
       "resultText": {
-        "zh": "外壳可以换，日志可以复制；只有印记不能克隆。C-04 是米莉亚的原件。",
-        "en": "A shell can be swapped and a log can be copied; only the seal cannot be cloned. C-04 is Miria's original."
+        "zh": "外壳可以换，日志可以复制；而未知量子态无法完美克隆，C-04 通过多比特秘密基校验，高可信度确认就是米莉亚的原件。",
+        "en": "A shell can be swapped and a log can be copied, but an unknown quantum state cannot be perfectly cloned—C-04's multi-qubit secret-basis check gives high-confidence proof it is Miria's original."
       },
       "unlockEvidence": [
         "ev_receipt"
@@ -4147,42 +4183,42 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "壳确实是你的。可外壳就是个普通物件，谁都能撬开、换芯、再合上。",
-            "en": "Sure, the shell is yours. But a shell is just hardware—anyone can pry it open, swap the core, and snap it shut."
-          },
-          "sprite": "determined"
-        },
-        {
-          "speaker": "ema",
-          "text": {
-            "zh": "印记不能克隆。C-04 是米莉亚的原件，秘密基校验只有真品能过。",
-            "en": "A seal can't be cloned. C-04 is Miria's original—the secret-basis check only passes the real thing."
+            "zh": "外壳只是宏观物件，谁都能撬开换芯。可印记遵循不可克隆定理，C-04 通过多比特秘密基校验——高可信度身份验证指向它是米莉亚的原件。",
+            "en": "A shell is just hardware—anyone can pry it open and swap cores. Seals obey no-cloning: C-04's multi-qubit secret-basis check gives high-confidence proof it's Miria's original."
           },
           "sprite": "determined"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "两枚外壳，前后相隔十九秒被撬开。20:05:31，20:05:50。",
-            "en": "Two shells, pried open nineteen seconds apart. 20:05:31. 20:05:50."
+            "zh": "20:02:10 刷的是你刚用过的练习卡，20:02:40 按门铃时艾玛与奈叶香都在图书室。20:05:31 与 20:05:50，两枚外壳相隔十九秒被撬开。",
+            "en": "Your practice card hit the gate at 20:02:10; during the 20:02:40 chime, Ema and Nanoka were logged in the library. At 20:05:31 and 20:05:50, both shells were pried open nineteen seconds apart."
           },
           "sprite": "smug"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "那十九秒里，封存室只有你和她。",
-            "en": "For those nineteen seconds, only you and Miria were in that vault."
+            "zh": "20:04:12 门打开时，站在门外走进封存室的人只有你。两枚外壳是在封存室里被你亲手换掉的。",
+            "en": "When that door opened at 20:04:12, you were the only one outside to walk in. You swapped both shells inside the vault yourself."
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "……",
-            "en": "..."
+            "zh": "……是她自己开的门。我进去，只是想再求她一次……",
+            "en": "...She opened it herself. I only went inside to ask her one more time..."
           },
           "sprite": "panic"
+        },
+        {
+          "speaker": "anan",
+          "text": {
+            "zh": "她不肯给，还抓住我的手腕不放……我慌了。",
+            "en": "She wouldn't let go of my wrist... I panicked."
+          },
+          "sprite": "crying"
         },
         {
           "speaker": "anan",
@@ -4283,8 +4319,8 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "我没想杀她。她抓住我的手，我就……",
-            "en": "I didn't mean to kill her. She grabbed my wrist, and I..."
+            "zh": "我真的没想杀她……模块砸下去的时候，我吓傻了。",
+            "en": "I really didn't mean to kill her... When the module hit, I just froze."
           },
           "sprite": "crying"
         },
@@ -4537,8 +4573,8 @@
             "en": "Lecture 4 · L4_WinningGames.key.pdf · pp. 44–50, 56"
           },
           "detail": {
-            "zh": "任何局域经典策略在 CHSH 游戏里最多赢 75%；量子纠缠可以到约 85%。门禁要的是明显超过 75% 的胜率；验证失败，门不会自动打开。",
-            "en": "Any local classical strategy wins at most 75% of the CHSH game; quantum entanglement reaches about 85%. The gate requires a clear margin above 75%, and a failed check never opens the door by itself."
+            "zh": "任何局域经典策略在 CHSH 游戏里的理论胜率上限都是 75%，量子纠缠可达约 85%。有限轮次的实测胜率仍可能因随机涨落高于 78%（如 10 局赢 8 局得 80%），只有进行足够多轮测试，经典策略超过阈值的概率才会趋近于零。案中门禁靠日志里的令牌编号与拒绝记录确认刷卡身份和门况，而 75% 理论上限解释了经典练习卡在多轮检验下极难通过 >78% 门槛的原因。",
+            "en": "Any local classical strategy in the CHSH game has a 75% theoretical win-rate bound, while quantum entanglement reaches about 85%. In a small finite number of rounds, statistical fluctuations can still push the measured score above 78% (e.g., 8 out of 10 rounds is 80%); only across many repeated rounds does the probability of clearing the threshold approach zero. In the case, the gate log's token ID and denial record establish which card was swiped and that the door stayed shut, while the 75% bound explains why a classical practice card is overwhelmingly unlikely to clear >78% over many rounds."
           }
         },
         {
@@ -4579,8 +4615,8 @@
             "en": "Lecture 2 · L2_EntersTheQuantum.key.pdf · pp. 45–51, 53"
           },
           "detail": {
-            "zh": "不能完美复制任意未知量子态。经典数据（日志、录音、姓名照片）可以逐比特复制，宏观外壳可以更换，但印记不能克隆——这正是 Wiesner 量子钞票的思路。",
-            "en": "An arbitrary unknown quantum state cannot be copied perfectly. Classical data—logs, recordings, printed names and photos—can be copied bit for bit, and a macroscopic shell can be swapped, but a seal cannot be cloned. This is the idea behind Wiesner's quantum money."
+            "zh": "不能完美复制任意未知量子态。经典数据可逐比特复制，宏观外壳可更换；而基于 Wiesner 量子钞票思路的量子印记在足够多位数的秘密基校验下，伪造品误通过概率趋近于零，提供极高可信度的身份防伪验证。",
+            "en": "An arbitrary unknown quantum state cannot be copied perfectly. Classical data can be copied bit for bit and macroscopic shells can be swapped, whereas a quantum seal inspired by Wiesner's quantum money undergoes multi-qubit secret-basis checks where a forgery's pass probability approaches zero—providing high-confidence authentication."
           }
         }
       ],
@@ -4611,8 +4647,8 @@
             "en": "The single-session 75.0% Bell gate"
           },
           "detail": {
-            "zh": "真实贝尔检验需要多轮统计与误差棒，课件也强调“play the game many times”。门禁只打一场、还给出精确到 75.0% 的分数，是戏剧简化。",
-            "en": "A real Bell test needs many rounds and error bars; the lecture itself says 'play the game many times'. A gate that plays one session and reports a precise 75.0% is a dramatic simplification."
+            "zh": "真实贝尔检验需要足够多轮的重复统计与误差棒，课件也强调“play the game many times”；有限局数下经典策略仍可能靠随机涨落偶然超过 78%。门禁一次验证就直接报出精确的 75.0%，是为了推理节奏而做的戏剧简化。",
+            "en": "A real Bell test requires many repeated rounds and error bars—as the lecture stresses, \"play the game many times\"; over a small finite sample, a classical strategy can still exceed 78% by chance. Reporting a single clean 75.0% readout in one session is a dramatic simplification for pacing."
           }
         },
         {
