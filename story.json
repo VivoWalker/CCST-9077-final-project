@@ -3189,9 +3189,9 @@
           "sprite": "worried"
         }
       ],
-      "nextScene": "trial_r2_resolved"
+      "nextScene": "trial_r2_chsh_setup"
     },
-    "trial_r2_resolved": {
+    "trial_r2_chsh_setup": {
       "act": "trial",
       "bg": "courtroom",
       "type": "dialogue",
@@ -3205,18 +3205,106 @@
           "sprite": "determined"
         },
         {
+          "speaker": "anan",
+          "text": {
+            "zh": "75% 只是理论平均吧？拿经典练习卡打 10 局，运气好也能赢 8 局——80%，比 78% 门槛还高！同是 80%，凭什么就能分出真假？",
+            "en": "75% is only a theoretical average! Even a classical practice card can win 8 out of 10 by luck—80%, above the 78% threshold! If both hit 80%, how could anyone tell them apart?"
+          },
+          "sprite": "defensive"
+        },
+        {
+          "speaker": "warden",
+          "text": {
+            "zh": "问得好。我调出两份同为 80% 胜率的测试记录：记录 A，10 局赢 8 局；记录 B，1000 局赢 800 局。",
+            "en": "Good question. I've pulled up two 80% test records: Record A, 8 wins in 10 rounds; Record B, 800 wins in 1,000 rounds."
+          },
+          "sprite": "amused"
+        }
+      ],
+      "next": "trial_r2_chsh_choice"
+    },
+    "trial_r2_chsh_choice": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "choice",
+      "prompt": {
+        "zh": "两份记录的实测胜率都是 80%（高于 75% 经典上限）。哪一份更有力地支持“测试对象超出了经典策略上限”？",
+        "en": "Both records show an 80% measured win rate (above the 75% classical bound). Which one more strongly supports exceeding the classical bound?"
+      },
+      "choices": [
+        {
+          "id": "r2_chsh_equal",
+          "label": {
+            "zh": "记录 A（8/10）和记录 B（800/1000）一样有力，因为两者的实测胜率都是 80%。",
+            "en": "Record A (8/10) and Record B (800/1000) are equally strong—both measured 80%."
+          },
+          "isCorrect": false,
+          "feedbackDialogue": [
+            {
+              "speaker": "ema",
+              "text": {
+                "zh": "只看百分比会漏掉局数。就算用 75% 的经典策略，打 10 局也有超过一半概率（约 52.6%）靠运气赢到 8 局以上。",
+                "en": "Percentages alone hide sample size. Even a 75% classical strategy wins at least 8 out of 10 by luck more than half the time (~52.6%)."
+              },
+              "sprite": "worried"
+            }
+          ]
+        },
+        {
+          "id": "r2_chsh_b",
+          "label": {
+            "zh": "记录 B（800/1000）更有力——只有重复足够多局，经典策略靠随机涨落超过 75% 的概率才会趋近于零。",
+            "en": "Record B (800/1000) is far stronger—only over many rounds does a classical strategy's chance of beating 75% by random fluctuation drop near zero."
+          },
+          "isCorrect": true,
+          "nextScene": "trial_r2_resolved"
+        },
+        {
+          "id": "r2_chsh_neither",
+          "label": {
+            "zh": "两份都不行，只有实测正好等于 85% 才能支持超出经典上限。",
+            "en": "Neither works—only an exact 85% score supports exceeding the classical bound."
+          },
+          "isCorrect": false,
+          "feedbackDialogue": [
+            {
+              "speaker": "warden",
+              "text": {
+                "zh": "约 85% 是理想量子纠缠的理论上限，真实设备总有噪声与涨落。只要在足够多局里稳定高于 75%，就足以排除局域经典策略。",
+                "en": "~85% is the ideal quantum bound; real hardware always has noise and spread. Any statistically reliable margin above 75% over many rounds rules out local classical strategies."
+              },
+              "sprite": "smug"
+            }
+          ]
+        }
+      ]
+    },
+    "trial_r2_resolved": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
           "speaker": "ema",
           "text": {
-            "zh": "练习卡走的是经典局域策略，CHSH 理论胜率上限是 75%，多轮检验下极难越过 >78% 门槛，这次也停在 75.0% 被拒了——20:04:12，是米莉亚自己从里面开的门。",
-            "en": "A practice card runs classical strategies—its CHSH theoretical cap is 75%, so over many rounds it rarely clears >78%, and here it stopped at 75.0% and failed. At 20:04:12, Miria opened the door from inside."
+            "zh": "10 局赢 8 局，75% 的经典策略光靠运气就有超过一半机会撞上；可 1000 局赢 800 局，靠运气发生的概率不到九千分之一（约 0.01%）。",
+            "en": "Winning 8 of 10 happens over half the time by luck for a 75% classical strategy—but 800 of 1,000 happens less than 1 in 9,000 times (~0.01%)."
+          },
+          "sprite": "determined"
+        },
+        {
+          "speaker": "ema",
+          "text": {
+            "zh": "门禁不会只测 10 局。练习卡在多轮检验后停在 75.0% 被拒——20:04:12，是米莉亚自己从里面开的门。",
+            "en": "The gate doesn't stop at ten rounds. Over many rounds, the practice card settled at 75.0% and was denied—at 20:04:12, Miria opened the door from inside."
           },
           "sprite": "sad"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "按日志，20:02 刷的是二号练习卡，验证失败，门禁从未放行。真印记靠量子纠缠才能到约 85%。",
-            "en": "Per the log, practice card #2 was swiped at 20:02, failed verification, and never opened the gate. Entangled genuine seals reach ~85%."
+            "zh": "按日志，20:02 刷的是二号练习卡，验证失败，门禁从未放行。真印记靠量子纠缠才能在多轮检验里稳定接近 85%。",
+            "en": "Per the log, practice card #2 was swiped at 20:02, failed verification, and never opened the gate. Entangled genuine seals hold near ~85% over many rounds."
           },
           "sprite": "amused"
         },
@@ -4173,7 +4261,87 @@
       "unlockQuantumFiles": [
         "qf_nocloning"
       ],
-      "nextScene": "trial_r4_resolved"
+      "nextScene": "trial_r4_verify_setup"
+    },
+    "trial_r4_verify_setup": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "anan",
+          "text": {
+            "zh": "就算不能完美克隆，瞎猜偏振基也有机会蒙对吧？要是只验 1 个量子比特，蒙混过去的概率也有 75%——凭什么说这枚就是米莉亚的原件？",
+            "en": "Even without perfect cloning, guessing the basis can still get lucky! On a single qubit, a fake still slips past 75% of the time—how does that prove it's Miria's original?"
+          },
+          "sprite": "panic"
+        },
+        {
+          "speaker": "warden",
+          "text": {
+            "zh": "单比特确实有 3/4 的蒙混概率。但站里印记用的是 100 个独立量子比特的秘密基校验。",
+            "en": "For one qubit, blind guessing does pass 3/4 of the time. Station seals, however, run secret-basis checks across 100 independent qubits."
+          },
+          "sprite": "amused"
+        }
+      ],
+      "next": "trial_r4_verify_choice"
+    },
+    "trial_r4_verify_choice": {
+      "act": "trial",
+      "bg": "courtroom",
+      "type": "choice",
+      "prompt": {
+        "zh": "伪造者不知秘密基，采用盲猜偏振基（测量重发）时，单个量子比特的通过率是 3/4（75%）。若印记包含 100 个独立量子比特且必须全部通过，伪造品过关的概率会怎样？",
+        "en": "With a blind basis-guess (measure-and-resend), a forger passes 1 qubit with probability 3/4 (75%). If a seal uses 100 independent qubits and all must pass, what happens to the forgery's pass chance?"
+      },
+      "choices": [
+        {
+          "id": "r4_qmoney_same",
+          "label": {
+            "zh": "仍然是 75%，因为每个量子比特的通过率都是 3/4。",
+            "en": "Still 75%, since every qubit has a 3/4 pass probability."
+          },
+          "isCorrect": false,
+          "feedbackDialogue": [
+            {
+              "speaker": "ema",
+              "text": {
+                "zh": "不对。100 个比特必须全部通过，只要错一个就会被拦下，所以各比特的通过概率要连乘，不是取平均。",
+                "en": "No. All 100 qubits have to pass—a single mismatch flags a forgery—so the probabilities multiply instead of averaging."
+              },
+              "sprite": "determined"
+            }
+          ]
+        },
+        {
+          "id": "r4_qmoney_exp",
+          "label": {
+            "zh": "按 (3/4)^100 指数衰减到约三万亿分之一——虽不是绝对的零，但足以构成极高可信度的防伪验证。",
+            "en": "It drops exponentially as (3/4)^100—roughly 1 in 3 trillion. Not literally zero, but high-confidence authentication."
+          },
+          "isCorrect": true,
+          "nextScene": "trial_r4_resolved"
+        },
+        {
+          "id": "r4_qmoney_zero",
+          "label": {
+            "zh": "严格等于 0%，因为不可克隆定理保证任何伪造尝试都会 100% 当场失败。",
+            "en": "Strictly 0%, because no-cloning guarantees every forgery attempt fails 100% of the time."
+          },
+          "isCorrect": false,
+          "feedbackDialogue": [
+            {
+              "speaker": "warden",
+              "text": {
+                "zh": "不可克隆禁止的是“完美复制未知量子态”，不是把瞎猜概率归零。单比特仍有 3/4 蒙混机会，防伪靠的是多比特把伪造通过率指数压低到趋近于零。",
+                "en": "No-cloning forbids perfectly copying an unknown state—it doesn't make blind guessing literally 0%. Each qubit still has a 3/4 chance; security comes from scaling the odds down exponentially with many qubits."
+              },
+              "sprite": "smug"
+            }
+          ]
+        }
+      ]
     },
     "trial_r4_resolved": {
       "act": "trial",
@@ -4643,12 +4811,12 @@
         },
         {
           "item": {
-            "zh": "单场 75.0% 的贝尔门禁",
-            "en": "The single-session 75.0% Bell gate"
+            "zh": "简化读数为 75.0% 的贝尔门禁",
+            "en": "The simplified 75.0% Bell-gate readout"
           },
           "detail": {
-            "zh": "真实贝尔检验需要足够多轮的重复统计与误差棒，课件也强调“play the game many times”；有限局数下经典策略仍可能靠随机涨落偶然超过 78%。门禁一次验证就直接报出精确的 75.0%，是为了推理节奏而做的戏剧简化。",
-            "en": "A real Bell test requires many repeated rounds and error bars—as the lecture stresses, \"play the game many times\"; over a small finite sample, a classical strategy can still exceed 78% by chance. Reporting a single clean 75.0% readout in one session is a dramatic simplification for pacing."
+            "zh": "真实贝尔检验需要大量重复轮次与误差棒，课件也强调“play the game many times”；有限局数下经典策略仍可能靠随机涨落偶然超过 78%。案中门禁界面把多轮统计压缩成一个不带误差棒的 75.0% 读数，是为了推理节奏而做的戏剧简化。",
+            "en": "A real Bell test requires many repeated rounds and error bars—as the lecture stresses, \"play the game many times\"; over a small finite sample, a classical strategy can still exceed 78% by chance. Compressing a multi-round test into a single clean 75.0% readout without error bars is a dramatic simplification for pacing."
           }
         },
         {
