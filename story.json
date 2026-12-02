@@ -18,8 +18,8 @@
     "estimatedMinutes": 17,
     "startScene": "pro_01",
     "credits": {
-      "en": "Original case and script written for the CCST9077 final project. Character art and backgrounds are from Magical Girl Witch Trials (Acacia / Re,AER), used with permission for this course demo; the original game and its artwork belong to their respective rights holders.",
-      "zh": "原创案件与剧本为 CCST9077 期末项目所作。角色立绘与背景来自《魔法少女的魔女审判》（Acacia / Re,AER），经许可用于本课程演示；原游戏及其美术版权归原作者所有。"
+      "en": "Original case and script written for the CCST9077 final project. Character art and backgrounds are from Magical Girl Witch Trials (Acacia / Re,AER), used for demo only; the original game and its artwork belong to their respective rights holders.",
+      "zh": "原创案件与剧本为 CCST9077 期末项目所作。角色立绘与背景来自《魔法少女的魔女审判》（Acacia / Re,AER），仅用于课程演示；原游戏及其美术版权归原作者所有。"
     }
   },
   "backgrounds": {
@@ -602,8 +602,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "猫箱把微观事件通过探测器、毒剂与猫耦合起来。宏观物体不断与空气、热辐射相互作用，干涉很快被抑制；退相干不选定唯一结果，开门只是让目击者看见已经发生的事。看不会杀死猫。",
-          "en": "The cat box couples a microscopic event through a detector and poison to a cat. Macroscopic objects constantly interact with air and thermal radiation, suppressing interference; decoherence does not select an outcome, and opening the box only shows what already happened. Looking does not kill the cat."
+          "zh": "猫箱把微观事件通过探测器、毒剂与猫耦合起来。宏观物体不断与空气、热辐射相互作用，干涉很快被抑制；但退相干本身并不选定唯一结果。在本案中，20:05:07 的撞击在开门前已被舱内传感器记下，开门只是让目击者看见已留下的记录。",
+          "en": "The cat box couples a microscopic event through a detector and poison to a cat. Macroscopic objects constantly interact with air and thermal radiation, suppressing interference; however, decoherence by itself does not select a single outcome. In this case, the 20:05:07 impact was already recorded by the vault's sensors before the door opened—opening it only showed witnesses the record already left behind."
         }
       },
       "qf_nocloning": {
@@ -1052,8 +1052,8 @@
       "type": "investigation_hub",
       "autoProceedOnComplete": true,
       "prompt": {
-        "zh": "20:09–20:15。封存室、走廊、图书室、会客厅必须查；娱乐室与杂物间可选。",
-        "en": "20:09–20:15. Search the vault, the corridor, the library, and the lounge. The recreation room and storage are optional."
+        "zh": "20:09–20:15。封存室、走廊、图书室、会客厅必须查。",
+        "en": "20:09–20:15. Search the vault, the corridor, the library, and the lounge."
       },
       "mapLayout": {
         "floors": [
@@ -1845,8 +1845,8 @@
         "en": "Tap the 19:40 session five times to open the BB84 diagnostic sample."
       },
       "buttonLabel": {
-        "zh": "💻 点击会话",
-        "en": "💻 Tap the session"
+        "zh": "点击会话",
+        "en": "Tap the session"
       },
       "nextScene": "inv_bb84"
     },
@@ -1860,17 +1860,13 @@
         "en": "Sifting the 18:50 and 19:40 Sessions"
       },
       "prompt": {
-        "zh": "先看左边的正常记录，再勾出右边 19:40 记录里收发双方选到同一偏振基（+ 或 ×）的所有行。",
-        "en": "Read the normal log on the left, then select every row in the 19:40 log where sender and receiver chose the same basis (+ or ×)."
+        "zh": "先看正常记录，再勾出 19:40 记录里收发双方选到同一偏振基（+ 或 ×）的所有行。",
+        "en": "Read the normal log, then select every row in the 19:40 log where sender and receiver chose the same basis (+ or ×)."
       },
       "normal": {
         "title": {
           "zh": "18:50 · 已送达",
           "en": "18:50 · Delivered"
-        },
-        "status": {
-          "zh": "0% 误码",
-          "en": "0% errors"
         },
         "rows": [
           {
@@ -2655,8 +2651,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要推翻“艾玛收到了”，得拿出 19:40 的 BB84 诊断记录。）",
-                    "en": "(No... to disprove \"Ema received it,\" I need the 19:40 BB84 diagnostic.)"
+                    "zh": "（不对……安安正在质疑封存室终端里的草稿。要推翻“艾玛收到了”，得拿出独立于涉案终端的 19:40 BB84 中继诊断记录。）",
+                    "en": "(No... Anan is disputing the draft on the vault terminal. To disprove \"Ema received it,\" I need the independent 19:40 BB84 relay diagnostic.)"
                   },
                   "sprite": "worried"
                 }
@@ -2665,8 +2661,8 @@
                 "ev_bb84_log"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能证明 19:40 那条消息根本没送到的记录：",
-                "en": "OBJECTION! Present the record proving the 19:40 message was never delivered:"
+                "zh": "安安质疑封存室终端被改过——出示独立于涉案终端、能证明 19:40 会话未送达的中继记录。",
+                "en": "Anan disputes the vault terminal—present the independent relay record proving the 19:40 session was never delivered."
               }
             }
           ]
@@ -2712,8 +2708,8 @@
                 "ev_bb84_log"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能证明那份草稿不是艾玛事后伪造的记录：",
-                "en": "OBJECTION! Present the record proving the draft wasn't fabricated by Ema afterward:"
+                "zh": "出示能证明那份草稿不是艾玛事后伪造的记录。",
+                "en": "Present the record proving the draft wasn't fabricated by Ema afterward."
               }
             }
           ]
@@ -2758,8 +2754,8 @@
                 "ev_draft"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能揭穿安安“19:35 只是送饭”的记录：",
-                "en": "OBJECTION! Present the record contradicting Anan's claim that she only brought dinner at 19:35:"
+                "zh": "出示能揭穿安安“19:35 只是送饭”的记录。",
+                "en": "Present the record contradicting Anan's claim that she only brought dinner at 19:35."
               }
             }
           ]
@@ -2805,8 +2801,8 @@
         }
       ],
       "presentPrompt": {
-        "zh": "反对！出示能直接推翻这句高亮证词的记录：",
-        "en": "OBJECTION! Present the record that directly refutes this highlighted claim:"
+        "zh": "出示能直接推翻这句高亮证词的记录。",
+        "en": "Present the record that directly refutes this highlighted claim."
       },
       "wrongEvidenceDialogue": [
         {
@@ -3010,10 +3006,6 @@
         "zh": "第二轮 · 没有打开的门",
         "en": "Round 2 · The Door That Never Opened"
       },
-      "instruction": {
-        "zh": "点选高亮短语，按【追问】或【反对】。",
-        "en": "Select a highlighted phrase, then Press or Object."
-      },
       "resolutionType": "present_handbook",
       "acceptedItemIds": [
         "ev_bell_log",
@@ -3061,8 +3053,8 @@
                 "ev_bell_log"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能证明 20:02 门禁根本没打开的记录：",
-                "en": "OBJECTION! Present the record proving the gate never opened at 20:02:"
+                "zh": "出示能证明 20:02 门禁根本没打开的记录。",
+                "en": "Present the record proving the gate never opened at 20:02."
               }
             }
           ]
@@ -3107,8 +3099,8 @@
                 "qf_nosignaling"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能反驳“用纠缠链路远程开门”的量子档案：",
-                "en": "OBJECTION! Present the quantum file refuting remote door opening via entanglement:"
+                "zh": "出示能反驳“用纠缠链路远程开门”的量子档案。",
+                "en": "Present the quantum file refuting remote door opening via entanglement."
               }
             }
           ]
@@ -3153,8 +3145,8 @@
                 "ev_library_log"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能证明奈叶香 20:02 不在 B1F 的记录：",
-                "en": "OBJECTION! Present the record proving Nanoka wasn't in B1F at 20:02:"
+                "zh": "出示能证明奈叶香 20:02 不在 B1F 的记录。",
+                "en": "Present the record proving Nanoka wasn't in B1F at 20:02."
               }
             }
           ]
@@ -3200,8 +3192,8 @@
         }
       ],
       "presentPrompt": {
-        "zh": "反对！出示能直接推翻这句高亮证词的证据或量子档案：",
-        "en": "OBJECTION! Present the evidence or quantum file that directly refutes this highlighted claim:"
+        "zh": "出示能直接推翻这句高亮证词的证据或量子档案。",
+        "en": "Present the evidence or quantum file that directly refutes this highlighted claim."
       },
       "wrongEvidenceDialogue": [
         {
@@ -3401,8 +3393,8 @@
         "en": "Round 3 · The Shut Cat Box: Timeline and Coupling"
       },
       "prompt": {
-        "zh": "先按舱内日志把六个事件排好，确定震动与关门时间；再读猫的耦合链，回答 20:07 门关着能说明什么。",
-        "en": "Order the six logged events first to establish the impact and lock times, then read the cat's coupling chain and answer what the shut door at 20:07 shows."
+        "zh": "按舱内日志把六个事件排好，确定震动与关门时间。",
+        "en": "Order the six logged events to establish the impact and lock times."
       },
       "events": [
         {
@@ -3528,8 +3520,8 @@
           }
         ],
         "explanation": {
-          "zh": "猫箱把微观事件通过探测器、毒剂与猫耦合起来。宏观物体不断与空气、热辐射相互作用，干涉很快被抑制；退相干不选定唯一结果，开门只是让目击者看见已经发生的事。看不会杀死猫。",
-          "en": "The cat box couples a microscopic event through a detector and poison to a cat. Macroscopic objects constantly interact with air and thermal radiation, suppressing interference; decoherence does not select an outcome, and opening the box only shows what already happened. Looking does not kill the cat."
+          "zh": "猫箱把微观事件通过探测器、毒剂与猫耦合起来。宏观物体不断与空气、热辐射相互作用，干涉很快被抑制；但退相干本身并不选定唯一结果。在本案中，20:05:07 的撞击在开门前已被舱内传感器记下，开门只是让目击者看见已留下的记录。",
+          "en": "The cat box couples a microscopic event through a detector and poison to a cat. Macroscopic objects constantly interact with air and thermal radiation, suppressing interference; however, decoherence by itself does not select a single outcome. In this case, the 20:05:07 impact was already recorded by the vault's sensors before the door opened—opening it only showed witnesses the record already left behind."
         }
       },
       "question": {
@@ -3566,14 +3558,14 @@
             },
             "isCorrect": false,
             "feedback": {
-              "zh": "震动发生在 20:05:07，早于关门和开门；看一眼不会杀死猫。",
-              "en": "The impact happened at 20:05:07, before the door locked or opened; looking doesn't kill the cat."
+              "zh": "震动发生在 20:05:07，早于关门和开门；本案的撞击在开门前已被传感器记下，开门查看不会造成伤害。",
+              "en": "The impact happened at 20:05:07, before the door locked or opened; in this case, the impact was already logged by sensors before the door opened, so looking did not cause the injury."
             }
           }
         ],
         "explanation": {
-          "zh": "关门时间由日志确定（20:06:40），猫箱与退相干说明的是：宏观环境早就记下了 20:05:07 的撞击，20:08:30 开门只是让目击者看见已经发生的事。",
-          "en": "The lock time comes from the log (20:06:40), while the cat box and decoherence explain why: the macroscopic environment already recorded the 20:05:07 impact, and opening the door at 20:08:30 merely revealed what had already happened."
+          "zh": "关门时间由日志确定（20:06:40）。在本案中，20:05:07 的撞击在开门前已被舱内传感器记下，20:08:30 开门只是让目击者看见已留下的记录，不会改变此前发生的事。",
+          "en": "The lock time comes from the log (20:06:40). In this case, the 20:05:07 impact was already recorded by the vault's sensors before the door opened at 20:08:30—opening it merely revealed the existing record and could not change what had already occurred."
         }
       },
       "unlockQuantumFiles": [
@@ -3588,10 +3580,6 @@
       "title": {
         "zh": "第三轮 · 关上的猫箱",
         "en": "Round 3 · The Shut Cat Box"
-      },
-      "instruction": {
-        "zh": "点选高亮短语，按【追问】或【反对】。",
-        "en": "Select a highlighted phrase, then Press or Object."
       },
       "resolutionType": "present_handbook",
       "acceptedItemIds": [
@@ -3639,8 +3627,8 @@
                 "ev_chamber_log"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能证明 20:05 封存室内确实发生了撞击的记录：",
-                "en": "OBJECTION! Present the record proving an impact occurred inside the vault at 20:05:"
+                "zh": "出示能证明 20:05 封存室内确实发生了撞击的记录。",
+                "en": "Present the record proving an impact occurred inside the vault at 20:05."
               }
             }
           ]
@@ -3685,8 +3673,8 @@
                 "ev_chamber_log"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能证明门在 20:07 之前就已经自动上锁的记录：",
-                "en": "OBJECTION! Present the record proving the door auto-locked before 20:07:"
+                "zh": "出示能证明门在 20:07 之前就已经自动上锁的记录。",
+                "en": "Present the record proving the door auto-locked before 20:07."
               }
             }
           ]
@@ -3731,8 +3719,8 @@
                 "qf_decoherence"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能反驳“没开门前生死根本没确定”的量子档案：",
-                "en": "OBJECTION! Present the quantum file refuting that Miria's state was undetermined before opening the door:"
+                "zh": "出示能反驳“没开门前生死根本没确定”的量子档案。",
+                "en": "Present the quantum file refuting that Miria's state was undetermined before opening the door."
               }
             }
           ]
@@ -3778,8 +3766,8 @@
         }
       ],
       "presentPrompt": {
-        "zh": "反对！出示能直接推翻这句高亮证词的证据或量子档案：",
-        "en": "OBJECTION! Present the evidence or quantum file that directly refutes this highlighted claim:"
+        "zh": "出示能直接推翻这句高亮证词的证据或量子档案。",
+        "en": "Present the evidence or quantum file that directly refutes this highlighted claim."
       },
       "wrongEvidenceDialogue": [
         {
@@ -3809,8 +3797,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "退相干不会因为谁看一眼就选定结果。开门，只是让我看见已经发生的事。",
-            "en": "Decoherence doesn't pick an outcome just because someone looks. Opening the door only showed me what had already happened."
+            "zh": "退相干不会选定结果，看一眼更不会制造伤害。20:05:07 的撞击在开门前已被传感器记下——开门，只是让我看见已经留下的现场。",
+            "en": "Decoherence doesn't pick an outcome, and looking certainly doesn't cause an injury. The 20:05:07 impact was already logged by the sensors before the door opened—opening it only showed me what was already there."
           },
           "sprite": "determined"
         },
@@ -3933,10 +3921,6 @@
         "zh": "第四轮 · 不可复制的印记",
         "en": "Round 4 · The Unclonable Seal"
       },
-      "instruction": {
-        "zh": "点选高亮短语，按【追问】或【反对】。",
-        "en": "Select a highlighted phrase, then Press or Object."
-      },
       "resolutionType": "present_handbook",
       "acceptedItemIds": [
         "ev_console_log",
@@ -3985,8 +3969,8 @@
                 "ev_console_log"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能把安安与 20:02 刷门禁联系起来的记录：",
-                "en": "OBJECTION! Present the record linking Anan to the 20:02 gate swipe:"
+                "zh": "出示能把安安与 20:02 刷门禁联系起来的记录。",
+                "en": "Present the record linking Anan to the 20:02 gate swipe."
               }
             }
           ]
@@ -4032,8 +4016,8 @@
                 "ev_bell_log"
               ],
               "presentPrompt": {
-                "zh": "反对！出示能证明二号练习卡并没有放回原处的证据：",
-                "en": "OBJECTION! Present the evidence proving practice card #2 was never put back:"
+                "zh": "出示能证明二号练习卡并没有放回原处的证据。",
+                "en": "Present the evidence proving practice card #2 was never put back."
               }
             }
           ]
@@ -4118,8 +4102,8 @@
         }
       ],
       "presentPrompt": {
-        "zh": "反对！出示能直接推翻这句高亮证词的证据：",
-        "en": "OBJECTION! Present the evidence that directly refutes this highlighted claim:"
+        "zh": "出示能直接推翻这句高亮证词的证据。",
+        "en": "Present the evidence that directly refutes this highlighted claim."
       },
       "wrongEvidenceDialogue": [
         {
@@ -4138,12 +4122,12 @@
       "bg": "courtroom",
       "type": "action_button",
       "prompt": {
-        "zh": "典狱长把读取器放到桌上。让机器点一次名。",
-        "en": "The Warden set the reader on the table. Let the machine take roll call."
+        "zh": "典狱长把读取器放到桌上。",
+        "en": "The Warden set the reader on the table."
       },
       "buttonLabel": {
-        "zh": "📡 启动印记清点",
-        "en": "📡 Run the seal census"
+        "zh": "启动印记清点",
+        "en": "Run the seal census"
       },
       "actionCue": "scan",
       "actionStatus": {
@@ -4207,12 +4191,12 @@
       "type": "evidence_task",
       "activity": "classification",
       "title": {
-        "zh": "第四轮 · 三层证物：日志、外壳、印记",
-        "en": "Round 4 · Three Layers: Log, Shell, Seal"
+        "zh": "第四轮 · 三层证物",
+        "en": "Round 4 · Three Layers"
       },
       "prompt": {
-        "zh": "把三样东西放进正确的物理类别，再核验外壳与印记的检验回执。",
-        "en": "Sort the three items into their physical categories, then verify the shell and seal receipts."
+        "zh": "把三样东西放进正确的物理类别。",
+        "en": "Sort the three items into their physical categories."
       },
       "categories": [
         {
@@ -4498,8 +4482,8 @@
         "en": "Three detainees, one vote each. Ema raises her hand."
       },
       "buttonLabel": {
-        "zh": "🖐️ 举手，指认夏目安安",
-        "en": "🖐️ Raise your hand: Anan Natsume"
+        "zh": "举手，指认夏目安安",
+        "en": "Raise your hand: Anan Natsume"
       },
       "actionCue": "vote",
       "actionStatus": {
@@ -4753,12 +4737,8 @@
       "bg": "black",
       "type": "recap_card",
       "title": {
-        "zh": "结案复盘 · 真实物理与戏剧简化",
-        "en": "Case Closed · Real Physics vs. Creative License"
-      },
-      "intro": {
-        "zh": "这个案子里，哪些是真的，哪些是为了故事改的？",
-        "en": "Which parts of this case are real, and which were changed for the story?"
+        "zh": "结案复盘",
+        "en": "Case Closed"
       },
       "realScience": [
         {
@@ -4813,8 +4793,8 @@
             "en": "Lecture 8 · L8_Popular.pdf · pp. 13–22, 35"
           },
           "detail": {
-            "zh": "猫箱把微观事件通过探测器、毒剂与猫耦合起来。宏观物体不断与空气、热辐射相互作用，干涉很快被抑制；退相干不选定唯一结果，开门只是揭示已经发生的事。看不会杀死猫。",
-            "en": "The cat box couples a microscopic event through a detector and poison to a cat. Macroscopic objects constantly interact with air and thermal radiation, suppressing interference; decoherence does not select an outcome, and opening the box only reveals what already happened. Looking does not kill the cat."
+            "zh": "猫箱把微观事件通过探测器、毒剂与猫耦合起来。宏观物体不断与空气、热辐射相互作用，干涉很快被抑制；但退相干本身并不选定唯一结果（量子测量问题在不同诠释中仍有讨论）。在本案中，20:05:07 的撞击在开门前就已被舱内传感器记下，20:08:30 开门只是让目击者看见已留下的现场与记录。",
+            "en": "The cat box couples a microscopic event through a detector and poison to a cat. Macroscopic objects constantly interact with air and thermal radiation, rapidly suppressing interference; however, decoherence by itself does not select a single outcome (the measurement problem remains open across interpretations). In this case, the 20:05:07 impact was already recorded by the vault's sensors before the door opened at 20:08:30—opening the door only showed witnesses the scene and record already left behind."
           }
         },
         {
@@ -4845,12 +4825,12 @@
         },
         {
           "item": {
-            "zh": "掌上 BB84 终端与 6 行样本",
-            "en": "The handheld BB84 terminal and the six-row sample"
+            "zh": "简化的 BB84 终端与 6 行样本",
+            "en": "The simplified BB84 terminal and six-row sample"
           },
           "detail": {
-            "zh": "真实 QKD 需要光纤或自由空间光路，不能塞进掌上终端；6 行样本是为了让玩家亲手筛同基比特而做的教学简化。终端“无密钥不发送、正文留本地”也是本作的设备规则，不是 QKD 的物理必然。",
-            "en": "Real QKD needs fiber or free-space optics and does not fit in a handheld terminal; the six-row sample is a teaching simplification so the player can sift matching bases by hand. The terminal rule 'no key, no send, body retained locally' is this story's device design, not a physical necessity of QKD."
+            "zh": "现实中的 BB84 仍需要光收发设备和光路，本作简化了终端与中继设施的实现；6 行样本则是为了让玩家亲手筛同基比特而做的教学简化。终端“无密钥不发送、正文留本地”也是本作的设备规则，不是 QKD 的物理必然。",
+            "en": "Real-world BB84 still requires optical transmitter/receiver hardware and an optical path; this story simplifies the terminal and relay implementation, and uses a six-row sample as a teaching aid so the player can sift matching bases by hand. The terminal rule 'no key, no send, body retained locally' is this story's device design, not a physical necessity of QKD."
           }
         },
         {
