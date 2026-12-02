@@ -531,7 +531,7 @@
       },
       "ev_receipt": {
         "title": {
-          "zh": "验机回执",
+          "zh": "核验回执",
           "en": "Verification Receipt"
         },
         "unlockedByDefault": false,
@@ -1845,8 +1845,8 @@
         "en": "Tap the 19:40 session five times to open the BB84 diagnostic sample."
       },
       "buttonLabel": {
-        "zh": "📱 点击会话",
-        "en": "📱 Tap the session"
+        "zh": "💻 点击会话",
+        "en": "💻 Tap the session"
       },
       "nextScene": "inv_bb84"
     },
@@ -2655,15 +2655,19 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……这个推翻不了“我收到了”。得拿出没发出去的记录。）",
-                    "en": "(No... that doesn't disprove I received it. I need proof it never went through.)"
+                    "zh": "（不对……要推翻“艾玛收到了”，得拿出 19:40 的 BB84 诊断记录。）",
+                    "en": "(No... to disprove \"Ema received it,\" I need the 19:40 BB84 diagnostic.)"
                   },
                   "sprite": "worried"
                 }
               ],
               "acceptedItemIds": [
                 "ev_bb84_log"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能证明 19:40 那条消息根本没送到的记录：",
+                "en": "OBJECTION! Present the record proving the 19:40 message was never delivered:"
+              }
             }
           ]
         },
@@ -2697,8 +2701,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（得拿草稿记录，或者 19:40 的中继日志。）",
-                    "en": "(I need the draft record, or the 19:40 relay log.)"
+                    "zh": "（不对……要反驳“艾玛事后编的”，得拿未发送草稿，或者 19:40 的 BB84 诊断。）",
+                    "en": "(No... to refute \"fabricated by Ema afterward,\" I need the unsent draft or the 19:40 BB84 diagnostic.)"
                   },
                   "sprite": "worried"
                 }
@@ -2706,7 +2710,11 @@
               "acceptedItemIds": [
                 "ev_draft",
                 "ev_bb84_log"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能证明那份草稿不是艾玛事后伪造的记录：",
+                "en": "OBJECTION! Present the record proving the draft wasn't fabricated by Ema afterward:"
+              }
             }
           ]
         },
@@ -2740,15 +2748,19 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（她说“送饭”，可草稿第一句写得清清楚楚。）",
-                    "en": "(She says \"dinner,\" but the first line of the draft says otherwise.)"
+                    "zh": "（不对……她说“只是送饭”，得拿出米莉亚本机留下的未发送草稿。）",
+                    "en": "(No... she claims she \"only brought dinner\"—I need Miria's unsent draft.)"
                   },
                   "sprite": "worried"
                 }
               ],
               "acceptedItemIds": [
                 "ev_draft"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能揭穿安安“19:35 只是送饭”的记录：",
+                "en": "OBJECTION! Present the record contradicting Anan's claim that she only brought dinner at 19:35:"
+              }
             }
           ]
         },
@@ -2793,15 +2805,15 @@
         }
       ],
       "presentPrompt": {
-        "zh": "反对！出示能证明 19:40 的消息根本没送到，或草稿确实是米莉亚本人所写的记录：",
-        "en": "OBJECTION! Present the record proving the 19:40 message never arrived—or that Miria wrote the draft herself:"
+        "zh": "反对！出示能直接推翻这句高亮证词的记录：",
+        "en": "OBJECTION! Present the record that directly refutes this highlighted claim:"
       },
       "wrongEvidenceDialogue": [
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对……得拿 19:40 的中继记录，或者那封草稿本身。）",
-            "en": "(No... I need the 19:40 relay record, or the draft itself.)"
+            "zh": "（不对……这份记录推翻不了刚才指出的那句话。换一条针对这句证词的证据。）",
+            "en": "(No... that record doesn't refute the claim I just objected to. Pick evidence that targets this specific statement.)"
           },
           "sprite": "worried"
         }
@@ -3047,7 +3059,11 @@
               ],
               "acceptedItemIds": [
                 "ev_bell_log"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能证明 20:02 门禁根本没打开的记录：",
+                "en": "OBJECTION! Present the record proving the gate never opened at 20:02:"
+              }
             }
           ]
         },
@@ -3081,7 +3097,7 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要反驳“纠缠远程开门”，得拿出无信号原理的量子档案。）",
+                    "zh": "（不对……要反驳“纠缠远程开门”，得拿出“纠缠不能超光速通信”的量子档案。）",
                     "en": "(No... to refute remote opening via entanglement, I need the no-signaling quantum file.)"
                   },
                   "sprite": "worried"
@@ -3089,7 +3105,11 @@
               ],
               "acceptedItemIds": [
                 "qf_nosignaling"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能反驳“用纠缠链路远程开门”的量子档案：",
+                "en": "OBJECTION! Present the quantum file refuting remote door opening via entanglement:"
+              }
             }
           ]
         },
@@ -3131,7 +3151,11 @@
               ],
               "acceptedItemIds": [
                 "ev_library_log"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能证明奈叶香 20:02 不在 B1F 的记录：",
+                "en": "OBJECTION! Present the record proving Nanoka wasn't in B1F at 20:02:"
+              }
             }
           ]
         },
@@ -3176,15 +3200,15 @@
         }
       ],
       "presentPrompt": {
-        "zh": "反对！出示门禁日志、图书室日志，或证明“纠缠不能遥控”的量子档案：",
-        "en": "OBJECTION! Present the gate log, the library log, or the quantum file proving entanglement can't remote-control a door:"
+        "zh": "反对！出示能直接推翻这句高亮证词的证据或量子档案：",
+        "en": "OBJECTION! Present the evidence or quantum file that directly refutes this highlighted claim:"
       },
       "wrongEvidenceDialogue": [
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对……门禁日志、图书室日志、纠缠不能超光速通信，得拿这三样之一。）",
-            "en": "(No... the gate log, the library log, or no-signaling. It has to be one of those three.)"
+            "zh": "（不对……这份记录推翻不了刚才指出的那句话。换一条针对这句证词的证据。）",
+            "en": "(No... that record doesn't refute the claim I just objected to. Pick evidence that targets this specific statement.)"
           },
           "sprite": "worried"
         }
@@ -3243,8 +3267,8 @@
             {
               "speaker": "ema",
               "text": {
-                "zh": "只看百分比会漏掉局数。就算用 75% 的经典策略，打 10 局也有超过一半概率（约 52.6%）靠运气赢到 8 局以上。",
-                "en": "Percentages alone hide sample size. Even a 75% classical strategy wins at least 8 out of 10 by luck more than half the time (~52.6%)."
+                "zh": "只看百分比会漏掉局数。就算用 75% 的经典策略，打 10 局也有超过一半概率（约 52.6%）靠运气赢到至少 8 局（≥80%）。",
+                "en": "Percentages alone hide sample size. Even a 75% classical strategy wins at least 8 out of 10 (≥80%) by luck more than half the time (~52.6%)."
               },
               "sprite": "worried"
             }
@@ -3253,8 +3277,8 @@
         {
           "id": "r2_chsh_b",
           "label": {
-            "zh": "记录 B（800/1000）更有力——只有重复足够多局，经典策略靠随机涨落超过 75% 的概率才会趋近于零。",
-            "en": "Record B (800/1000) is far stronger—only over many rounds does a classical strategy's chance of beating 75% by random fluctuation drop near zero."
+            "zh": "记录 B（800/1000）更有力——局数越多，75% 的经典策略靠随机涨落达到 80% 以上的概率就越小。",
+            "en": "Record B (800/1000) is far stronger—the more rounds you play, the smaller the chance a 75% classical strategy reaches 80% or higher by luck."
           },
           "isCorrect": true,
           "nextScene": "trial_r2_resolved"
@@ -3270,8 +3294,8 @@
             {
               "speaker": "warden",
               "text": {
-                "zh": "约 85% 是理想量子纠缠的理论上限，真实设备总有噪声与涨落。只要在足够多局里稳定高于 75%，就足以排除局域经典策略。",
-                "en": "~85% is the ideal quantum bound; real hardware always has noise and spread. Any statistically reliable margin above 75% over many rounds rules out local classical strategies."
+                "zh": "约 85% 是理想量子纠缠的理论上限，真实设备总有噪声与涨落。只要在足够多局里以明显优势高于 75%（如稳定在 80% 左右），就足以排除局域经典策略。",
+                "en": "~85% is the ideal quantum bound; real hardware always has noise and spread. Any clear, statistically reliable margin above 75% over many rounds—such as holding near 80%—rules out local classical strategies."
               },
               "sprite": "smug"
             }
@@ -3287,8 +3311,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "10 局赢 8 局，75% 的经典策略光靠运气就有超过一半机会撞上；可 1000 局赢 800 局，靠运气发生的概率不到九千分之一（约 0.01%）。",
-            "en": "Winning 8 of 10 happens over half the time by luck for a 75% classical strategy—but 800 of 1,000 happens less than 1 in 9,000 times (~0.01%)."
+            "zh": "10 局达到 80%（至少赢 8 局），75% 的经典策略光靠运气就有约 52.6% 的机会；可 1000 局达到 80%（至少赢 800 局），靠运气发生的概率只有约 0.01%（不到九千分之一）。",
+            "en": "Hitting 80% in 10 rounds (at least 8 wins) happens ~52.6% of the time by luck for a 75% classical strategy—but hitting 80% in 1,000 rounds (at least 800 wins) happens only ~0.01% of the time (less than 1 in 9,000)."
           },
           "sprite": "determined"
         },
@@ -3382,25 +3406,14 @@
       },
       "events": [
         {
-          "id": "gate",
+          "id": "close",
           "label": {
-            "zh": "20:02:10 门禁拒绝，无开门脉冲",
-            "en": "20:02:10 Gate denied, no open pulse"
+            "zh": "20:06:40 内门自动上锁",
+            "en": "20:06:40 Inner door auto-locked"
           },
           "detail": {
-            "zh": "练习卡 75.0%",
-            "en": "Practice card, 75.0%"
-          }
-        },
-        {
-          "id": "open",
-          "label": {
-            "zh": "20:04:12 内侧手动开门",
-            "en": "20:04:12 Inner manual release"
-          },
-          "detail": {
-            "zh": "米莉亚从里面拉开",
-            "en": "Miria pulled it open from inside"
+            "zh": "门自己关上",
+            "en": "The door closed itself"
           }
         },
         {
@@ -3415,28 +3428,6 @@
           }
         },
         {
-          "id": "shell",
-          "label": {
-            "zh": "20:05:31 外壳 S-04 被撬开",
-            "en": "20:05:31 Shell S-04 pried open"
-          },
-          "detail": {
-            "zh": "印记被取出",
-            "en": "Seal removed"
-          }
-        },
-        {
-          "id": "close",
-          "label": {
-            "zh": "20:06:40 内门自动上锁",
-            "en": "20:06:40 Inner door auto-locked"
-          },
-          "detail": {
-            "zh": "门自己关上",
-            "en": "The door closed itself"
-          }
-        },
-        {
           "id": "override",
           "label": {
             "zh": "20:08:30 典狱长强制开门",
@@ -3445,6 +3436,39 @@
           "detail": {
             "zh": "发现米莉亚",
             "en": "Miria found"
+          }
+        },
+        {
+          "id": "open",
+          "label": {
+            "zh": "20:04:12 内侧手动开门",
+            "en": "20:04:12 Inner manual release"
+          },
+          "detail": {
+            "zh": "米莉亚从里面拉开",
+            "en": "Miria pulled it open from inside"
+          }
+        },
+        {
+          "id": "gate",
+          "label": {
+            "zh": "20:02:10 门禁拒绝，无开门脉冲",
+            "en": "20:02:10 Gate denied, no open pulse"
+          },
+          "detail": {
+            "zh": "练习卡 75.0%",
+            "en": "Practice card, 75.0%"
+          }
+        },
+        {
+          "id": "shell",
+          "label": {
+            "zh": "20:05:31 外壳 S-04 被撬开",
+            "en": "20:05:31 Shell S-04 pried open"
+          },
+          "detail": {
+            "zh": "印记被取出",
+            "en": "Seal removed"
           }
         }
       ],
@@ -3605,15 +3629,19 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（舱内日志：20:05:07 震动 8.3×。）",
-                    "en": "(Chamber log: 20:05:07, vibration 8.3×.)"
+                    "zh": "（不对……要推翻“20:05 什么都没发生”，得拿出记着 20:05:07 震动 8.3× 的舱内日志。）",
+                    "en": "(No... to disprove \"nothing happened at 20:05,\" I need the chamber log recording the 20:05:07 8.3× vibration.)"
                   },
                   "sprite": "worried"
                 }
               ],
               "acceptedItemIds": [
                 "ev_chamber_log"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能证明 20:05 封存室内确实发生了撞击的记录：",
+                "en": "OBJECTION! Present the record proving an impact occurred inside the vault at 20:05:"
+              }
             }
           ]
         },
@@ -3647,15 +3675,19 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（舱内日志：20:06:40 自动上锁。）",
-                    "en": "(Chamber log: 20:06:40, auto-locked.)"
+                    "zh": "（不对……要推翻“20:07 之后才关上”，得拿出记着 20:06:40 自动上锁的舱内日志。）",
+                    "en": "(No... to disprove \"didn't close until after 20:07,\" I need the chamber log showing auto-lock at 20:06:40.)"
                   },
                   "sprite": "worried"
                 }
               ],
               "acceptedItemIds": [
                 "ev_chamber_log"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能证明门在 20:07 之前就已经自动上锁的记录：",
+                "en": "OBJECTION! Present the record proving the door auto-locked before 20:07:"
+              }
             }
           ]
         },
@@ -3689,15 +3721,19 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（得拿量子档案——退相干不是“看一眼才定生死”。）",
-                    "en": "(I need the quantum file—decoherence isn't \"looking decides life or death.\")"
+                    "zh": "（不对……要反驳“没看就根本没确定”，得拿出“猫箱与退相干”的量子档案。）",
+                    "en": "(No... to refute \"undetermined until observed,\" I need the Cat Box and Decoherence quantum file.)"
                   },
                   "sprite": "worried"
                 }
               ],
               "acceptedItemIds": [
                 "qf_decoherence"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能反驳“没开门前生死根本没确定”的量子档案：",
+                "en": "OBJECTION! Present the quantum file refuting that Miria's state was undetermined before opening the door:"
+              }
             }
           ]
         },
@@ -3742,15 +3778,15 @@
         }
       ],
       "presentPrompt": {
-        "zh": "反对！出示舱内日志，或证明“观测不等于致死”的量子档案：",
-        "en": "OBJECTION! Present the chamber log, or the quantum file proving observation doesn't kill:"
+        "zh": "反对！出示能直接推翻这句高亮证词的证据或量子档案：",
+        "en": "OBJECTION! Present the evidence or quantum file that directly refutes this highlighted claim:"
       },
       "wrongEvidenceDialogue": [
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对……得拿舱内时间线，或者量子档案。）",
-            "en": "(No... the chamber timeline, or the quantum file.)"
+            "zh": "（不对……这份记录推翻不了刚才指出的那句话。换一条针对这句证词的证据。）",
+            "en": "(No... that record doesn't refute the claim I just objected to. Pick evidence that targets this specific statement.)"
           },
           "sprite": "worried"
         }
@@ -3938,8 +3974,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（娱乐室日志：19:56:20，ANAN-02，练习卡 #2。）",
-                    "en": "(Recreation log: 19:56:20, ANAN-02, practice card #2.)"
+                    "zh": "（不对……要推翻“根本没碰过门禁”，得拿门禁日志或娱乐室日志。）",
+                    "en": "(No... to disprove \"never touched the gate,\" I need the gate log or the recreation log.)"
                   },
                   "sprite": "worried"
                 }
@@ -3947,7 +3983,11 @@
               "acceptedItemIds": [
                 "ev_bell_log",
                 "ev_console_log"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能把安安与 20:02 刷门禁联系起来的记录：",
+                "en": "OBJECTION! Present the record linking Anan to the 20:02 gate swipe:"
+              }
             }
           ]
         },
@@ -3981,8 +4021,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（娱乐室卡匣里二号练习卡不见了，20:02:10 的门禁日志里刷的就是它。）",
-                    "en": "(Practice card #2 is missing from the console case, and the 20:02:10 gate log shows it was swiped at the vault.)"
+                    "zh": "（不对……要推翻“打完就放回去了”，得拿练习卡 #2 失踪记录或 20:02 的门禁日志。）",
+                    "en": "(No... to disprove \"put it back when I was done,\" I need Practice Card #2 or the 20:02 gate log.)"
                   },
                   "sprite": "determined"
                 }
@@ -3990,7 +4030,11 @@
               "acceptedItemIds": [
                 "ev_practice_card",
                 "ev_bell_log"
-              ]
+              ],
+              "presentPrompt": {
+                "zh": "反对！出示能证明二号练习卡并没有放回原处的证据：",
+                "en": "OBJECTION! Present the evidence proving practice card #2 was never put back:"
+              }
             }
           ]
         },
@@ -4074,15 +4118,15 @@
         }
       ],
       "presentPrompt": {
-        "zh": "反对！出示娱乐室日志、门禁记录，或那张练习卡：",
-        "en": "OBJECTION! Present the recreation log, the gate record, or the practice card:"
+        "zh": "反对！出示能直接推翻这句高亮证词的证据：",
+        "en": "OBJECTION! Present the evidence that directly refutes this highlighted claim:"
       },
       "wrongEvidenceDialogue": [
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对……得拿娱乐室日志、门禁记录，或者那张练习卡。）",
-            "en": "(No... the recreation log, the gate record, or the practice card.)"
+            "zh": "（不对……这份记录推翻不了刚才指出的那句话。换一条针对这句证词的证据。）",
+            "en": "(No... that record doesn't refute the claim I just objected to. Pick evidence that targets this specific statement.)"
           },
           "sprite": "worried"
         }
@@ -4167,8 +4211,8 @@
         "en": "Round 4 · Three Layers: Log, Shell, Seal"
       },
       "prompt": {
-        "zh": "把三样东西放进正确的物理类别，再看两张验机回执。",
-        "en": "Sort the three items into their physical categories, then read the verification receipts."
+        "zh": "把三样东西放进正确的物理类别，再核验外壳与印记的检验回执。",
+        "en": "Sort the three items into their physical categories, then verify the shell and seal receipts."
       },
       "categories": [
         {
@@ -4805,8 +4849,8 @@
             "en": "The handheld BB84 terminal and the six-row sample"
           },
           "detail": {
-            "zh": "真实 QKD 需要光纤或自由空间光路，不能塞进手机；6 行样本是为了让玩家亲手筛同基比特而做的教学简化。终端“无密钥不发送、正文留本地”也是本作的设备规则，不是 QKD 的物理必然。",
-            "en": "Real QKD needs fiber or free-space optics and does not fit in a phone; the six-row sample is a teaching simplification so the player can sift matching bases by hand. The terminal rule 'no key, no send, body retained locally' is this story's device design, not a physical necessity of QKD."
+            "zh": "真实 QKD 需要光纤或自由空间光路，不能塞进掌上终端；6 行样本是为了让玩家亲手筛同基比特而做的教学简化。终端“无密钥不发送、正文留本地”也是本作的设备规则，不是 QKD 的物理必然。",
+            "en": "Real QKD needs fiber or free-space optics and does not fit in a handheld terminal; the six-row sample is a teaching simplification so the player can sift matching bases by hand. The terminal rule 'no key, no send, body retained locally' is this story's device design, not a physical necessity of QKD."
           }
         },
         {
