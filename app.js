@@ -29,21 +29,21 @@
         continueCase: ["Continue", "继续游戏"],
         prologue: ["Prologue", "序章"],
         investigation: ["Investigation", "调查"],
-        trial: ["Witch Trial", "魔女审判"],
+        trial: ["Tribunal", "裁定"],
         epilogue: ["Epilogue", "尾声"],
         backlog: ["Backlog", "对话记录"],
         backlogEmpty: ["Dialogue appears here as you play.", "游玩过程中，对话会记录在这里。"],
         mute: ["Mute SFX", "关闭音效"],
         unmute: ["Unmute SFX", "开启音效"],
-        handbook: ["Witch Handbook", "魔女图鉴"],
+        handbook: ["Facility Handbook", "设施手册"],
         evidence: ["Case Evidence", "案件证物"],
         quantumFiles: ["Quantum Files", "量子档案"],
         profiles: ["Profiles", "人物档案"],
         personality: ["Personality", "性格"],
-        magic: ["Magic", "魔法"],
+        trait: ["Trait", "特征"],
         profileUpdated: ["Updated", "已更新"],
         handbookEmpty: ["No records unlocked here yet.", "这里还没有解锁的记录。"],
-        updated: ["Witch Handbook Updated", "魔女图鉴已更新"],
+        updated: ["Facility Handbook Updated", "设施手册已更新"],
         new: ["New", "新增"],
         unread: ["unread", "条未读"],
         disclaimer: ["Disclaimer", "Disclaimer"],
@@ -55,13 +55,13 @@
         reveal: ["Reveal line", "显示完整对话"],
         visited: ["Investigated", "已调查"],
         leads: ["leads investigated", "条线索已调查"],
-        proceed: ["Proceed to Witch Trial", "进入魔女审判"],
-        prisonBlueprint: ["Prison Blueprint Map", "监牢蓝图"],
+        proceed: ["Proceed to the Tribunal", "进入裁定"],
+        prisonBlueprint: ["Facility Blueprint Map", "设施平面图"],
         mapFloors: ["Floors", "楼层"],
         roomsRemaining: ["left to investigate", "个待调查房间"],
         roomNew: ["NEW", "待调查"],
         roomChecked: ["✓ Checked", "✓ 已调查"],
-        midnightTrial: ["Proceed to Midnight Witch Trial", "前往午夜魔女审判"],
+        midnightTrial: ["Proceed to the Tribunal", "前往裁定"],
         tried: ["Tried", "已尝试"],
         correct: ["Correct", "正确"],
         statement: ["Statement", "证词"],
@@ -70,7 +70,7 @@
         press: ["Press", "追问"],
         object: ["Object!", "反对"],
         backToTestimony: ["Back to Testimony", "返回证词"],
-        present: ["Present from Witch Handbook", "出示魔女图鉴档案"],
+        present: ["Present from the Handbook", "出示手册档案"],
         objectionSustained: ["OBJECTION!", "我反对！"],
         diagnosticUnlocked: ["Diagnostic Mode Unlocked", "隐藏光子诊断页已开启"],
         photonDiagnosticUnlocked: ["Photon Diagnostic Unlocked", "光子诊断页已开启"],
@@ -92,7 +92,7 @@
         realScience: ["Real Science", "真实科学"],
         creativeLicense: ["Creative License", "戏剧设定"],
         replay: ["Replay from Start", "从头重玩"],
-        reviewHandbook: ["Review Witch Handbook", "查看魔女图鉴"],
+        reviewHandbook: ["Review Facility Handbook", "查看设施手册"],
         photon: ["Photon", "光子"],
         sender: ["Sender", "发送方"],
         eve: ["Eve", "窃听者"],
@@ -104,7 +104,7 @@
         error: ["Detected error", "检测到误码"],
         noComparison: ["Different bases", "未使用相同的基"],
         errorRate: ["Error rate", "误码率"],
-        alarm: ["Q-SEAL ALARM TRIGGERED", "量子密封警报触发"],
+        alarm: ["SEAL ALARM TRIGGERED", "印记警报触发"],
         tryAgain: ["Try Again", "再试一次"],
         continueInvestigation: ["Continue Investigation", "继续调查"],
         unknown: ["This scene could not be loaded.", "无法载入这个场景。"],
@@ -119,8 +119,6 @@
         defensive: ["Defensive", "辩解"],
         panic: ["Panicked", "慌张"],
         crying: ["Crying", "哭泣"],
-        witch_crying: ["Witch form · Crying", "魔女化 · 哭泣"],
-        witch_panic: ["Witch form · Panicked", "魔女化 · 慌张"],
         cold: ["Cold", "冷淡"],
         serious: ["Serious", "严肃"],
         relieved: ["Relieved", "安心"],
@@ -1730,11 +1728,11 @@
         setImage(image, avatarPath, (visible) => { monogram.hidden = visible; });
 
         const updates = progress.unlocked.profiles.map((id) => profile.updates?.[id]).filter(Boolean);
-        const magic = updates.reduce((current, update) => update.magic ?? current, profile.magic);
+        const trait = updates.reduce((current, update) => update.trait ?? current, profile.trait);
         const content = node("div", "profile-copy");
         const fields = node("dl", "profile-fields");
         fields.append(node("dt", "", t("personality")), node("dd", "", storyText(profile.personality)),
-            node("dt", "", t("magic")), node("dd", "profile-magic", storyText(magic)));
+            node("dt", "", t("trait")), node("dd", "profile-trait", storyText(trait)));
         content.append(fields);
 
         const notes = node("ul", "profile-notes");
