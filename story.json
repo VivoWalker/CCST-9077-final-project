@@ -4740,33 +4740,43 @@
         "zh": "结案复盘",
         "en": "Case Closed"
       },
+      "sectionTitles": {
+        "realScience": {
+          "zh": "真实科学",
+          "en": "Lecture-related Concepts"
+        },
+        "creativeLicense": {
+          "zh": "戏剧设定",
+          "en": "Fictional Elements and Simplifications"
+        }
+      },
       "realScience": [
         {
           "concept": {
             "zh": "BB84 · 同基筛选与误码检测",
-            "en": "BB84 · Sifting and Error Checking"
+            "en": "BB84: Sifting and Error Checking"
           },
           "lectureSource": {
             "zh": "第 5 讲 · L5_QuantumCrypto.pdf · 第 48–50 页",
-            "en": "Lecture 5 · L5_QuantumCrypto.pdf · pp. 48–50"
+            "en": "Lecture 5, L5_QuantumCrypto.pdf, pp. 48–50"
           },
           "detail": {
             "zh": "收发双方各自随机选偏振基，只保留同基比特，再抽样比对；误码超过阈值就中止。截获重发会扰动光子，信道噪声也会造成误码——误码本身不能指认谁在窃听。",
-            "en": "Sender and receiver each pick a random basis, keep only the matching-basis bits, and compare a sample; the key exchange aborts if errors exceed the threshold. Intercept-resend disturbs the photons, and channel noise also causes errors—the error rate alone cannot identify an eavesdropper."
+            "en": "In BB84, both the sender and the receiver randomly choose their bases. After the transmission, they compare the bases they have chosen and only keep the bits with matching bases. In order to check whether the communication is secure, they compare a certain amount of the remaining bits to calculate the error rate. If the error rate exceeds a certain threshold, the key exchange will be aborted. However, since both eavesdropping and noise in the communication channel can cause errors, it is difficult to determine whether someone has intercepted the communication only based on the error rate."
           }
         },
         {
           "concept": {
             "zh": "CHSH · 75% 的经典上限",
-            "en": "CHSH · The 75% Classical Bound"
+            "en": "CHSH: The 75% Classical Bound"
           },
           "lectureSource": {
             "zh": "第 4 讲 · L4_WinningGames.key.pdf · 第 44–50、56 页",
-            "en": "Lecture 4 · L4_WinningGames.key.pdf · pp. 44–50, 56"
+            "en": "Lecture 4, L4_WinningGames.key.pdf, pp. 44–50, 56"
           },
           "detail": {
             "zh": "任何局域经典策略在 CHSH 游戏里的理论胜率上限都是 75%，量子纠缠可达约 85%。有限轮次的实测胜率仍可能因随机涨落高于 78%（如 10 局赢 8 局得 80%），只有进行足够多轮测试，经典策略超过阈值的概率才会趋近于零。案中门禁靠日志里的令牌编号与拒绝记录确认刷过哪张卡以及门是否打开，而 75% 理论上限解释了经典练习卡在多轮检验下极难通过 >78% 门槛的原因。",
-            "en": "Any local classical strategy in the CHSH game has a 75% theoretical win-rate bound, while quantum entanglement reaches about 85%. In a small finite number of rounds, statistical fluctuations can still push the measured score above 78% (e.g., 8 out of 10 rounds is 80%); only across many repeated rounds does the probability of clearing the threshold approach zero. In the case, the gate log's token ID and denial record establish which card was swiped and that the door stayed shut, while the 75% bound explains why a classical practice card is overwhelmingly unlikely to clear >78% over many rounds."
+            "en": "According to Lecture 4, the maximum expected winning rate of any local classical strategy in the CHSH game is 75%, while with the use of quantum entanglement, the winning rate can reach around 85%. However, it is still possible for a classical strategy to achieve a winning rate higher than 75% when the number of rounds is small. For example, if a player wins 8 out of 10 rounds, the winning rate will be 80%. With the increase in the number of rounds, the possibility of achieving a winning rate higher than 78% using a classical strategy becomes smaller and smaller.\n\nIn the game, I included the token ID and the denial record in the gate log, making it possible for players to identify which card was used and whether the door was opened. The 75% classical bound also explains why it is extremely unlikely for a classical practice card to pass the gate when a large number of rounds are played."
           }
         },
         {
@@ -4776,25 +4786,25 @@
           },
           "lectureSource": {
             "zh": "第 3 讲 · L3_QuantumSpookiness.pdf · 第 38–48、61 页",
-            "en": "Lecture 3 · L3_QuantumSpookiness.pdf · pp. 38–48, 61"
+            "en": "Lecture 3, L3_QuantumSpookiness.pdf, pp. 38–48, 61"
           },
           "detail": {
             "zh": "纠缠让两地的测量结果强关联，但不能用来发消息或下指令。一端的测量选择不会改变另一端的本地统计；没有超光速遥控。",
-            "en": "Entanglement gives strong correlations between distant measurements, but it cannot carry a message or a command. One side's measurement choice does not change the other side's local statistics. There is no faster-than-light remote control."
+            "en": "Although quantum entanglement allows particles to have strong correlations even when they are far away from each other, it cannot be used as a way of transmitting information. The choice of measurement basis on one side will not change the local measurement statistics on the other side. Therefore, it is impossible to make use of quantum entanglement to send messages or remotely control an object faster than light."
           }
         },
         {
           "concept": {
             "zh": "薛定谔的猫 · 宏观耦合与退相干",
-            "en": "Schrödinger's Cat · Macroscopic Coupling and Decoherence"
+            "en": "Schrödinger's Cat and Decoherence"
           },
           "lectureSource": {
             "zh": "第 8 讲 · L8_Popular.pdf · 第 13–22、35 页",
-            "en": "Lecture 8 · L8_Popular.pdf · pp. 13–22, 35"
+            "en": "Lecture 8, L8_Popular.pdf, pp. 13–22, 35"
           },
           "detail": {
             "zh": "猫箱把微观事件通过探测器、毒剂与猫耦合起来。宏观物体不断与空气、热辐射相互作用，干涉很快被抑制；但退相干本身并不选定唯一结果（量子测量问题在不同诠释中仍有讨论）。在本案中，20:05:07 的撞击在开门前就已被舱内传感器记下，20:08:30 开门只是让目击者看见已留下的现场与记录。",
-            "en": "The cat box couples a microscopic event through a detector and poison to a cat. Macroscopic objects constantly interact with air and thermal radiation, rapidly suppressing interference; however, decoherence by itself does not select a single outcome (the measurement problem remains open across interpretations). In this case, the 20:05:07 impact was already recorded by the vault's sensors before the door opened at 20:08:30—opening the door only showed witnesses the scene and record already left behind."
+            "en": "In Schrödinger's cat experiment, a microscopic quantum event is connected to the state of a cat through a detector and a poison mechanism. However, in real life, macroscopic objects are constantly interacting with their surrounding environment, including air and thermal radiation, thus making quantum interference extremely difficult to observe. At the same time, decoherence itself cannot explain why only one specific outcome is observed, which is still part of the measurement problem.\n\nI applied this concept to the design of the vault. Although the characters did not open the door until 20:08:30, the impact had already been recorded by the sensors inside the vault at 20:05:07. Therefore, what the characters did by opening the door was simply to discover what had already happened inside the vault."
           }
         },
         {
@@ -4804,11 +4814,11 @@
           },
           "lectureSource": {
             "zh": "第 2 讲 · L2_EntersTheQuantum.key.pdf · 第 45–51、53 页",
-            "en": "Lecture 2 · L2_EntersTheQuantum.key.pdf · pp. 45–51, 53"
+            "en": "Lecture 2, L2_EntersTheQuantum.key.pdf, pp. 45–51, 53"
           },
           "detail": {
             "zh": "不能完美复制任意未知量子态。经典数据可逐比特复制，宏观外壳可更换；而基于 Wiesner 量子钞票思路的量子印记在足够多位数的秘密基校验下，伪造品误通过概率趋近于零，提供极高可信度的身份防伪验证。",
-            "en": "An arbitrary unknown quantum state cannot be copied perfectly. Classical data can be copied bit for bit and macroscopic shells can be swapped, whereas a quantum seal inspired by Wiesner's quantum money undergoes multi-qubit secret-basis checks where a forgery's pass probability approaches zero—providing high-confidence authentication."
+            "en": "According to the no-cloning theorem, it is impossible to perfectly copy an arbitrary unknown quantum state. However, classical information can be copied without changing any of its original content.\n\nBased on this difference, I designed two parts of the pass: the outer shell and the quantum seal inside it. Since the outer shell is just a normal physical object, it is possible for someone to exchange their shell with another person's. The quantum seal, on the other hand, is designed based on Wiesner's idea of quantum money. By checking multiple qubits using secret bases, the possibility of successfully making a fake quantum seal can be extremely small."
           }
         }
       ],
@@ -4816,61 +4826,61 @@
         {
           "item": {
             "zh": "量子印记通行证与渡舱联锁",
-            "en": "Quantum seal passes and the pod interlock"
+            "en": "Quantum Seals and the Escape Pod"
           },
           "detail": {
             "zh": "借鉴 Wiesner 量子钞票的“不可克隆”思想，但把印记做成随身通行证、让渡舱只数印记不数心跳，是虚构的工程设定。现实中的量子钞票需要银行秘密基与量子存储，远没有这么便携。",
-            "en": "Inspired by the unclonability idea behind Wiesner's quantum money, but turning seals into pocket passes and making the pod count seals instead of heartbeats is fictional engineering. Real quantum money needs a bank's secret basis and quantum memory, and is nowhere near this portable."
+            "en": "The design of the quantum seal was inspired by Wiesner's quantum money mentioned in Lecture 2. In order to make use of this concept in the story, I designed the quantum seals as small objects that can be carried by the characters in their pockets. Also, I designed the escape pod to count the number of valid seals instead of the actual number of people inside the pod. However, both of these designs are fictional. In real life, Wiesner's quantum money requires quantum memory and secret bases known to the bank, making it extremely difficult to develop a device as small and convenient as the quantum seal in the game."
           }
         },
         {
           "item": {
             "zh": "简化的 BB84 终端与 6 行样本",
-            "en": "The simplified BB84 terminal and six-row sample"
+            "en": "The BB84 Terminal and the Six-row Sample"
           },
           "detail": {
             "zh": "现实中的 BB84 仍需要光收发设备和光路，本作简化了终端与中继设施的实现；6 行样本则是为了让玩家亲手筛同基比特而做的教学简化。终端“无密钥不发送、正文留本地”也是本作的设备规则，不是 QKD 的物理必然。",
-            "en": "Real-world BB84 still requires optical transmitter/receiver hardware and an optical path; this story simplifies the terminal and relay implementation, and uses a six-row sample as a teaching aid so the player can sift matching bases by hand. The terminal rule 'no key, no send, body retained locally' is this story's device design, not a physical necessity of QKD."
+            "en": "In real life, the implementation of BB84 requires equipment to send and receive photons, as well as an optical channel for transmission. Since the detailed implementation of such equipment is not the main focus of the game, I simplified the design of the terminal and the relay.\n\nAlso, in order to help players better understand how BB84 works, I included a sample containing only six rows, allowing players to go through the process of basis sifting by themselves. The rule that the terminal will keep the message locally if no key is generated is also a design I added to the game. It is not a necessary feature of BB84."
           }
         },
         {
           "item": {
             "zh": "简化读数为 75.0% 的贝尔门禁",
-            "en": "The simplified 75.0% Bell-gate readout"
+            "en": "The Simplified Bell-gate Result"
           },
           "detail": {
             "zh": "真实贝尔检验需要大量重复轮次与误差棒，课件也强调“play the game many times”；有限局数下经典策略仍可能靠随机涨落偶然超过 78%。案中门禁界面把多轮统计压缩成一个不带误差棒的 75.0% 读数，是为了推理节奏而做的戏剧简化。",
-            "en": "A real Bell test requires many repeated rounds and error bars—as the lecture stresses, \"play the game many times\"; over a small finite sample, a classical strategy can still exceed 78% by chance. Compressing a multi-round test into a single clean 75.0% readout without error bars is a dramatic simplification for pacing."
+            "en": "As mentioned in Lecture 4, in order to get a reliable result from the CHSH game, it is necessary to play the game many times. If the number of rounds is small, there is still a possibility for a classical strategy to achieve a winning rate higher than 78% by chance.\n\nHowever, considering that the main purpose of this part of the game is to introduce the classical bound to players, I chose to directly show a result of 75.0% without providing the detailed results of each round or the corresponding error bars. Showing too much statistical information may make it more difficult for players to follow the investigation."
           }
         },
         {
           "item": {
             "zh": "舱内震动与外壳防拆日志",
-            "en": "The chamber vibration log and shell tamper log"
+            "en": "The Vibration Log and the Shell Tamper Log"
           },
           "detail": {
             "zh": "真实封存室会有环境与防拆传感器，但不会刚好把 20:05:07、20:05:31、20:05:50 记得这么整齐。这些时间戳是为公平推理设计的。",
-            "en": "A real vault would have environmental and tamper sensors, but not ones that conveniently record 20:05:07, 20:05:31, and 20:05:50. The timestamps are designed for fair-play deduction."
+            "en": "Although environmental sensors and tamper detection systems are widely available in real life, the specific timestamps shown in the game, including 20:05:07, 20:05:31 and 20:05:50, are deliberately designed by me. The reason why I included these records is to provide enough information for players to figure out the order of events that happened that night, making it possible for them to reach the final conclusion based on the evidence provided in the game."
           }
         },
         {
           "item": {
             "zh": "两座渡舱与一夜裁定",
-            "en": "The two-seat pod and the one-night tribunal"
+            "en": "The Two-seat Escape Pod and the Tribunal"
           },
           "detail": {
             "zh": "真实设施不会在风暴夜让囚犯互相投票决定谁上救生舱。两座渡舱、三票裁定、“不搜身”的看守，都是封闭空间悬疑的舞台设定。",
-            "en": "No real facility would let detainees vote on who boards a lifeboat during a storm. The two-seat pod, the three-vote tribunal, and the Warden who does not search pockets are the stage machinery of a locked-room mystery."
+            "en": "It is rather unrealistic for a detention facility to allow prisoners to decide who can get on an escape pod through voting, especially during an emergency. However, I included the two-seat escape pod and the three-vote rule in order to create conflicts between the characters. Also, I deliberately designed the Warden not to check the items inside each character's pockets, since otherwise the mystery could be solved before the investigation even starts."
           }
         },
         {
           "item": {
             "zh": "退相干的“瞬时”压缩",
-            "en": "The compressed 'instant' of decoherence"
+            "en": "The Timescale of Decoherence"
           },
           "detail": {
             "zh": "宏观物体的退相干极快，但不是数学上的瞬时；故事把“环境记录已经形成”压缩成一瞬，是为了让时间线可读。",
-            "en": "Decoherence for macroscopic objects is extremely fast but not mathematically instantaneous; the story compresses 'the environmental record already exists' into an instant so the timeline stays readable."
+            "en": "Although decoherence in macroscopic systems happens extremely fast, it does not happen in literally zero time. In the game, I simplified this process by treating the environmental record as already established at the time of the impact. Since the exact time needed for decoherence is not essential to solving the case, I decided not to explain it in detail, making the timeline of the incident easier for players to understand."
           }
         }
       ],
