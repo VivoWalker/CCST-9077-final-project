@@ -211,8 +211,8 @@
           "en": "Ema Sakuraba"
         },
         "personality": {
-          "zh": "认真、容易自责，越害怕越会把话说直。她不擅长漂亮的推理，只擅长盯住一个对不上的地方不放。",
-          "en": "Earnest and quick to blame herself. The more scared she gets, the blunter she talks. She isn't a flashy detective—she just won't let go of a detail that doesn't add up."
+          "zh": "认真，又容易自责，越紧张话反而说得越直。她不擅长漂亮的推理，但只要发现哪里对不上，就绝对不会松口。",
+          "en": "Earnest and quick to blame herself; the more nervous she gets, the blunter she sounds. She isn't one for flashy deductions—she just refuses to let go once something doesn't add up."
         },
         "trait": {
           "zh": "通信维修出身，能从终端日志里看出别人忽略的时序。",
@@ -236,8 +236,8 @@
           "en": "Miria Saeki"
         },
         "personality": {
-          "zh": "温柔、爱开玩笑，习惯把危险留给自己。她不是不会害怕，只是觉得让别人害怕更麻烦。",
-          "en": "Gentle and teasing, always keeping the dangerous part for herself. It's not that she isn't scared—she just hates making everyone else worry."
+          "zh": "温柔，平时爱开点小玩笑，总习惯把麻烦和危险揽到自己身上。她不是不怕，只是不想让别人跟着提心吊胆。",
+          "en": "Gentle and quick with a light joke, with a habit of taking the risky jobs herself. It's not that she isn't scared—she just hates making everyone else worry."
         },
         "trait": {
           "zh": "封存技术员。她能在完全黑暗的封存室里待上一整晚，只要耳机里有声音。",
@@ -261,8 +261,8 @@
           "en": "Anan Natsume"
         },
         "personality": {
-          "zh": "轻、怯、先道歉再提要求。她记得住每个人的值班表，也记得住谁曾经被留下。",
-          "en": "Soft-spoken, timid, always apologizing before asking for anything. She remembers everyone's shift schedule—and everyone who was ever left behind."
+          "zh": "说话总是轻轻的，开口先道歉，再小心翼翼地提要求。她记得住每个人的排班，也忘不了谁曾经被留下来。",
+          "en": "Soft-spoken and timid, always apologizing before she asks for anything. She remembers everyone's shift schedule—and never forgets who got left behind."
         },
         "trait": {
           "zh": "档案员。她最怕的一句话是“你先留一下”。",
@@ -286,12 +286,12 @@
           "en": "Nanoka Kurobe"
         },
         "personality": {
-          "zh": "短句、毒舌、不解释。被冤枉时不喊冤，只把事实摆出来，像在报故障码。",
-          "en": "Short sentences, sharp tongue, zero excuses. When accused, she doesn't plead—she lays out facts like fault codes."
+          "zh": "话很少，嘴有点硬，从不替自己辩解。就算被冤枉也不会急着喊冤，只把事实一条条摆出来。",
+          "en": "Short-spoken, blunt, and allergic to making excuses. Even when accused, she doesn't plead—she just lays out the facts one by one."
         },
         "trait": {
-          "zh": "设备管理员。她熟悉每一扇门，却不擅长打开一个人的话。",
-          "en": "Equipment manager. She knows every door in the station, and has no idea how to open up to people."
+          "zh": "设备管理员。站里每一扇门她都摸得一清二楚，唯独不太会跟人敞开心扉。",
+          "en": "Equipment manager. She knows every door in the station inside out, even if she has no idea how to open up to people."
         },
         "notes": [
           {
@@ -311,8 +311,8 @@
           "en": "The Warden"
         },
         "personality": {
-          "zh": "干燥、礼貌、带笑意的官僚腔。他不撒谎，但会选择先给你看哪一页记录。",
-          "en": "Dry, polite, bureaucratically amused. He never lies—he just decides which page of the record to show you first."
+          "zh": "客气、平淡，总带着点事不关己的笑意。他从不撒谎，只是会自己挑好顺序，决定先把哪一页记录拿给你看。",
+          "en": "Polite, detached, and faintly amused, like a clerk watching a routine drill. He never lies—he just decides which page of the file to hand you first."
         },
         "trait": {
           "zh": "七号中继站唯一的管理者。他的员工印记能开所有门，除了渡舱。",
@@ -360,8 +360,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "艾玛发给米莉亚：『20:00 我下去替你。我到了按门铃，你听见就开。』0% 误码，已送达。",
-          "en": "Ema to Miria: 'I'll come down at 20:00. I'll ring when I get there; open up when you hear it.' Zero errors. Delivered."
+          "zh": "艾玛发给米莉亚：『20:00 我下去换你。到了就按门铃，你听见再开。』误码 0%，已送达。",
+          "en": "Ema to Miria: 'I'll come down at 20:00 to take over. I'll ring the bell when I get there—open up when you hear it.' Zero errors. Delivered."
         }
       },
       "ev_bb84_log": {
@@ -382,8 +382,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "米莉亚终端里的草稿：『安安刚才在门外，又来要我的印记。我没给。她说我不开门她就不走。……』状态：19:40 发送失败，最后编辑 19:55。",
-          "en": "Draft on Miria's terminal: 'Anan was outside just now, asking for my seal again. I said no. She said she won't leave until I open up. ...' Status: 19:40 send failed; last edited 19:55."
+          "zh": "米莉亚终端里的草稿：『安安刚才又来门外了，问我要印记。我没给。她说我不开门她就不走……』状态：19:40 发送失败，最后编辑 19:55。",
+          "en": "Draft on Miria's terminal: 'Anan came by the door again just now, asking for my seal. I told her no. She said she's not leaving until I open up...' Status: 19:40 send failed; last edited 19:55."
         }
       },
       "ev_intercom": {
@@ -437,8 +437,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "外壳 S-02，登记人夏目安安。防拆封条于 20:05:50 被开启（比米莉亚外壳 S-04 晚 19 秒）；壳内究竟装着哪枚印记，需经读取器清点核验。",
-          "en": "Shell S-02, registered to Anan Natsume. Tamper seal opened at 20:05:50 (19 seconds after Miria's shell S-04); a reader census is required to verify which seal is inside."
+          "zh": "外壳 S-02，登记人夏目安安。防拆封条在 20:05:50 被撬开（比米莉亚的外壳 S-04 晚了 19 秒）；里面到底装着哪枚印记，得用读取器清点才能确认。",
+          "en": "Shell S-02, registered to Anan Natsume. Its tamper seal was opened at 20:05:50—19 seconds after Miria's shell S-04. Only a reader census can tell which seal is actually inside."
         }
       },
       "ev_module": {
@@ -536,8 +536,8 @@
         },
         "unlockedByDefault": false,
         "summary": {
-          "zh": "外壳 S-02：登记人夏目安安，防拆 20:05:50（外壳可更换，不具证明力）。印记 C-04（MIRIA-04）：登记人佐伯米莉亚，多比特秘密基校验通过，高可信度确认为原件而非复制品。",
-          "en": "Shell S-02: registered to Anan Natsume, tamper at 20:05:50 (a shell is replaceable and proves nothing). Seal C-04 (MIRIA-04): registered to Miria Saeki, passed multi-qubit secret-basis verification—high-confidence authentication as the genuine original, not a copy."
+          "zh": "外壳 S-02：登记人夏目安安，防拆时间 20:05:50（外壳随时能换，说明不了里面的芯是谁的）。印记 C-04（MIRIA-04）：登记人佐伯米莉亚，通过多比特秘密基校验，可以高度确信是原件而非仿造品。",
+          "en": "Shell S-02: registered to Anan Natsume, tampered at 20:05:50 (a shell can be swapped, so it proves nothing on its own). Seal C-04 (MIRIA-04): registered to Miria Saeki, passed multi-qubit secret-basis verification—overwhelming confidence it is the genuine original, not a fake."
         }
       }
     },
@@ -633,94 +633,94 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "台风“白鹿”登陆第三个小时，七号中继站的主链路断了。",
-            "en": "Three hours after Typhoon Bailu made landfall, Beacon 7 lost its main link."
+            "zh": "台风“白鹿”登陆后的第三个小时，七号中继站和外界的主链路彻底断了。",
+            "en": "Three hours after Typhoon Bailu made landfall, Beacon 7 lost its main link to the outside."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "广播里只剩一句：救援船 06:00 到，B1F 会在 22:00 被风暴潮淹没。",
-            "en": "The broadcast kept repeating one line: rescue boat at 06:00; B1F floods at 22:00."
+            "zh": "应急广播一遍又一遍重复着同一句话：救援船明早 06:00 才到，而 B1F 在今晚 22:00 就会被风暴潮淹没。",
+            "en": "The emergency broadcast kept looping the same line: the rescue boat wouldn't arrive until 06:00, and B1F would flood by 22:00."
           }
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "规矩我只说一遍。渡舱两个座位，两枚印记，21:30 自动发射。",
-            "en": "I'll say this once. The pod has two seats, takes two seals, and launches at 21:30."
+            "zh": "那么，规矩我就只说一遍了。渡舱只有两个座位，认两枚有效印记，21:30 准时自动发射。",
+            "en": "Now then, I'll only go over the rules once. The pod has two seats, takes two valid seals, and launches automatically at 21:30."
           },
           "sprite": "smug"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "舱门只数印记，不数心跳。你们谁坐进去，它不管。",
-            "en": "It counts seals, not heartbeats. It doesn't care who sits inside."
+            "zh": "舱门只认印记，不管里面坐了谁，也不查心跳。各位自己安排就好。",
+            "en": "The hatch only checks the seals—not who's sitting inside, and certainly not whether they have a pulse. I'll leave the arrangements to you."
           },
           "sprite": "smug"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "按规程，裁定结束前舱门锁死。有责者没收印记。还有——我不搜身。",
-            "en": "Per protocol, the hatch stays locked until the tribunal ends. Whoever's found responsible forfeits their seal. Oh—and I don't search pockets."
+            "zh": "按规程，裁定结束前渡舱一律锁死，被判有责的人要没收印记。啊，顺带一提——我可是不搜身的哦。",
+            "en": "Per protocol, the hatch stays locked until the tribunal is over, and whoever's found responsible loses their seal. Oh, by the way—I don't search pockets."
           },
           "sprite": "amused"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（四个人，两个位置。）",
-            "en": "(Four of us. Two seats.)"
+            "zh": "（四个人……可是座位只有两个……）",
+            "en": "(Four of us... and only two seats...)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "miria",
           "text": {
-            "zh": "典狱长，能不能……先给我们一点时间？",
-            "en": "Warden, could we... have a little time first?"
+            "zh": "那个，典狱长……能不能先给我们一点时间商量一下呀？",
+            "en": "Um, Warden... could you give us a little time to talk this over first?"
           },
           "sprite": "worried"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "时间？21:30 之前，都是你们的。",
-            "en": "Time? You've got until 21:30."
+            "zh": "时间？请便。21:30 之前，时间都是各位的。",
+            "en": "Time? By all means. Up until 21:30, it's all yours."
           },
           "sprite": "smug"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "两枚印记。两个人走，两个人留。",
-            "en": "Two seals. Two leave, two stay."
+            "zh": "……两枚印记。也就是说，两个人走，两个人留。",
+            "en": "...Two seals. Which means two of us leave, and two stay."
           },
           "sprite": "cold"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "（小声）对不起，我怎样都行……你们决定就好。",
-            "en": "(quietly) Sorry—I'm fine with whatever... You guys decide."
+            "zh": "（小声）对、对不起……我怎样都可以的……你们决定就好……",
+            "en": "(quietly) S-sorry... I'm okay with whatever... You guys can decide..."
           },
           "sprite": "quiet"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "四个人，两个位置。最合理的解释，是两个人早就说好了。",
-            "en": "Four people, two seats. The simplest explanation is that two of you already made a deal."
+            "zh": "四个人分两个位置，怎么想，最省事的办法也是先有两个人悄悄说好嘛。",
+            "en": "Four people, two seats. Realistically, the easiest way out is for two of you to have already cut a deal."
           },
           "sprite": "amused"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（他在看我们互相怀疑。别上当。）",
-            "en": "(He's watching us turn on each other. Don't take the bait.)"
+            "zh": "（他是故意这么说的……想挑拨我们互相猜疑。不能上当！）",
+            "en": "(He's doing this on purpose... trying to make us turn on each other. Don't fall for it!)"
           },
           "sprite": "determined"
         }
@@ -735,92 +735,92 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "19:05。会客厅的长桌上，晚饭没人动。",
-            "en": "19:05. Dinner sat untouched on the long table in the lounge."
+            "zh": "19:05。会客厅的长桌上摆着晚饭，却几乎没人动筷子。",
+            "en": "19:05. Dinner was laid out along the lounge table, barely touched."
           }
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "米莉亚，你今晚还要去封存室？",
-            "en": "Miria, you're still going to the vault tonight?"
+            "zh": "米莉亚，你今晚还打算下封存室？",
+            "en": "Miria. You're still going down to the vault tonight?"
           },
           "sprite": "cold"
         },
         {
           "speaker": "miria",
           "text": {
-            "zh": "核心的真空封条下午报警了。总得有人去。",
-            "en": "The core's vacuum seal tripped this afternoon. Someone's got to check it."
+            "zh": "核心的真空封条下午报警了嘛。总得有人下去看一眼呀。",
+            "en": "The core's vacuum seal tripped this afternoon, remember? Someone's gotta go check on it."
           },
           "sprite": "smile"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "那你的印记呢？也带进去？",
-            "en": "And your seal? You're taking that in too?"
+            "zh": "那你的印记呢，也带下去？",
+            "en": "And your seal? You're taking that down with you?"
           },
           "sprite": "serious"
         },
         {
           "speaker": "miria",
           "text": {
-            "zh": "站规写着要随身带着呢。",
-            "en": "Station rules—supposed to keep it on me."
+            "zh": "站规说要随身带着嘛，我也没办法呀。",
+            "en": "Station rules say we have to keep them on us. Can't really help it."
           },
           "sprite": "smile"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "走不了，就别占着印记。",
-            "en": "If you can't leave, don't waste a seal."
+            "zh": "要是走不了，就别占着印记。",
+            "en": "If you're not getting on that pod, don't hold onto a seal."
           },
           "sprite": "cold"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "米莉亚没接话，把汤匙放下，笑了一下。",
-            "en": "Miria didn't answer. She set her spoon down and gave a small smile."
+            "zh": "米莉亚没有顶嘴，只是轻轻放下汤匙，笑了笑。",
+            "en": "Miria didn't argue. She just set her spoon down and gave a small smile."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "奈叶香！",
-            "en": "Nanoka!"
+            "zh": "奈叶香！你怎么能这么说！",
+            "en": "Nanoka! How can you say that?!"
           },
           "sprite": "worried"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "我说的是事实。",
-            "en": "Just stating a fact."
+            "zh": "我只是把实话说出来而已。",
+            "en": "I'm just saying it like it is."
           },
           "sprite": "cold"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "安安坐在角落里没出声，手指一直绞着袖口。",
-            "en": "Anan sat in the corner without a word, twisting her cuff."
+            "zh": "安安缩在桌角，一言不发，手指一直紧紧绞着袖口。",
+            "en": "Anan sat hunched in the corner without saying a word, twisting her cuff between her fingers."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "19:15，艾玛在走廊尽头听见安安问奈叶香：“米莉亚今晚一个人在封存室？到几点？”",
-            "en": "19:15. At the end of the corridor, Ema heard Anan ask Nanoka, \"Miria's alone in the vault tonight? Until when?\""
+            "zh": "19:15，艾玛走到走廊尽头时，碰巧听见安安低声问奈叶香：“米莉亚今晚……是一个人待在封存室吗？要待到几点？”",
+            "en": "At 19:15, walking down the end of the corridor, Ema overheard Anan quietly asking Nanoka, \"Is Miria... alone in the vault tonight? Until when?\""
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（她只是担心吧。）",
-            "en": "(She's just worried.)"
+            "zh": "（安安……大概也是在担心米莉亚吧。）",
+            "en": "(Anan's probably just worried about Miria too.)"
           },
           "sprite": "neutral"
         }
@@ -835,90 +835,90 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "早些时候，18:50，图书室。艾玛给米莉亚发了换班消息。",
-            "en": "Earlier, at 18:50, in the library. Ema sent Miria the handover message."
+            "zh": "时间再往前一点——18:50，图书室。艾玛给米莉亚发了条换班的消息。",
+            "en": "A little earlier, at 18:50, in the library—Ema had sent Miria a message about switching shifts."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "『20:00 我下去替你。我到了按门铃，你听见就开。』",
-            "en": "'I'll come down at 20:00. I'll ring when I get there; open up when you hear it.'"
+            "zh": "『20:00 我下去换你。到了就按门铃，你听见再开。』",
+            "en": "'I'll come down at 20:00 to take over. I'll ring the bell when I get there—open up when you hear it.'"
           },
           "sprite": "neutral"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "状态栏显示：已送达。误码 0%。",
-            "en": "The status read: Delivered. Zero errors."
+            "zh": "屏幕上的状态很快跳了出来：已送达，误码 0%。",
+            "en": "The status line blinked back almost right away: Delivered. Zero errors."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "她顺手翻开设施手册。§4：渡舱只认两枚有效印记，不核对人数与生命体征。",
-            "en": "She skimmed the facility manual. §4: the pod accepts two valid seals and checks neither headcount nor vitals."
+            "zh": "艾玛顺手翻开桌上的设施手册。§4 写着：渡舱只认两枚有效印记，既不核对人数，也不核对生命体征。",
+            "en": "She flipped through the facility manual on the desk. §4 read: the pod accepts two valid seals—it checks neither headcount nor vitals."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（只数印记，不数心跳……这设计也太省事了。）",
-            "en": "(Counts seals, not heartbeats... talk about cutting corners.)"
+            "zh": "（只数印记，不管人……这渡舱设计得也太草率了吧。）",
+            "en": "(It counts seals and doesn't even check for a pulse... who on earth designed this thing?)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "§6：封存室贝尔门禁。经典策略上限 75%，真印记约 85%。",
-            "en": "§6: the vault's Bell gate. Classical strategies cap at 75%; genuine seals score about 85%."
+            "zh": "再往下翻是 §6：封存室的贝尔门禁。经典策略上限 75%，真印记大约 85%。",
+            "en": "Further down was §6: the vault's Bell gate. Classical strategies cap at 75%; genuine seals score around 85%."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（75 和 85……差得不多，但差一点就是开不了。）",
-            "en": "(75 and 85... doesn't sound far apart, but close still won't open the door.)"
+            "zh": "（75% 跟 85%……听上去好像差不了多少，可真差那么一点，门也是打不开的。）",
+            "en": "(75% and 85%... doesn't sound like much of a gap, until you're standing outside a door that won't budge.)"
           },
           "sprite": "neutral"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "19:50，奈叶香抱着校准模块进来，艾玛拉着她一起跑中继诊断。",
-            "en": "19:50. Nanoka walked in with a calibration module, and Ema pulled her into a relay diagnostic."
+            "zh": "19:50，奈叶香抱着校准模块走进图书室。艾玛赶紧拉住她，请她搭把手一起跑完中继诊断。",
+            "en": "At 19:50, Nanoka walked into the library carrying a calibration module. Ema caught her by the sleeve and asked her to help run a quick relay diagnostic."
           }
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "你确定要现在跑？",
-            "en": "You sure you want to run this now?"
+            "zh": "……你确定要现在跑？",
+            "en": "...You really want to run this right now?"
           },
           "sprite": "serious"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "就十分钟。",
-            "en": "Just ten minutes."
+            "zh": "就十分钟，很快的！",
+            "en": "Just ten minutes—it'll be quick!"
           },
           "sprite": "neutral"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "十分钟变成了十四分钟。艾玛抬头看钟：20:04。",
-            "en": "Ten minutes turned into fourteen. Ema glanced at the clock: 20:04."
+            "zh": "结果十分钟硬生生拖成了十四分钟。艾玛一抬头看见墙上的钟——已经 20:04 了。",
+            "en": "Ten minutes dragged into fourteen. When Ema finally glanced up at the wall clock, it was already 20:04."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "糟了——米莉亚！",
-            "en": "Oh no—Miria!"
+            "zh": "啊……糟了！米莉亚还在下面等我！",
+            "en": "Oh no—Miria's still waiting down there!"
           },
           "sprite": "shocked"
         }
@@ -933,52 +933,52 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "20:07。艾玛冲下东侧楼梯，封存室的门关着。",
-            "en": "20:07. Ema sprinted down the east stairs. The vault door was shut."
+            "zh": "20:07，艾玛一路冲下东侧楼梯。封存室厚重的门紧闭着。",
+            "en": "By 20:07, Ema was sprinting down the east stairs. The heavy vault door was shut tight."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "米莉亚？我来了！",
-            "en": "Miria? I'm here!"
+            "zh": "米莉亚！对不起，我来晚了！",
+            "en": "Miria! I'm so sorry I'm late!"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "门铃响了一声，对讲机里只有风暴的杂音。",
-            "en": "The chime rang once. Only storm static came back over the intercom."
+            "zh": "她急忙按下门铃。铃声响过，对讲机里却只传出外面呼啸的风暴杂音。",
+            "en": "She hit the doorbell. The chime faded, and nothing came back over the intercom except the howl of storm static."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对。她不会不开门。）",
-            "en": "(No. She wouldn't just leave me standing out here.)"
+            "zh": "（不对……就算我迟到了，米莉亚也不会不给我开门的。）",
+            "en": "(Something's wrong... Even if I'm late, Miria would never just ignore me.)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "她抓起门禁旁的应急电话，打给了控制室。",
-            "en": "She grabbed the emergency phone beside the gate and called the control room."
+            "zh": "心头一紧，艾玛抓起门禁旁的应急电话，直接拨给了控制室。",
+            "en": "Her stomach dropped. She grabbed the emergency phone beside the gate and called the control room."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "20:08:20，典狱长到了。他把员工印记按在门禁上。",
-            "en": "20:08:20. The Warden arrived and pressed his staff seal against the gate."
+            "zh": "20:08:20，典狱长赶到了走廊，把员工印记按在了门禁读卡器上。",
+            "en": "At 20:08:20, the Warden arrived down the corridor and pressed his staff seal against the reader."
           }
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "让开。",
-            "en": "Stand back."
+            "zh": "麻烦让一让。",
+            "en": "Step aside, please."
           },
           "sprite": "smug"
         }
@@ -993,53 +993,53 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "20:08:30，门开了。米莉亚倒在地上，后脑有血。",
-            "en": "20:08:30. The door opened. Miria lay on the floor, blood at the back of her head."
+            "zh": "20:08:30，门开了。米莉亚倒在冰冷的地板上，后脑淌着血。",
+            "en": "At 20:08:30, the door slid open. Miria lay motionless on the cold floor, blood pooling behind her head."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "她的外壳 S-04 被撬开，里面空着。记忆模块掉在机架边，终端黑着屏。",
-            "en": "Her shell, S-04, lay pried open and empty. A memory module sat on the floor by the rack. The terminal screen was dark."
+            "zh": "她的外壳 S-04 被撬开丢在一旁，里面空荡荡的。一块记忆模块落在机架脚边，旁边的终端黑着屏。",
+            "en": "Her shell, S-04, had been pried open and tossed aside, completely empty. A heavy memory module lay by the rack, and the terminal beside it had gone dark."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "米莉亚——！",
-            "en": "Miria—!"
+            "zh": "米莉亚——！！",
+            "en": "Miria—!!"
           },
           "sprite": "shocked"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "走廊里灌满风声。便携监护仪一声一声地滴着。",
-            "en": "Wind howled down the corridor. The portable monitor beeped, steady and thin."
+            "zh": "风声从走廊尽头灌进来。便携监护仪接上之后，发出一声接一声微弱的滴响。",
+            "en": "Wind howled down the corridor. Once the portable monitor was hooked up, it began beeping—thin, faint, and steady."
           }
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "封锁 B1F。你们有二十分钟。然后，审判庭。",
-            "en": "Seal off B1F. You've got twenty minutes. Then—the tribunal."
+            "zh": "把 B1F 封锁起来吧。给各位二十分钟。时间一到，就去审判庭。",
+            "en": "Let's seal off B1F. You have twenty minutes. Once time's up, we'll gather in the tribunal."
           },
           "sprite": "amused"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "按规程，现在该开裁定了。",
-            "en": "Per protocol, we have a tribunal."
+            "zh": "按规程，出了这种事就得开裁定了呢。",
+            "en": "Per protocol, an incident like this calls for a tribunal."
           },
           "sprite": "smug"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（我晚了七分钟。我以为她只是生气。）",
-            "en": "(I was seven minutes late. I thought she was just angry.)"
+            "zh": "（我只不过晚了七分钟……刚才还在想，她是不是生我的气了……）",
+            "en": "(I was only seven minutes late... Just a minute ago I thought she was mad at me...)"
           },
           "sprite": "sad"
         }
@@ -1052,8 +1052,8 @@
       "type": "investigation_hub",
       "autoProceedOnComplete": true,
       "prompt": {
-        "zh": "20:09–20:15。封存室、走廊、图书室、会客厅必须查。",
-        "en": "20:09–20:15. Search the vault, the corridor, the library, and the lounge."
+        "zh": "20:09–20:15。封存室、地下走廊、图书室和会客厅，这四个地方必须先查一遍。",
+        "en": "20:09–20:15. Check the vault, the corridor, the library, and the lounge before the tribunal starts."
       },
       "mapLayout": {
         "floors": [
@@ -1332,8 +1332,8 @@
           {
             "speaker": "narrator",
             "text": {
-              "zh": "艾玛推开封存室的门。冷气扑面而来。",
-              "en": "Ema pushed the vault door open. Cold air hit her face."
+              "zh": "艾玛推开封存室的门，一股冷气迎面扑了过来。",
+              "en": "Ema pushed the vault door open, and a wave of cold air hit her face."
             }
           }
         ],
@@ -1342,8 +1342,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从地下走廊过来，走进封存室。",
-                "en": "Ema came from the corridor into the vault."
+                "zh": "艾玛离开地下走廊，走进了封存室。",
+                "en": "Ema left the corridor and stepped into the vault."
               }
             }
           ],
@@ -1351,8 +1351,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从图书室过来，走进封存室。",
-                "en": "Ema came from the library into the vault."
+                "zh": "艾玛从图书室下来，走进了封存室。",
+                "en": "Ema came down from the library into the vault."
               }
             }
           ],
@@ -1360,8 +1360,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从会客厅过来，走进封存室。",
-                "en": "Ema came from the lounge into the vault."
+                "zh": "艾玛从会客厅下来，走进了封存室。",
+                "en": "Ema came down from the lounge into the vault."
               }
             }
           ],
@@ -1369,8 +1369,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从娱乐室过来，走进封存室。",
-                "en": "Ema came from the recreation room into the vault."
+                "zh": "艾玛从娱乐室下来，走进了封存室。",
+                "en": "Ema came down from the recreation room into the vault."
               }
             }
           ],
@@ -1378,8 +1378,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从杂物间过来，走进封存室。",
-                "en": "Ema came from the storage room into the vault."
+                "zh": "艾玛离开杂物间，走进了封存室。",
+                "en": "Ema left storage and stepped into the vault."
               }
             }
           ]
@@ -1398,8 +1398,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "封存室比走廊冷得多。核心机架低低地嗡着，盖过外面大半风声。",
-            "en": "The vault was far colder than the corridor. The core rack hummed low, muffling the storm outside."
+            "zh": "封存室比外面的走廊冷得多。核心机架低低地嗡嗡作响，把外头的风暴声压下去大半。",
+            "en": "The vault was far colder than the corridor outside. The core rack hummed low, drowning out most of the storm."
           }
         },
         {
@@ -1413,82 +1413,82 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "她蹲下来，手指悬在米莉亚肩上，不敢碰。",
-            "en": "She crouched beside Miria, hand hovering over her shoulder, afraid to touch."
+            "zh": "艾玛蹲下身，手悬在米莉亚肩头，抖了一下，始终不敢碰上去。",
+            "en": "Ema knelt beside her, hand trembling an inch above Miria's shoulder, afraid to touch her."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（后脑有伤。呼吸很浅。她还活着。）",
-            "en": "(Head wound. Shallow breathing. She's alive.)"
+            "zh": "（后脑流了好多血……呼吸也好浅。不过……她还活着，太好了……！）",
+            "en": "(So much blood... and her breathing's so shallow. Still... she's alive. Thank goodness she's alive...!)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "机架边的终端黑着。艾玛轻碰一下屏幕，画面亮起，停在一条未发送的草稿上。",
-            "en": "The terminal beside the rack was dark. Ema tapped the screen; it woke to an unsent draft."
+            "zh": "机架旁的终端黑着屏。艾玛伸手轻点了一下，屏幕亮起来，画面停在一封没发出去的草稿上。",
+            "en": "The terminal beside the rack was dark. Ema tapped the screen; it lit up on a message draft that had never been sent."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "『安安刚才在门外，又来要我的印记。我没给。她说我不开门她就不走。……』",
-            "en": "'Anan was outside just now, asking for my seal again. I said no. She said she won't leave until I open up. ...'"
+            "zh": "『安安刚才又来门外了，问我要印记。我没给。她说我不开门她就不走……』",
+            "en": "'Anan came by the door again just now, asking for my seal. I told her no. She said she's not leaving until I open up...'"
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "……",
-            "en": "..."
+            "zh": "……安安？",
+            "en": "...Anan?"
           },
           "sprite": "shocked"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "状态栏：19:40 发送失败 · 密钥校验中止 · 正文仅保留在本机。最后编辑：19:55。",
-            "en": "Status: 19:40 send failed · key check aborted · body retained on this device. Last edited: 19:55."
+            "zh": "底下的状态栏写着：19:40 发送失败 · 密钥校验中止 · 正文仅保留在本机。最后编辑时间：19:55。",
+            "en": "The status line at the bottom read: 19:40 send failed · key check aborted · body retained on this device. Last edited: 19:55."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "没发出去……",
-            "en": "It never went through..."
+            "zh": "没发出去……？",
+            "en": "It never even went through...?"
           },
           "sprite": "sad"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "米莉亚的外壳 S-04 掉在地上，防拆封条已破，壳里空着。记忆模块落在机架脚边。",
-            "en": "Miria's shell, S-04, lay on the floor, tamper seal broken, empty inside. The memory module sat at the base of the rack."
+            "zh": "脚边掉着米莉亚的外壳 S-04，防拆封条已经断了，壳里空空如也。不远处的机架脚边，滚落着那块备用记忆模块。",
+            "en": "Miria's shell, S-04, lay near Ema's feet—the tamper seal snapped, nothing inside. A few steps away, the spare memory module sat at the foot of the rack."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（19:55 她还在写。20:08 门开的时候，她就已经……）",
-            "en": "(She was still writing at 19:55. By the time the door opened at 20:08, she was already...)"
+            "zh": "（19:55 她还在写这封消息……可等到 20:08 门打开的时候，她就已经倒在这里了……）",
+            "en": "(She was still typing this at 19:55... and by the time we got the door open at 20:08, she was already...)"
           },
           "sprite": "sad"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "舱内日志：20:04:12 内侧手动开门；20:05:07 震动 8.3 倍；20:05:31 外壳 S-04 防拆；20:06:40 内门自动上锁。",
-            "en": "Chamber log: 20:04:12 inner manual release; 20:05:07 vibration 8.3×; 20:05:31 shell S-04 tamper; 20:06:40 inner door auto-locked."
+            "zh": "舱内日志清晰地列着几行时间：20:04:12 内侧手动开门；20:05:07 震动 8.3 倍；20:05:31 外壳 S-04 防拆；20:06:40 内门自动上锁。",
+            "en": "The chamber log listed four timestamps: 20:04:12 inner manual release; 20:05:07 vibration 8.3×; 20:05:31 shell S-04 tamper; 20:06:40 inner door auto-locked."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（门是从里面开的。她给谁开了门？）",
-            "en": "(Opened from the inside. Who did she let in?)"
+            "zh": "（门是从里面拉开的……米莉亚，你当时到底给谁开了门？）",
+            "en": "(It was opened from the inside... Miria, who did you let in?)"
           },
           "sprite": "determined"
         }
@@ -1513,8 +1513,8 @@
           {
             "speaker": "narrator",
             "text": {
-              "zh": "艾玛走回地下走廊。奈叶香还站在那里。",
-              "en": "Ema walked back into the corridor. Nanoka was still there."
+              "zh": "艾玛走回地下走廊，奈叶香还站在原地。",
+              "en": "Ema stepped back into the corridor. Nanoka was still standing there."
             }
           }
         ],
@@ -1523,8 +1523,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从封存室过来，走进地下走廊。",
-                "en": "Ema came from the vault into the corridor."
+                "zh": "艾玛走出封存室，回到地下走廊。",
+                "en": "Ema stepped out of the vault into the corridor."
               }
             }
           ],
@@ -1532,8 +1532,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从图书室过来，走进地下走廊。",
-                "en": "Ema came from the library into the corridor."
+                "zh": "艾玛从图书室下来，走进了地下走廊。",
+                "en": "Ema came down from the library into the corridor."
               }
             }
           ],
@@ -1541,8 +1541,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从会客厅过来，走进地下走廊。",
-                "en": "Ema came from the lounge into the corridor."
+                "zh": "艾玛从会客厅下来，走进了地下走廊。",
+                "en": "Ema came down from the lounge into the corridor."
               }
             }
           ],
@@ -1550,8 +1550,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从娱乐室过来，走进地下走廊。",
-                "en": "Ema came from the recreation room into the corridor."
+                "zh": "艾玛从娱乐室下来，走进了地下走廊。",
+                "en": "Ema came down from the recreation room into the corridor."
               }
             }
           ],
@@ -1559,8 +1559,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从杂物间过来，走进地下走廊。",
-                "en": "Ema came from the storage room into the corridor."
+                "zh": "艾玛离开杂物间，走进了地下走廊。",
+                "en": "Ema left storage and stepped into the corridor."
               }
             }
           ]
@@ -1579,79 +1579,79 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "奈叶香靠在走廊墙上，袖口沾着搬运模块的灰。",
-            "en": "Nanoka leaned against the corridor wall, her cuff gray with module dust."
+            "zh": "奈叶香背靠着走廊墙壁站在那儿，袖口还沾着搬运模块时蹭上的灰。",
+            "en": "Nanoka stood leaning against the corridor wall, gray dust from the equipment racks still on her cuff."
           }
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "要怀疑就怀疑。我只说一遍。",
-            "en": "If you want to suspect me, go ahead. I'm only saying this once."
+            "zh": "想怀疑我就直说。但我只讲一遍。",
+            "en": "If you're here to suspect me, go ahead. I'm only going through this once."
           },
           "sprite": "cold"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "我不是来怀疑你的。我只想知道，今晚到底按什么顺序发生的。",
-            "en": "I'm not accusing you. Just tell me what happened tonight, from the beginning."
+            "zh": "我、我不是来怀疑你的！我只是想把今晚的事理清楚，看看都是按什么顺序发生的。",
+            "en": "I-I'm not here to accuse you! I just want to piece tonight together—figure out what happened and when."
           },
           "sprite": "neutral"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "19:20 我来还校准模块，隔门跟米莉亚说了两句。19:45 去图书室。20:04 跟你一起离开。20:05 到 20:07，我在杂物间。",
-            "en": "19:20, returned the calibration module and spoke to Miria through the door. 19:45, library. 20:04, left with you. 20:05 to 20:07, storage."
+            "zh": "19:20 我来还校准模块，隔着门跟米莉亚说了两句。19:45 上图书室，20:04 跟你一起离开。20:05 到 20:07，我一直待在杂物间。",
+            "en": "At 19:20 I returned the calibration module and talked to Miria through the door. At 19:45 I went up to the library, and left with you at 20:04. From 20:05 to 20:07, I was in storage."
           },
           "sprite": "serious"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "20:07:20 你在走廊看见我？",
-            "en": "And you saw me in the corridor at 20:07:20?"
+            "zh": "然后 20:07:20，你在走廊里看见我了？",
+            "en": "And then at 20:07:20, you saw me in the corridor?"
           },
           "sprite": "worried"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "你站在门口，按门铃。我就出来了。",
-            "en": "You were at the gate, ringing. I came out."
+            "zh": "嗯。你正站在门口按门铃，我就走出来了。",
+            "en": "Yeah. You were standing at the gate ringing the bell, so I came out."
           },
           "sprite": "cold"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "19:15 那会儿，安安问了你什么？",
-            "en": "What did Anan ask you at 19:15?"
+            "zh": "对了……19:15 那会儿，安安在走廊问了你什么？",
+            "en": "Wait... back at 19:15, what was Anan asking you in the corridor?"
           },
           "sprite": "neutral"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "她问米莉亚今晚是不是一个人。我答了。我又不知道她要干什么。",
-            "en": "She asked if Miria was alone tonight. I told her. How was I supposed to know what she'd do?"
+            "zh": "她问我米莉亚今晚是不是一个人。我如实答了。……我哪知道她打的什么主意。",
+            "en": "She asked if Miria was alone tonight. I told her yes. ...How was I supposed to know what she was up to?"
           },
           "sprite": "serious"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（她一句都没替自己辩解。）",
-            "en": "(She didn't make a single excuse for herself.)"
+            "zh": "（……她居然连一句替自己开脱的话都没说。）",
+            "en": "(...She didn't even try to defend herself.)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "要查就查门。门比我诚实。",
-            "en": "Check the door. It's more honest than I am."
+            "zh": "不信的话，去查门禁吧。机器总不会撒谎。",
+            "en": "If you want proof, check the door logs. Machines don't lie."
           },
           "sprite": "cold"
         }
@@ -1674,8 +1674,8 @@
           {
             "speaker": "narrator",
             "text": {
-              "zh": "艾玛回到图书室。中继档案还亮着。",
-              "en": "Ema returned to the library. The relay archive was still lit."
+              "zh": "艾玛回到图书室，中继档案的屏幕还亮着。",
+              "en": "Ema came back into the library. The relay archive screen was still lit."
             }
           }
         ],
@@ -1684,8 +1684,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从封存室过来，走进图书室。",
-                "en": "Ema came from the vault into the library."
+                "zh": "艾玛从封存室上来，走进了图书室。",
+                "en": "Ema came up from the vault into the library."
               }
             }
           ],
@@ -1693,8 +1693,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从地下走廊过来，走进图书室。",
-                "en": "Ema came from the corridor into the library."
+                "zh": "艾玛从地下走廊上来，走进了图书室。",
+                "en": "Ema came up from the corridor into the library."
               }
             }
           ],
@@ -1702,8 +1702,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从会客厅过来，走进图书室。",
-                "en": "Ema came from the lounge into the library."
+                "zh": "艾玛从会客厅上来，走进了图书室。",
+                "en": "Ema came up from the lounge into the library."
               }
             }
           ],
@@ -1711,8 +1711,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从娱乐室过来，走进图书室。",
-                "en": "Ema came from the recreation room into the library."
+                "zh": "艾玛离开娱乐室，走进了图书室。",
+                "en": "Ema left the recreation room and stepped into the library."
               }
             }
           ],
@@ -1720,8 +1720,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从杂物间过来，走进图书室。",
-                "en": "Ema came from the storage room into the library."
+                "zh": "艾玛从杂物间上来，走进了图书室。",
+                "en": "Ema came up from storage into the library."
               }
             }
           ]
@@ -1740,81 +1740,81 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "图书室的中继档案还亮着。艾玛调出今晚的会话列表。",
-            "en": "The relay archive was still up on the screen. Ema pulled up tonight's session list."
+            "zh": "图书室里的中继档案还亮着屏。艾玛走过去，调出了今晚的全部会话记录。",
+            "en": "The relay archive in the library was still up on screen. Ema stepped over and pulled up tonight's session list."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "18:50，EMA-01 → MIRIA-04：0% 误码，已送达。",
-            "en": "18:50, EMA-01 → MIRIA-04: zero errors, delivered."
+            "zh": "第一条：18:50，EMA-01 → MIRIA-04，误码 0%，已送达。",
+            "en": "First entry: 18:50, EMA-01 → MIRIA-04—zero errors, delivered."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "19:40，MIRIA-04 → EMA-01：25% 误码，密钥校验中止。",
-            "en": "19:40, MIRIA-04 → EMA-01: 25% errors, key check aborted."
+            "zh": "下面还有一条：19:40，MIRIA-04 → EMA-01，误码 25%，密钥校验中止。",
+            "en": "Right below it: 19:40, MIRIA-04 → EMA-01—25% errors, key check aborted."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "19:40……是米莉亚发给我的？",
-            "en": "19:40... Miria sent me something?"
+            "zh": "19:40……？米莉亚当时给我发过消息？",
+            "en": "19:40...? Miria tried to message me?"
           },
           "sprite": "shocked"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "状态栏写着：正文仅保留在发送方本机。艾玛想起手册的页边注：连点会话五次，可以调出 BB84 诊断样本。",
-            "en": "The status read: body retained on the sender's device. Ema remembered the margin note: tap a session five times to open the BB84 diagnostic."
+            "zh": "状态栏写着“正文仅保留在发送方本机”。艾玛突然想起手册页边那行小字——连点会话五次，就能调出 BB84 诊断样本。",
+            "en": "The status read \"body retained on the sender's device.\" Then Ema remembered a small note in the manual's margin: tap a session five times to pull up the BB84 diagnostic sample."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（是四次还是五次来着……试试吧。）",
-            "en": "(Four taps or five... let's see.)"
+            "zh": "（是点四次还是五次来着……算了，先点点看！）",
+            "en": "(Was it four taps or five...? Whatever, let's try it!)"
           },
           "sprite": "determined"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "手册摊在桌上：§4 渡舱只数印记；§6 贝尔门禁；§7 练习卡。",
-            "en": "The manual lay open: §4 pod counts seals; §6 Bell gate; §7 practice cards."
+            "zh": "旁边的设施手册还摊在桌上：§4 写着渡舱只数印记，§6 是贝尔门禁，§7 是练习卡。",
+            "en": "The facility manual was still open on the desk: §4 on the pod counting seals, §6 on the Bell gate, and §7 on the practice cards."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "终端日志：ANAN-02，19:20–19:28，打开 §4、§7。§6 没有被打开过。",
-            "en": "Terminal log: ANAN-02, 19:20–19:28, opened §4 and §7. §6 was never opened."
+            "zh": "艾玛顺便扫了一眼终端查阅日志：ANAN-02 在 19:20–19:28 打开过 §4 和 §7，但 §6 从头到尾没点开过。",
+            "en": "Ema glanced at the terminal's viewing log: ANAN-02 had opened §4 and §7 between 19:20 and 19:28, but §6 was never touched."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（她查了渡舱规则，也查了练习卡……唯独没看门禁。）",
-            "en": "(She checked the pod rules and the practice cards... everything except the gate.)"
+            "zh": "（渡舱规则看了，练习卡也看了……偏偏把门禁那一节跳过去了？）",
+            "en": "(She checked the pod rules and the practice cards... why skip the section on the gate?)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "另一条日志：EMA-01 与 NANOKA-03，19:50–20:04，中继诊断。",
-            "en": "Another log: EMA-01 and NANOKA-03, 19:50–20:04, relay diagnostic."
+            "zh": "再往下还有另一条记录：EMA-01 和 NANOKA-03，19:50–20:04，中继诊断。",
+            "en": "One line further down: EMA-01 and NANOKA-03, 19:50–20:04, relay diagnostic."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（那十四分钟，奈叶香一直都在我旁边。）",
-            "en": "(Nanoka was right next to me those whole fourteen minutes.)"
+            "zh": "（那十四分钟里，奈叶香一直就在我身边，哪儿也没去。）",
+            "en": "(Nanoka was right next to me those whole fourteen minutes—she didn't go anywhere.)"
           },
           "sprite": "neutral"
         }
@@ -1968,8 +1968,8 @@
         ]
       },
       "resultText": {
-        "zh": "4 组同基样本里有 1 位不一致——25%。密钥协商中止，正文没有发出。注意：台风噪声和窃听都可能造成误码，不能凭误码指认窃听者。",
-        "en": "One mismatch in four same-basis bits—25%. The key exchange aborted and the body was never sent. Note: storm noise and eavesdropping can both cause errors; the error rate alone cannot identify an eavesdropper."
+        "zh": "4 组同基样本里对不上的有 1 位——误码 25%。密钥协商就此中止，正文根本没发出去。不过要注意：台风噪声和窃听都会带来误码，光靠误码率，没法指认有人窃听。",
+        "en": "One mismatch out of four same-basis bits—a 25% error rate. The key exchange aborted, and the message was never sent. Keep in mind, though: storm noise and eavesdropping both cause errors, so the error rate alone can't point to an eavesdropper."
       },
       "nextScene": "inv_library_done"
     },
@@ -1990,39 +1990,39 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "4 个同基，1 个错。25%。",
-            "en": "Four same-basis bits, one wrong. Twenty-five percent."
+            "zh": "4 个同基比特里错了 1 个……果然是 25%。",
+            "en": "One wrong out of four same-basis bits... twenty-five percent."
           },
           "sprite": "determined"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "中继噪声日志从 19:38 起一路飙升，整条链路都被风暴灌满了噪声。",
-            "en": "The relay noise log had spiked since 19:38. The storm was burying the link in static."
+            "zh": "旁边中继噪声日志的曲线从 19:38 起一路往上蹿，整条链路都被风暴的杂讯灌满了。",
+            "en": "Beside it, the relay noise graph had been spiking since 19:38—the storm was drowning the whole link in static."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "所以那条消息……根本没发出来。",
-            "en": "So that message... never even went out."
+            "zh": "也就是说，那条消息……压根就没发出来。",
+            "en": "So that message... never even made it out."
           },
           "sprite": "sad"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（19:40 她想给我发消息……她一直在等我。）",
-            "en": "(She tried to message me at 19:40... She was waiting for me.)"
+            "zh": "（19:40 的时候，米莉亚想找我……她一直在等我下去啊……）",
+            "en": "(She was trying to reach me at 19:40... She waited for me the whole time...)"
           },
           "sprite": "sad"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "艾玛把诊断页存进手册。屏幕角落里，那个红色的“25%”还亮着。",
-            "en": "Ema saved the diagnostic page. In the corner of the screen, the red \"25%\" was still glowing."
+            "zh": "艾玛把诊断页存进手册。屏幕角落里，那个刺眼的红色“25%”还在闪着。",
+            "en": "Ema saved the diagnostic page to her handbook. In the corner of the screen, that harsh red \"25%\" kept glowing."
           }
         }
       ],
@@ -2046,8 +2046,8 @@
           {
             "speaker": "narrator",
             "text": {
-              "zh": "艾玛回到会客厅。灯只开了一半。",
-              "en": "Ema returned to the lounge. Half the lights were off."
+              "zh": "艾玛回到会客厅，灯只开了一半。",
+              "en": "Ema came back into the lounge. Only half the lights were on."
             }
           }
         ],
@@ -2056,8 +2056,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从封存室过来，走进会客厅。",
-                "en": "Ema came from the vault into the lounge."
+                "zh": "艾玛从封存室上来，走进了会客厅。",
+                "en": "Ema came up from the vault into the lounge."
               }
             }
           ],
@@ -2065,8 +2065,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从地下走廊过来，走进会客厅。",
-                "en": "Ema came from the corridor into the lounge."
+                "zh": "艾玛从地下走廊上来，走进了会客厅。",
+                "en": "Ema came up from the corridor into the lounge."
               }
             }
           ],
@@ -2074,8 +2074,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从图书室过来，走进会客厅。",
-                "en": "Ema came from the library into the lounge."
+                "zh": "艾玛从图书室下来，走进了会客厅。",
+                "en": "Ema came down from the library into the lounge."
               }
             }
           ],
@@ -2083,8 +2083,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从娱乐室过来，走进会客厅。",
-                "en": "Ema came from the recreation room into the lounge."
+                "zh": "艾玛从娱乐室下来，走进了会客厅。",
+                "en": "Ema came down from the recreation room into the lounge."
               }
             }
           ],
@@ -2092,8 +2092,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从杂物间过来，走进会客厅。",
-                "en": "Ema came from the storage room into the lounge."
+                "zh": "艾玛从杂物间上来，走进了会客厅。",
+                "en": "Ema came up from storage into the lounge."
               }
             }
           ]
@@ -2112,37 +2112,37 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "会客厅的灯只开了一半。排班板还亮着：20:00 米莉亚 / 艾玛。",
-            "en": "Only half the lounge lights were on. The shift board still glowed: 20:00 Miria / Ema."
+            "zh": "会客厅里的灯只开了一半，显得格外冷清。墙上的排班板还亮着：20:00 米莉亚 / 艾玛。",
+            "en": "Only half the lights were on in the lounge, leaving it dim and hollow. The shift board still glowed on the wall: 20:00 Miria / Ema."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（排班是公开的。谁都知道 20:00 只有米莉亚在封存室。）",
-            "en": "(The shift board is public. Everyone knew Miria would be alone at 20:00.)"
+            "zh": "（排班板就挂在大家眼前。20:00 只有米莉亚一个人在封存室，谁都知道。）",
+            "en": "(The schedule's right out in the open. Everyone knew Miria would be alone in the vault at 20:00.)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "安安坐在角落，眼睛红着，手指绞着袖口。",
-            "en": "Anan sat in the corner, eyes red, twisting her cuff."
+            "zh": "安安蜷在角落的椅子上，眼眶红红的，手指还在不停绞着袖口。",
+            "en": "Anan sat curled in a corner chair, eyes red, still twisting her sleeve between her fingers."
           }
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "对不起……我们快点投票吧。典狱长给的时间不多了。",
-            "en": "Sorry, I just... shouldn't we vote soon? The Warden didn't give us much time."
+            "zh": "对、对不起……我们是不是该快点投票了？典狱长给的时间……没剩多少了吧。",
+            "en": "S-sorry... shouldn't we hurry up and vote? The Warden didn't give us much time..."
           },
           "sprite": "nervous"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "安安，你还好吗？",
+            "zh": "安安，你没事吧？",
             "en": "Anan, are you okay?"
           },
           "sprite": "worried"
@@ -2150,39 +2150,39 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "我没事……我只是，不想再有人被留下来了。",
-            "en": "I'm fine... I just don't want anyone else left behind."
+            "zh": "我没事的……我只是，不想再看见有人被留下来了。",
+            "en": "I'm okay... I just—I don't want anyone else to get left behind."
           },
           "sprite": "crying"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "四个人，两个位置。最合理的解释，是两个人早就说好了。",
-            "en": "Four people, two seats. The simplest explanation is that two of you already made a deal."
+            "zh": "四个人，两个座位。说起来，最省事的办法，本来就是两个人提前说好嘛。",
+            "en": "Four people, two seats. Like I said—the simplest explanation is still that two of you made a deal ahead of time."
           },
           "sprite": "amused"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（安安和奈叶香？19:15 她们确实在走廊说过话。）",
-            "en": "(Anan and Nanoka? They were talking in the corridor at 19:15.)"
+            "zh": "（安安和奈叶香……？19:15 她们确实在走廊里低声说过话……）",
+            "en": "(Anan and Nanoka...? They really were talking quietly in the corridor at 19:15...)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "艾玛看向安安。安安把头低下去，避开了视线。",
-            "en": "Ema looked at Anan. Anan ducked her head and looked away."
+            "zh": "艾玛下意识看向安安。安安立刻低下头，避开了她的视线。",
+            "en": "Ema glanced over at Anan. The instant their eyes met, Anan dropped her gaze."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（她不是在难过。她是在等。）",
-            "en": "(She's not grieving. She's waiting.)"
+            "zh": "（……不对。她现在这副样子，与其说是在难过……更像是在等什么。）",
+            "en": "(...Wait. She doesn't look like someone grieving... she looks like she's waiting for something.)"
           },
           "sprite": "determined"
         }
@@ -2207,8 +2207,8 @@
           {
             "speaker": "narrator",
             "text": {
-              "zh": "艾玛推开娱乐室的门。贝尔练习台还亮着。",
-              "en": "Ema pushed the recreation-room door open. The Bell console was still on."
+              "zh": "艾玛推开娱乐室的门，角落里的贝尔练习台还亮着。",
+              "en": "Ema pushed the recreation-room door open. The Bell console in the corner was still lit."
             }
           }
         ],
@@ -2217,8 +2217,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从封存室过来，走进娱乐室。",
-                "en": "Ema came from the vault into the recreation room."
+                "zh": "艾玛从封存室上来，走进了娱乐室。",
+                "en": "Ema came up from the vault into the recreation room."
               }
             }
           ],
@@ -2226,8 +2226,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从地下走廊过来，走进娱乐室。",
-                "en": "Ema came from the corridor into the recreation room."
+                "zh": "艾玛从地下走廊上来，走进了娱乐室。",
+                "en": "Ema came up from the corridor into the recreation room."
               }
             }
           ],
@@ -2235,8 +2235,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从图书室过来，走进娱乐室。",
-                "en": "Ema came from the library into the recreation room."
+                "zh": "艾玛离开图书室，走进了娱乐室。",
+                "en": "Ema left the library and stepped into the recreation room."
               }
             }
           ],
@@ -2244,8 +2244,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从会客厅过来，走进娱乐室。",
-                "en": "Ema came from the lounge into the recreation room."
+                "zh": "艾玛从会客厅上来，走进了娱乐室。",
+                "en": "Ema came up from the lounge into the recreation room."
               }
             }
           ],
@@ -2253,8 +2253,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从杂物间过来，走进娱乐室。",
-                "en": "Ema came from the storage room into the recreation room."
+                "zh": "艾玛从杂物间上来，走进了娱乐室。",
+                "en": "Ema came up from storage into the recreation room."
               }
             }
           ]
@@ -2273,45 +2273,45 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "娱乐室的贝尔练习台还开着。卡匣里只剩一张练习卡。",
-            "en": "The Bell practice console was still on. Only one practice card remained in the case."
+            "zh": "娱乐室里的贝尔练习台还开着机，卡匣里只剩下一张练习卡。",
+            "en": "The Bell practice console in the recreation room was still powered on. Only one practice card sat in the case."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（二号卡不见了。）",
-            "en": "(Card two is missing.)"
+            "zh": "（咦……二号卡不见了？）",
+            "en": "(Wait... card two is gone?)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "终端日志：19:56:20，ANAN-02，练习卡 #2，74.9%。",
-            "en": "Terminal log: 19:56:20, ANAN-02, practice card #2, 74.9%."
+            "zh": "艾玛点开终端日志，上面留着一条不久前的记录：19:56:20，ANAN-02，练习卡 #2，74.9%。",
+            "en": "Ema checked the terminal log. A recent entry sat at the top: 19:56:20, ANAN-02, practice card #2, 74.9%."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "74.9%……她练过。",
-            "en": "74.9%... She practiced."
+            "zh": "74.9%……安安专门来这里练过？",
+            "en": "74.9%... Anan came in here to practice?"
           },
           "sprite": "shocked"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "屏幕边角有一行小字：经典策略上限 75%。",
-            "en": "A small note in the corner: classical strategy cap, 75%."
+            "zh": "屏幕角落里印着一行小字：经典策略上限 75%。",
+            "en": "Printed in fine type at the bottom corner: classical strategy cap, 75%."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（她以为 74.9% 只差一点。可门禁不认“差一点”。）",
-            "en": "(She thought 74.9% was almost there. The gate doesn't take almost.)"
+            "zh": "（她大概以为 74.9% 离过关只差一点点吧……可那扇门禁偏偏就不认什么“差一点”。）",
+            "en": "(She must've thought 74.9% was practically there... Too bad the gate doesn't grade on a curve.)"
           },
           "sprite": "determined"
         }
@@ -2335,8 +2335,8 @@
           {
             "speaker": "narrator",
             "text": {
-              "zh": "艾玛推开杂物间的门。里面只有备件和空箱。",
-              "en": "Ema pushed the storage door open. Only spares and empty crates."
+              "zh": "艾玛推开杂物间的门，里面堆着一排排备件和空箱子。",
+              "en": "Ema pushed the storage door open. Rows of spare parts and empty crates filled the room."
             }
           }
         ],
@@ -2345,8 +2345,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从封存室过来，走进杂物间。",
-                "en": "Ema came from the vault into the storage room."
+                "zh": "艾玛离开封存室，走进了杂物间。",
+                "en": "Ema left the vault and stepped into storage."
               }
             }
           ],
@@ -2354,8 +2354,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从地下走廊过来，走进杂物间。",
-                "en": "Ema came from the corridor into the storage room."
+                "zh": "艾玛离开地下走廊，走进了杂物间。",
+                "en": "Ema left the corridor and stepped into storage."
               }
             }
           ],
@@ -2363,8 +2363,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从图书室过来，走进杂物间。",
-                "en": "Ema came from the library into the storage room."
+                "zh": "艾玛从图书室下来，走进了杂物间。",
+                "en": "Ema came down from the library into storage."
               }
             }
           ],
@@ -2372,8 +2372,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从会客厅过来，走进杂物间。",
-                "en": "Ema came from the lounge into the storage room."
+                "zh": "艾玛从会客厅下来，走进了杂物间。",
+                "en": "Ema came down from the lounge into storage."
               }
             }
           ],
@@ -2381,8 +2381,8 @@
             {
               "speaker": "narrator",
               "text": {
-                "zh": "艾玛从娱乐室过来，走进杂物间。",
-                "en": "Ema came from the recreation room into the storage room."
+                "zh": "艾玛从娱乐室下来，走进了杂物间。",
+                "en": "Ema came down from the recreation room into storage."
               }
             }
           ]
@@ -2401,38 +2401,38 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "杂物间堆着备件和空箱。校准模块归还记录写着 19:20，奈叶香；门禁还记着她 20:05:02 刷进、20:07:15 刷出。",
-            "en": "Storage was stacked with spares and empty crates. The return log read 19:20, Nanoka; the door log showed her swiping in at 20:05:02 and out at 20:07:15."
+            "zh": "杂物间里堆满了备件和空箱子。登记本上写着 19:20 奈叶香归还校准模块；门禁刷卡记录里也清清楚楚记着，她 20:05:02 刷卡进来，20:07:15 出去。",
+            "en": "Storage was crammed with spare parts and empty crates. The logbook showed Nanoka returning the calibration module at 19:20, and the door reader confirmed she swiped in at 20:05:02 and back out at 20:07:15."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "她确实来过。",
-            "en": "She really was here."
+            "zh": "这么说，奈叶香真的来过这里。",
+            "en": "So Nanoka really was in here."
           },
           "sprite": "neutral"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "风暴闸门内侧有道新蹭痕，像是有人背靠在这儿站了很久。",
-            "en": "A fresh scuff marked the inside of the storm shutter—someone had stood leaning here for a long while."
+            "zh": "旁边的风暴闸门内侧留着一道新蹭出来的痕迹，像是有人靠在门上站了好一会儿。",
+            "en": "Inside the storm shutter, a fresh scuff mark sat at shoulder height—as if someone had leaned there for a long while."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（等什么？）",
-            "en": "(Waiting for what?)"
+            "zh": "（靠在这儿……她是在等什么吗？）",
+            "en": "(Leaning right here... what was she waiting for?)"
           },
           "sprite": "worried"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "屋里没有别的痕迹，安静得只听见自己的呼吸。",
-            "en": "Nothing else out of place. It was quiet enough to hear her own breathing."
+            "zh": "屋里再没有别的异样，安静得连艾玛自己的呼吸声都听得一清二楚。",
+            "en": "Nothing else looked out of place. The room was so quiet Ema could hear her own breathing."
           }
         }
       ],
@@ -2446,31 +2446,31 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "典狱长敲响了审判庭的钟。米莉亚被抬上担架，送往医务室。",
-            "en": "The Warden rang the tribunal bell. Miria was carried out on a stretcher toward the infirmary."
+            "zh": "审判庭的钟声响了起来。米莉亚被抬上担架，匆匆送去了医务室。",
+            "en": "The tribunal bell rang through the station. Miria was lifted onto a stretcher and hurried toward the infirmary."
           }
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "二十分钟到了。按规程，开庭。",
-            "en": "Twenty minutes are up. Per protocol, we begin."
+            "zh": "好了，二十分钟到。按规程——各位请入座，开庭吧。",
+            "en": "Alright, twenty minutes are up. Per protocol—take your seats, everyone. We're starting."
           },
           "sprite": "smug"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（草稿预览、BB84 记录、空外壳——都在我手里了。）",
-            "en": "(Draft preview, BB84 log, empty shell—I've got them all.)"
+            "zh": "（未发送的草稿、BB84 诊断记录，还有空外壳……该找到的都在我手里了。）",
+            "en": "(The unsent draft, the BB84 diagnostic, the empty shell... I've got everything I could find.)"
           },
           "sprite": "determined"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（我得先说清 19:40 那条消息，再证明那扇门是怎么开的。）",
-            "en": "(First, I need to clear up the 19:40 message—and show how that door opened.)"
+            "zh": "（先得把 19:40 那条消息说清楚，再弄明白封存室的门到底是怎么开的！）",
+            "en": "(First I need to clear up that 19:40 message—and then figure out how the vault door really opened!)"
           },
           "sprite": "determined"
         }
@@ -2485,63 +2485,63 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "审判庭的顶灯白得刺眼。墙上连着医务室的监护仪画面，一声一声地滴着。",
-            "en": "The tribunal lights glared white. On the wall, the feed from Miria's infirmary monitor beeped, steady and thin."
+            "zh": "审判庭的顶灯白得让人发晕。墙上的屏幕连着医务室的监护仪，一声一声地滴着。",
+            "en": "The overhead tribunal lights glared a harsh, dizzying white. On the wall, a live feed from Miria's infirmary monitor beeped—thin and steady."
           }
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "三名囚犯，各一票。两个位置。被认定有责的人，印记没收。",
-            "en": "Three detainees, one vote each. Two seats. Whoever is found responsible forfeits their seal."
+            "zh": "三位囚犯，一人一票；渡舱的座位只有两个。被认定有责的人，印记没收。那么，请开始吧。",
+            "en": "Three detainees, one vote each—and only two seats in the pod. Whoever is found responsible forfeits their seal. Go right ahead."
           },
           "sprite": "smug"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "是奈叶香。她跟米莉亚吵过，有杂物间钥匙，也是最后一个见她的人。",
-            "en": "It was Nanoka. She argued with Miria, she has the storage key, and she was the last one to see her."
+            "zh": "是、是奈叶香吧……她晚饭时跟米莉亚吵过架，手里有杂物间钥匙，也是最后一个见到米莉亚的人！",
+            "en": "I-it has to be Nanoka... She fought with Miria at dinner, she's got the storage key, and she was the last one to see her!"
           },
           "sprite": "crying"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "随便。",
-            "en": "Whatever."
+            "zh": "……随便你怎么说。",
+            "en": "...Say whatever you want."
           },
           "sprite": "cold"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "不是她。",
-            "en": "It wasn't her."
+            "zh": "等一下——不是奈叶香！",
+            "en": "Wait—it wasn't Nanoka!"
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "那你说是谁？",
-            "en": "Then who did?"
+            "zh": "那、那你说是谁干的？",
+            "en": "Th-then who did it?!"
           },
           "sprite": "defensive"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "先从 19:40 那条消息，还有那扇门是怎么开的查起。",
-            "en": "Let's start with the 19:40 message—and how that door actually opened."
+            "zh": "我们先别急着指人。把 19:40 那条消息，还有封存室的门是怎么开的，一件一件弄清楚。",
+            "en": "Let's not jump to pointing fingers yet. First, let's sort out that 19:40 message—and how the vault door actually opened."
           },
           "sprite": "determined"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "有点意思。请吧。",
-            "en": "Interesting. Do go on."
+            "zh": "哦？听起来有点意思。请继续吧。",
+            "en": "Oh? That sounds promising. By all means, continue."
           },
           "sprite": "amused"
         }
@@ -2556,47 +2556,47 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "艾玛只把米莉亚的空外壳摆上证物台，说出自己在封存室终端上看到的草稿——米莉亚写了安安去要印记。",
-            "en": "Ema placed only Miria's empty shell on the evidence table and told the room about the draft on the vault terminal—Miria had written that Anan asked for her seal."
+            "zh": "艾玛先只把米莉亚的空外壳放上证物台，接着说出了她在封存室终端上看到的草稿——米莉亚在里面写到，安安去问她要过印记。",
+            "en": "Ema placed only Miria's empty shell on the evidence table, then told the room about the draft on the vault terminal—how Miria had written that Anan came asking for her seal."
           }
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "19:35 我只是去给米莉亚送晚饭。说我跟她要印记？胡说。",
-            "en": "At 19:35 I only went to bring Miria dinner. Ask for her seal? That's absurd."
+            "zh": "19:35 我只是去给米莉亚送晚饭而已！说我问她要印记……怎么可能！",
+            "en": "At 19:35 I only went down to bring Miria dinner! Asking for her seal? That's ridiculous!"
           },
           "sprite": "defensive"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "那条所谓的“草稿”肯定是艾玛事后编的。她有终端权限，想改就能改。",
-            "en": "That \"draft\"? Ema must have typed it afterward. She has terminal access—she could edit anything."
+            "zh": "那个什么“草稿”，肯定是艾玛事后自己编的吧。她有终端权限，想怎么改都能改。",
+            "en": "That so-called \"draft\"? Ema must've typed it up herself afterward. She has terminal access—she can edit anything she wants."
           },
           "sprite": "defensive"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "18:50 艾玛自己约了 20:00 换班，19:40 米莉亚又发消息催她，她明明收到了却故意没来！",
-            "en": "Ema set up the 20:00 handover at 18:50, and Miria messaged her again at 19:40—Ema got it and still didn't come!"
+            "zh": "明明是艾玛 18:50 自己约好了 20:00 去换班，19:40 米莉亚又发消息催她，她收到了却故意没去！",
+            "en": "Ema was the one who promised at 18:50 to take over at 20:00! Miria even messaged her again at 19:40—she got it and still didn't bother showing up!"
           },
           "sprite": "defensive"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "……",
-            "en": "..."
+            "zh": "……咦？",
+            "en": "...Wait."
           },
           "sprite": "neutral"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（19:40 的会话我还没公开。她怎么知道米莉亚 19:40 发过消息？）",
-            "en": "(I haven't brought up the 19:40 log yet. How does she know Miria messaged me at 19:40?)"
+            "zh": "（不对……19:40 那条会话我到现在都还没提过。安安怎么会知道米莉亚 19:40 发过消息？）",
+            "en": "(Hold on... I haven't mentioned the 19:40 session yet. How does Anan know Miria sent me a message at 19:40?)"
           },
           "sprite": "determined"
         }
@@ -2612,8 +2612,8 @@
         "en": "Round 1 · The Undelivered Message"
       },
       "instruction": {
-        "zh": "点选证词里的高亮短语，按【追问】问细节，或按【反对】出示证物。",
-        "en": "Select a highlighted phrase, then Press for detail or Object to present evidence."
+        "zh": "点选证词里的高亮短语，按【追问】问出细节，或按【反对】亮出证据。",
+        "en": "Click a highlighted phrase, then choose Press for details or Object to present evidence."
       },
       "resolutionType": "present_handbook",
       "acceptedItemIds": [
@@ -2626,23 +2626,23 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "米莉亚 19:40 给艾玛发了消息，让她 20:00 一定来。艾玛收到了，却没来。",
-            "en": "Miria sent Ema a message at 19:40, asking her to come at 20:00. Ema received it and didn't come."
+            "zh": "米莉亚 19:40 给艾玛发了消息，让她 20:00 一定要来。艾玛收到了，可她就是没来。",
+            "en": "Miria messaged Ema at 19:40 telling her to be there at 20:00. Ema got the message, and she still didn't come."
           },
           "highlights": [
             {
               "id": "r1_h1",
               "phrase": {
                 "zh": "艾玛收到了",
-                "en": "Ema received it"
+                "en": "Ema got the message"
               },
               "isContradiction": true,
               "pressDialogue": [
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "她自己按的发送，总不能没发出去吧？",
-                    "en": "She hit send herself. How could it not go through?"
+                    "zh": "是米莉亚自己按的发送啊，怎么可能没发出去？",
+                    "en": "Miria hit send herself—how could it not go through?"
                   },
                   "sprite": "defensive"
                 }
@@ -2651,8 +2651,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……安安正在质疑封存室终端里的草稿。要推翻“艾玛收到了”，得拿出独立于涉案终端的 19:40 BB84 中继诊断记录。）",
-                    "en": "(No... Anan is disputing the draft on the vault terminal. To disprove \"Ema received it,\" I need the independent 19:40 BB84 relay diagnostic.)"
+                    "zh": "（不对……安安咬定封存室那台终端被动过手脚。要想推翻“艾玛收到了”，得拿跟那台终端无关的记录——19:40 的 BB84 中继诊断。）",
+                    "en": "(No, not that... Anan's claiming someone messed with the vault terminal. To disprove \"Ema got the message,\" I need an outside record—the 19:40 BB84 relay diagnostic.)"
                   },
                   "sprite": "worried"
                 }
@@ -2661,8 +2661,8 @@
                 "ev_bb84_log"
               ],
               "presentPrompt": {
-                "zh": "安安质疑封存室终端被改过——出示独立于涉案终端、能证明 19:40 会话未送达的中继记录。",
-                "en": "Anan disputes the vault terminal—present the independent relay record proving the 19:40 session was never delivered."
+                "zh": "安安质疑封存室终端被改过——出示一份独立于那台终端、能证明 19:40 消息根本没送达的中继记录。",
+                "en": "Anan claims the vault terminal was tampered with—present an independent relay record proving the 19:40 message never arrived."
               }
             }
           ]
@@ -2672,23 +2672,23 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "那条所谓的“草稿”是艾玛事后编的——她有终端权限，改得动。",
-            "en": "That so-called \"draft\" was fabricated by Ema afterward—she has terminal access, she could edit it."
+            "zh": "那个什么“草稿”，肯定是艾玛事后自己编的——她有终端权限，想怎么改都行。",
+            "en": "That so-called \"draft\"? Ema made it up afterward—she has terminal access, she can edit whatever she wants."
           },
           "highlights": [
             {
               "id": "r1_h2",
               "phrase": {
-                "zh": "艾玛事后编的",
-                "en": "fabricated by Ema afterward"
+                "zh": "艾玛事后自己编的",
+                "en": "Ema made it up afterward"
               },
               "isContradiction": true,
               "pressDialogue": [
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "终端又不会自己写字。谁知道她什么时候改的？",
-                    "en": "Terminals don't write by themselves. Who knows when she edited it?"
+                    "zh": "终端又不会自己打字，谁知道你什么时候改的？",
+                    "en": "Terminals don't type on their own. Who knows when you edited it?"
                   },
                   "sprite": "defensive"
                 }
@@ -2697,8 +2697,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要反驳“艾玛事后编的”，得拿未发送草稿，或者 19:40 的 BB84 诊断。）",
-                    "en": "(No... to refute \"fabricated by Ema afterward,\" I need the unsent draft or the 19:40 BB84 diagnostic.)"
+                    "zh": "（不对……要证明草稿不是我事后编的，得拿出那份未发送草稿，或者 19:40 的 BB84 诊断。）",
+                    "en": "(No... to prove I didn't make the draft up afterward, I need the unsent draft itself or the 19:40 BB84 diagnostic.)"
                   },
                   "sprite": "worried"
                 }
@@ -2709,7 +2709,7 @@
               ],
               "presentPrompt": {
                 "zh": "出示能证明那份草稿不是艾玛事后伪造的记录。",
-                "en": "Present the record proving the draft wasn't fabricated by Ema afterward."
+                "en": "Present the record proving Ema didn't make up the draft afterward."
               }
             }
           ]
@@ -2719,23 +2719,23 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "我 19:35 只是去给米莉亚送饭。她还好好的。",
-            "en": "At 19:35 I only brought Miria dinner. She was fine."
+            "zh": "我 19:35 真的只是去给米莉亚送晚饭。那时候她还好好的。",
+            "en": "At 19:35 I really only went down to bring Miria dinner. She was completely fine then."
           },
           "highlights": [
             {
               "id": "r1_h3",
               "phrase": {
-                "zh": "只是去给米莉亚送饭",
-                "en": "only brought Miria dinner"
+                "zh": "只是去给米莉亚送晚饭",
+                "en": "only went down to bring Miria dinner"
               },
               "isContradiction": true,
               "pressDialogue": [
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "我连门都没进，放下饭盒就走了。",
-                    "en": "I didn't even go in. I left the tray and walked away."
+                    "zh": "我连门都没进，把饭盒放下就走了。",
+                    "en": "I didn't even go inside. I set the tray down and left."
                   },
                   "sprite": "nervous"
                 }
@@ -2744,8 +2744,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……她说“只是送饭”，得拿出米莉亚本机留下的未发送草稿。）",
-                    "en": "(No... she claims she \"only brought dinner\"—I need Miria's unsent draft.)"
+                    "zh": "（不对……她一口咬定自己只是去送晚饭。能戳穿这句的，是米莉亚本机上留着的那份未发送草稿。）",
+                    "en": "(No... she insists she only went down with dinner. What breaks that story is the unsent draft left on Miria's terminal.)"
                   },
                   "sprite": "worried"
                 }
@@ -2754,7 +2754,7 @@
                 "ev_draft"
               ],
               "presentPrompt": {
-                "zh": "出示能揭穿安安“19:35 只是送饭”的记录。",
+                "zh": "出示能戳穿安安“19:35 只是去送晚饭”的记录。",
                 "en": "Present the record contradicting Anan's claim that she only brought dinner at 19:35."
               }
             }
@@ -2765,23 +2765,23 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "奈叶香跟她吵过架，她有动机。",
-            "en": "Nanoka fought with her. She had a motive."
+            "zh": "奈叶香跟她吵过架，她才有动机啊。",
+            "en": "Nanoka argued with her at dinner—she actually had a motive."
           },
           "highlights": [
             {
               "id": "r1_h4",
               "phrase": {
                 "zh": "奈叶香跟她吵过架",
-                "en": "Nanoka fought with her"
+                "en": "Nanoka argued with her"
               },
               "isContradiction": false,
               "pressDialogue": [
                 {
                   "speaker": "nanoka",
                   "text": {
-                    "zh": "吵过。没杀她。",
-                    "en": "We argued. I didn't kill her."
+                    "zh": "吵过。但我没杀她。",
+                    "en": "Yeah, we argued. I didn't kill her."
                   },
                   "sprite": "cold"
                 }
@@ -2790,8 +2790,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（这句是动机，不是矛盾。）",
-                    "en": "(That's motive, not a contradiction.)"
+                    "zh": "（这只是在扯动机，里面并没有前后矛盾的地方……再看看别的句子吧。）",
+                    "en": "(She's just pointing at a motive here—there's no real contradiction in this line. Better check another statement.)"
                   },
                   "sprite": "neutral"
                 }
@@ -2808,8 +2808,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对……这份记录推翻不了刚才指出的那句话。换一条针对这句证词的证据。）",
-            "en": "(No... that record doesn't refute the claim I just objected to. Pick evidence that targets this specific statement.)"
+            "zh": "（唔……不对，拿这份东西好像推翻不了她刚才说的那句话。得找真正能打中这句证词的证据！）",
+            "en": "(Ugh... no, this doesn't disprove what she just said. I need something that actually hits this statement!)"
           },
           "sprite": "worried"
         }
@@ -2824,64 +2824,64 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "19:40 的 BB84 诊断写着：同基 4 位错了 1 位，误码 25%。密钥校验中止，正文一直留在米莉亚的终端里。",
-            "en": "The 19:40 BB84 log shows one mismatch out of four same-basis bits—25% error. Key exchange aborted; the text never left Miria's terminal."
+            "zh": "19:40 的 BB84 诊断记着呢：4 个同基比特里错了 1 个，误码率 25%。密钥校验当场中止，正文一直留在米莉亚的终端里，压根没发出去。",
+            "en": "Look at the 19:40 BB84 diagnostic: one mismatch out of four same-basis bits—a 25% error rate. The key exchange aborted on the spot, so the message never even left Miria's terminal."
           },
           "sprite": "determined"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "我根本没收到过。而且 19:40 这条记录我还没拿出来——你怎么知道她 19:40 按过发送？",
-            "en": "I never got it. And I hadn't even shown the 19:40 log yet—how did you know Miria hit send at 19:40?"
+            "zh": "我根本就没收到过。还有——19:40 这条记录我到现在都还没拿出来，安安，你怎么会知道米莉亚 19:40 按过发送？",
+            "en": "I never got it. And more importantly—I hadn't even shown anyone the 19:40 log yet. Anan, how did you know Miria hit send at 19:40?"
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "……她隔着门跟我说的。",
-            "en": "...She said it through the door."
+            "zh": "……是、是她隔着门跟我说的。",
+            "en": "...Sh-she told me through the door."
           },
           "sprite": "nervous"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "门铃记着 19:35:40 和 19:39:50，第二次响了 70 秒。你不是送完饭就走，19:40 你还堵在门外。",
-            "en": "The doorbell logged 19:35:40 and 19:39:50—the second one ran seventy seconds. You didn't drop off dinner and leave; you were still outside at 19:40."
+            "zh": "门铃记录上清清楚楚写着 19:35:40 和 19:39:50，第二次足足响了 70 秒。你根本不是放下晚饭就走——到了 19:40，你还堵在门外。",
+            "en": "The doorbell log has two rings: 19:35:40 and 19:39:50—and the second one went on for seventy seconds. You didn't drop off dinner and walk away; at 19:40, you were still standing outside that door."
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "可我走的时候她还好好的！",
-            "en": "She was fine when I left!"
+            "zh": "可、可我走的时候她明明还好好的！",
+            "en": "B-but she was completely fine when I left!"
           },
           "sprite": "panic"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "25% 误码说明不了有人窃听。它只证明我没收到——她的话根本没送到。",
-            "en": "A 25% error rate doesn't prove eavesdropping. It only proves I never got it—her message never arrived."
+            "zh": "25% 的误码证明不了有人窃听，但它足够证明我根本没收到——米莉亚想告诉我的话，从头到尾都没送到。",
+            "en": "A 25% error rate doesn't prove anyone was eavesdropping. All it proves is that I never got it—what Miria was trying to tell me never reached me."
           },
           "sprite": "sad"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "记入案卷：19:35 至 19:41，夏目安安停留在封存室门外。草稿所指动机，印记。",
-            "en": "For the record: 19:35 to 19:41, Anan Natsume was outside the vault. Motive noted in the draft: the seal."
+            "zh": "嗯，那就记进案卷吧：19:35 到 19:41，夏目安安一直在封存室门外；草稿里提到的事由——印记。",
+            "en": "Very well, I'll note that in the file: from 19:35 to 19:41, Anan Natsume was outside the vault. Reason mentioned in the draft—the seal."
           },
           "sprite": "amused"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "……那又怎样？我走的时候她还没事。",
-            "en": "...So what? She was fine when I left."
+            "zh": "……那又怎么样？我走的时候她真的一点事都没有。",
+            "en": "...So what? She was still fine when I left."
           },
           "sprite": "defensive"
         }
@@ -2903,39 +2903,39 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "典狱长把 20:02 的门禁记录投到墙上。",
-            "en": "The Warden threw the 20:02 gate log up on the wall."
+            "zh": "典狱长抬手把 20:02 的门禁记录投到了墙上。",
+            "en": "The Warden threw the 20:02 gate log up onto the wall."
           }
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "20:02 的门禁记录，是奈叶香拿她的印记刷开的。真印记能赢 85%，门当然会开。",
-            "en": "That 20:02 gate log—Nanoka used her seal. A real seal wins 85%. Of course the door opened."
+            "zh": "20:02 那条门禁记录，肯定是奈叶香用她的印记刷开的。真印记胜率有 85%，门当然会开呀。",
+            "en": "That 20:02 gate log? It has to be Nanoka using her seal. A real seal wins 85% of the time—of course the door opened."
           },
           "sprite": "defensive"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "记录上写的是 75.0%。",
-            "en": "The log says 75.0%."
+            "zh": "……可上面写着的胜率是 75.0%。",
+            "en": "...Except the log says 75.0%."
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "75% 不也是赢吗？门开了，不然我——不然人怎么进去的？",
-            "en": "75% is still winning! The door opened—how else did I—how else could anyone get in?"
+            "zh": "75% 不也是赢嘛！门要是没开，那我——那人是怎么进去的？",
+            "en": "75% is still winning! If the door didn't open, how did I—how did anyone get inside?"
           },
           "sprite": "panic"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（她刚才差点说成“不然我怎么进去的”。）",
-            "en": "(She almost said \"how else did I get in.\")"
+            "zh": "（等等……她刚才差点说漏嘴，差点说成“那我是怎么进去的”！）",
+            "en": "(Hold on... she almost slipped—she almost said \"how did I get inside\"!)"
           },
           "sprite": "shocked"
         }
@@ -2947,8 +2947,8 @@
       "bg": "courtroom",
       "type": "choice",
       "prompt": {
-        "zh": "门禁没有开门脉冲。那动手的人是怎么进封存室的？",
-        "en": "The gate log shows no open pulse. How did the attacker get into the vault?"
+        "zh": "门禁根本没有发出开门脉冲。那动手的人究竟是怎么进封存室的？",
+        "en": "The gate never sent an open pulse. So how did the attacker actually get into the vault?"
       },
       "choices": [
         {
@@ -2962,8 +2962,8 @@
             {
               "speaker": "warden",
               "text": {
-                "zh": "门完好无损。这是封存室，不是木棚。",
-                "en": "The door's intact. This is a vault, not a wooden shed."
+                "zh": "门完好无损，连道划痕都没有。这里可是封存室，不是什么木头棚子哦。",
+                "en": "The door doesn't have a scratch on it. This is a vault, not a garden shed."
               },
               "sprite": "smug"
             }
@@ -2980,8 +2980,8 @@
             {
               "speaker": "ema",
               "text": {
-                "zh": "记录写着 DENIED，没有开门脉冲。真印记不会这样。",
-                "en": "The log reads DENIED, with no open pulse. A genuine seal wouldn't fail like that."
+                "zh": "日志上清清楚楚写着 DENIED，根本没有开门脉冲。真印记不会这样被拦下来。",
+                "en": "The log clearly says DENIED, with no open pulse. A real seal wouldn't get turned away like that."
               },
               "sprite": "determined"
             }
@@ -3018,8 +3018,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "门禁记录是奈叶香的印记刷开的。85% 的胜率，门开了。",
-            "en": "The gate log says Nanoka's seal unlocked it. An 85% win rate—the door opened."
+            "zh": "门禁就是奈叶香拿印记刷开的。胜率 85%，门开了啊。",
+            "en": "Nanoka unlocked it with her seal. An 85% win rate—of course the door opened."
           },
           "highlights": [
             {
@@ -3033,8 +3033,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "门不开，人怎么进去？",
-                    "en": "How else could anyone get in?"
+                    "zh": "门要是不开，人怎么进得去啊？",
+                    "en": "If the door didn't open, how on earth did anyone get in?"
                   },
                   "sprite": "defensive"
                 }
@@ -3043,8 +3043,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要推翻“门开了”，得直接出示 20:02 的门禁日志。）",
-                    "en": "(No... to disprove \"the door opened,\" I need the 20:02 gate log directly.)"
+                    "zh": "（不对……想直接推翻“门开了”，亮出 20:02 的门禁日志就行！）",
+                    "en": "(No... to disprove \"the door opened,\" I just need to show the 20:02 gate log!)"
                   },
                   "sprite": "worried"
                 }
@@ -3064,8 +3064,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "就算不是她，二楼的人也能用纠缠链路远程把门打开。",
-            "en": "Even if it wasn't her, someone upstairs could have used the entanglement link to open the door remotely."
+            "zh": "就算不是她，二楼的人也可以用纠缠链路远程把门打开吧。",
+            "en": "Even if it wasn't her, someone upstairs could've used the entanglement link to open the door remotely."
           },
           "highlights": [
             {
@@ -3079,8 +3079,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "这站里到处都是量子设备，谁知道行不行？",
-                    "en": "This whole station's full of quantum gear. Who knows what it can do?"
+                    "zh": "站里到处都是量子设备……谁知道行不行？",
+                    "en": "This whole station's packed with quantum gear... who's to say it can't?"
                   },
                   "sprite": "defensive"
                 }
@@ -3089,8 +3089,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要反驳“纠缠远程开门”，得拿出“纠缠不能超光速通信”的量子档案。）",
-                    "en": "(No... to refute remote opening via entanglement, I need the no-signaling quantum file.)"
+                    "zh": "（不对……她说能靠纠缠远程开门，得拿出“纠缠不能超光速通信”那份量子档案才行。）",
+                    "en": "(No... she's claiming entanglement can unlock a door from afar. I need the quantum file on why entanglement can't send signals.)"
                   },
                   "sprite": "worried"
                 }
@@ -3110,8 +3110,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "奈叶香 20:02 就在 B1F。她有的是时间。",
-            "en": "Nanoka was in B1F at 20:02. She had plenty of time."
+            "zh": "奈叶香 20:02 就在 B1F，她有的是时间动手。",
+            "en": "Nanoka was down in B1F at 20:02. She had all the time in the world."
           },
           "highlights": [
             {
@@ -3125,8 +3125,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "她是设备管理员，哪儿不能去？",
-                    "en": "She's the equipment manager. She can go anywhere she wants."
+                    "zh": "她是设备管理员，哪儿都能去吧？",
+                    "en": "She's the equipment manager—she can go wherever she wants, right?"
                   },
                   "sprite": "defensive"
                 }
@@ -3135,8 +3135,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要证明奈叶香 20:02 不在 B1F，得拿图书室日志：她 19:50–20:04 和我在一起。）",
-                    "en": "(No... to prove Nanoka wasn't in B1F at 20:02, I need the library log: she was with me from 19:50 to 20:04.)"
+                    "zh": "（不对……想证明奈叶香 20:02 不在 B1F，得拿图书室日志——19:50 到 20:04，她一直都在我旁边。）",
+                    "en": "(No... to prove Nanoka wasn't in B1F at 20:02, I need the library log—she was right next to me from 19:50 to 20:04.)"
                   },
                   "sprite": "determined"
                 }
@@ -3156,14 +3156,14 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "米莉亚不会给奈叶香开门的。她只等艾玛。",
+            "zh": "米莉亚才不会给奈叶香开门呢。她从头到尾只等艾玛。",
             "en": "Miria wouldn't open the door for Nanoka. She was only waiting for Ema."
           },
           "highlights": [
             {
               "id": "r2_h4",
               "phrase": {
-                "zh": "她只等艾玛",
+                "zh": "只等艾玛",
                 "en": "She was only waiting for Ema"
               },
               "isContradiction": false,
@@ -3171,8 +3171,8 @@
                 {
                   "speaker": "nanoka",
                   "text": {
-                    "zh": "她说得对。她只等艾玛。",
-                    "en": "She's right. She was only waiting for Ema."
+                    "zh": "……她说得没错。米莉亚确实只等艾玛。",
+                    "en": "...She's right about that. Miria was only waiting for Ema."
                   },
                   "sprite": "cold"
                 }
@@ -3181,8 +3181,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（这句不是矛盾，是事实。）",
-                    "en": "(That isn't a contradiction. It's a fact.)"
+                    "zh": "（这句……不是漏洞，她说的是真的……）",
+                    "en": "(That's... not a contradiction. It's true...)"
                   },
                   "sprite": "sad"
                 }
@@ -3199,8 +3199,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对……这份记录推翻不了刚才指出的那句话。换一条针对这句证词的证据。）",
-            "en": "(No... that record doesn't refute the claim I just objected to. Pick evidence that targets this specific statement.)"
+            "zh": "（唔……不对，拿这份东西好像推翻不了她刚才说的那句话。得找真正能打中这句证词的证据！）",
+            "en": "(Ugh... no, this doesn't disprove what she just said. I need something that actually hits this statement!)"
           },
           "sprite": "worried"
         }
@@ -3215,24 +3215,24 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "门根本没开。门禁日志写着令牌 PRACTICE-CARD-02、DENIED，没有开门脉冲。",
-            "en": "The door never opened. The gate log reads token PRACTICE-CARD-02, DENIED—no open pulse."
+            "zh": "门根本就没开！门禁日志上写得明明白白：令牌 PRACTICE-CARD-02，DENIED，没有开门脉冲。",
+            "en": "The door never opened! Look at the gate log: token PRACTICE-CARD-02, DENIED—no open pulse at all."
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "75% 只是理论平均吧？就算用经典练习卡打 10 局，运气好也能赢 8 局——80%，比 78% 门槛还高！都是 80%，凭什么分出真假？",
-            "en": "75% is just a theoretical average! Even a classical practice card can win 8 out of 10 by luck—that's 80%, higher than the 78% cutoff! If both hit 80%, how can you tell them apart?"
+            "zh": "等等，75% 只是理论上的平均数吧？拿练习卡玩 10 局，运气好一点赢个 8 局也有 80%，早就超过 78% 了！反正都是 80%，凭什么说哪边是真的？",
+            "en": "Hold on—75% is just an average, right? Even with a practice card, you could get lucky and win 8 out of 10! That's 80%, already over the 78% cutoff—if both hit 80%, how are you supposed to tell them apart?"
           },
           "sprite": "defensive"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "问得好。我调出两份同为 80% 胜率的测试记录：记录 A，10 局赢 8 局；记录 B，1000 局赢 800 局。",
-            "en": "Fair question. Here are two 80% test records: Record A, 8 wins in 10 rounds; Record B, 800 wins in 1,000 rounds."
+            "zh": "嗯，问得倒是不错。那我就调两份记录给各位参考——胜率都是 80%。记录 A，10 局赢 8 局；记录 B，1000 局赢 800 局。",
+            "en": "Now that's a good question. Let me put up two test records—both at 80%. Record A: 8 wins in 10 rounds. Record B: 800 wins in 1,000 rounds."
           },
           "sprite": "amused"
         }
@@ -3259,8 +3259,8 @@
             {
               "speaker": "ema",
               "text": {
-                "zh": "只看百分比会漏掉局数。就算用 75% 的经典策略，打 10 局也有超过一半概率（约 52.6%）靠运气赢到至少 8 局（≥80%）。",
-                "en": "Percentages alone hide sample size. Even a 75% classical strategy wins at least 8 out of 10 (≥80%) by luck more than half the time (~52.6%)."
+                "zh": "光看百分比，就把局数给漏掉了。就算是 75% 的经典策略，只打 10 局的话，也有超过一半的机会（大约 52.6%）靠运气赢到 8 局以上。",
+                "en": "Looking only at the percentage hides how few rounds were played. Even a 75% classical strategy hits 8 or more wins out of 10 by luck more than half the time—about 52.6%."
               },
               "sprite": "worried"
             }
@@ -3286,8 +3286,8 @@
             {
               "speaker": "warden",
               "text": {
-                "zh": "约 85% 是理想量子纠缠的理论上限，真实设备总有噪声与涨落。只要在足够多局里以明显优势高于 75%（如稳定在 80% 左右），就足以排除局域经典策略。",
-                "en": "~85% is the ideal quantum bound; real hardware always has noise and spread. Any clear, statistically reliable margin above 75% over many rounds—such as holding near 80%—rules out local classical strategies."
+                "zh": "约 85% 是理想情况下的量子上限，实际硬件总免不了有噪声和波动。只要局数够多、胜率又能稳稳高出 75% 一截——比如稳定在 80% 左右——就足以把局域经典策略排除在外了。",
+                "en": "Around 85% is the ideal quantum limit, and real hardware always has noise and scatter. As long as the score holds clearly above 75% over enough rounds—say, staying near 80%—that's plenty to rule out local classical strategies."
               },
               "sprite": "smug"
             }
@@ -3303,31 +3303,31 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "打 10 局赢到 80%（至少 8 局），75% 的经典策略光靠运气就有约 52.6% 的机会；可打 1000 局还赢到 80%（至少 800 局），靠运气撞上的概率只有约 0.01%，不到九千分之一。",
-            "en": "Hitting 80% in 10 rounds—at least 8 wins—happens about 52.6% of the time by luck for a 75% classical strategy. Doing it over 1,000 rounds—at least 800 wins—drops to around 0.01%, less than 1 in 9,000."
+            "zh": "只打 10 局的话，75% 的经典策略靠运气赢到 8 局以上，机会超过一半，大概 52.6%。可要是拉到 1000 局，还想靠运气赢到 800 局以上，概率就跌到大约 0.01%——连九千分之一都不到。",
+            "en": "Over just 10 rounds, a 75% classical strategy hits 8 or more wins by pure luck more than half the time—around 52.6%. Stretch it to 1,000 rounds, though, and getting 800 or more by luck drops to roughly 0.01%—less than one in nine thousand."
           },
           "sprite": "determined"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "门禁不会只测 10 局。二号练习卡在多轮检验后停在 75.0% 被拒了——20:04:12，是米莉亚自己从里面开的门。",
-            "en": "The gate doesn't stop at ten rounds. Practice card #2 finished at 75.0% and got denied—at 20:04:12, Miria opened that door from inside."
+            "zh": "门禁怎么可能只测 10 局。二号练习卡测了这么多轮，最后还是停在 75.0% 被拒了——20:04:12 那扇门，是米莉亚自己从里面拉开的！",
+            "en": "The gate doesn't stop after ten rounds. Practice card #2 ran round after round, ended right at 75.0%, and got rejected—at 20:04:12, Miria opened that door herself, from the inside!"
           },
           "sprite": "sad"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "按规程记录：20:02 刷卡令牌为二号练习卡，验证未通过。真印记依靠量子纠缠，才能在多轮检验中稳定接近 85%。",
-            "en": "For the record: the 20:02 swipe used practice card #2 and failed verification. Only entangled genuine seals hold near 85% over many rounds."
+            "zh": "那就按规程记下：20:02 刷门禁的是二号练习卡，验证未通过。毕竟只有靠量子纠缠的真印记，才能在多轮检验里稳稳贴近 85%。",
+            "en": "Then I'll put it on the record: the 20:02 swipe was practice card #2, and it failed verification. Only an entangled genuine seal holds near 85% across that many rounds."
           },
           "sprite": "amused"
         },
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "……她听见门铃，到最后一刻都在等你。",
+            "zh": "……她听见门铃，一直到最后都在等你。",
             "en": "...She heard the bell. She waited for you right up to the end."
           },
           "sprite": "cold"
@@ -3335,8 +3335,8 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "那也只能说明有人骗了她。不一定是我。",
-            "en": "That only proves someone tricked her. Doesn't mean it was me."
+            "zh": "那也只能说明有人骗了她开门……又不一定是我。",
+            "en": "All that proves is someone tricked her into opening it... Doesn't mean it was me."
           },
           "sprite": "defensive"
         }
@@ -3351,32 +3351,32 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "20:07 我经过走廊。门关着，里面一点动静都没有。",
-            "en": "I walked past at 20:07. The door was shut, and there wasn't a sound inside."
+            "zh": "我 20:07 经过走廊的时候，门明明关得好好的，里面一点声音都没有。",
+            "en": "When I walked past the corridor at 20:07, the door was shut tight and there wasn't a sound inside."
           },
           "sprite": "defensive"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "要是 20:05 就出了事，门怎么会关着？",
-            "en": "If something happened at 20:05, why would the door be shut?"
+            "zh": "要是 20:05 就出了事，门怎么会关着呢？",
+            "en": "If something had happened at 20:05, why would the door be shut?"
           },
           "sprite": "defensive"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "再说，在艾玛开门之前，米莉亚是死是活根本没定。你们不能拿开门后看到的结果倒推之前。",
-            "en": "Besides, before Ema opened the door, whether Miria was alive or dead wasn't even settled yet. You can't work backward from what you saw afterward."
+            "zh": "再说了，在艾玛推开门之前，米莉亚是死是活根本还没定下来吧？你们不能拿开门以后看到的东西，反过来往之前硬套。",
+            "en": "Besides, until Ema opened that door, whether Miria was alive or dead wasn't even decided yet, was it? You can't take what you saw afterward and work backward."
           },
           "sprite": "defensive"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "门确实关着。可它是几点关上的？",
-            "en": "Sure, the door was shut. Question is, when did it shut?"
+            "zh": "门当时确实关着。可问题在于——它到底是几点关上的？",
+            "en": "Sure, the door was shut by then. The real question is—when did it shut?"
           },
           "sprite": "determined"
         }
@@ -3592,8 +3592,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "20:05 的时候，封存室里什么都没发生。门是关着的。",
-            "en": "At 20:05 nothing happened in the vault. The door was shut."
+            "zh": "20:05 的时候，封存室里根本什么都没发生。门一直关着。",
+            "en": "At 20:05, nothing happened inside the vault. The door was shut the whole time."
           },
           "highlights": [
             {
@@ -3607,8 +3607,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "我 20:07 经过那儿，一点动静都没有。",
-                    "en": "When I walked past at 20:07, there wasn't a sound."
+                    "zh": "我 20:07 走过那儿的时候，里面一点动静都没有啊。",
+                    "en": "When I walked by at 20:07, there wasn't a single sound."
                   },
                   "sprite": "defensive"
                 }
@@ -3617,8 +3617,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要推翻“20:05 什么都没发生”，得拿出记着 20:05:07 震动 8.3× 的舱内日志。）",
-                    "en": "(No... to disprove \"nothing happened at 20:05,\" I need the chamber log recording the 20:05:07 8.3× vibration.)"
+                    "zh": "（不对……她咬定 20:05 里面什么都没发生。得拿出舱内日志——上面记着 20:05:07 的 8.3 倍震动！）",
+                    "en": "(No... she's claiming nothing happened at 20:05. I need the chamber log—it caught that 8.3× vibration at 20:05:07!)"
                   },
                   "sprite": "worried"
                 }
@@ -3638,8 +3638,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "门是 20:07 之后才关上的。我经过的时候还没事。",
-            "en": "The door didn't close until after 20:07. Everything was fine when I passed."
+            "zh": "门是 20:07 之后才关上的。我路过的时候还什么事都没有。",
+            "en": "The door didn't close until after 20:07. Everything was fine when I walked past."
           },
           "highlights": [
             {
@@ -3653,8 +3653,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "我又没看表。反正我路过时门关得好好的。",
-                    "en": "I didn't check a clock. All I know is it was shut when I walked past."
+                    "zh": "我、我又没特意看表……反正我路过时门关得好好的。",
+                    "en": "I-I didn't check my watch... All I know is it was shut when I walked past."
                   },
                   "sprite": "nervous"
                 }
@@ -3663,8 +3663,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要推翻“20:07 之后才关上”，得拿出记着 20:06:40 自动上锁的舱内日志。）",
-                    "en": "(No... to disprove \"didn't close until after 20:07,\" I need the chamber log showing auto-lock at 20:06:40.)"
+                    "zh": "（不对……要戳穿“20:07 之后才关上”，得拿舱内日志——上面清清楚楚记着 20:06:40 自动上锁。）",
+                    "en": "(No... to disprove \"didn't close until after 20:07,\" I need the chamber log showing the auto-lock at 20:06:40.)"
                   },
                   "sprite": "worried"
                 }
@@ -3685,7 +3685,7 @@
           "sprite": "defensive",
           "text": {
             "zh": "在艾玛开门之前，米莉亚是死是活根本没确定。",
-            "en": "Before Ema opened the door, whether Miria was alive or dead was undetermined."
+            "en": "Before Ema opened that door, whether Miria was alive or dead was still undetermined."
           },
           "highlights": [
             {
@@ -3699,8 +3699,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "量子力学不就是这么说的吗？没人看，就什么都没定。",
-                    "en": "Isn't that what quantum mechanics says? Nobody looks, nothing's decided."
+                    "zh": "量子力学不就是这么说的吗？没人看之前，什么都没定下来。",
+                    "en": "Isn't that what quantum mechanics says? Until someone looks, nothing's settled."
                   },
                   "sprite": "defensive"
                 }
@@ -3709,8 +3709,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要反驳“没看就根本没确定”，得拿出“猫箱与退相干”的量子档案。）",
-                    "en": "(No... to refute \"undetermined until observed,\" I need the Cat Box and Decoherence quantum file.)"
+                    "zh": "（不对……她在拿薛定谔的猫糊弄人！得拿出“猫箱与退相干”那份量子档案。）",
+                    "en": "(No... she's twisting Schrödinger's cat to dodge this! I need the Cat Box and Decoherence quantum file.)"
                   },
                   "sprite": "worried"
                 }
@@ -3730,8 +3730,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "开门的那一刻才决定她的生死。要怪就怪艾玛。",
-            "en": "Opening that door decided whether she lived or died. Blame Ema."
+            "zh": "是开门那一刻才决定了她的生死。要怪就怪艾玛。",
+            "en": "Opening that door is what decided whether she lived or died. Blame Ema."
           },
           "highlights": [
             {
@@ -3745,8 +3745,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "……",
-                    "en": "..."
+                    "zh": "……怎么会……",
+                    "en": "...How could you..."
                   },
                   "sprite": "sad"
                 }
@@ -3755,8 +3755,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（这句是推卸，不是矛盾。）",
-                    "en": "(That's deflection, not a contradiction.)"
+                    "zh": "（她这纯粹是在把责任往我身上推……算不上矛盾。）",
+                    "en": "(She's just trying to dump the blame on me... that's not a contradiction.)"
                   },
                   "sprite": "neutral"
                 }
@@ -3773,8 +3773,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对……这份记录推翻不了刚才指出的那句话。换一条针对这句证词的证据。）",
-            "en": "(No... that record doesn't refute the claim I just objected to. Pick evidence that targets this specific statement.)"
+            "zh": "（唔……不对，拿这份东西好像推翻不了她刚才说的那句话。得找真正能打中这句证词的证据！）",
+            "en": "(Ugh... no, this doesn't disprove what she just said. I need something that actually hits this statement!)"
           },
           "sprite": "worried"
         }
@@ -3789,40 +3789,40 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "门在 20:06:40 就自动上锁了。你 20:07 看到的，本来就是个关上的盒子。",
-            "en": "The door auto-locked at 20:06:40. By 20:07, you were looking at a box that was already shut."
+            "zh": "门在 20:06:40 就自动上锁了。你 20:07 路过的时候，看到的本来就是一个早就关上的盒子。",
+            "en": "The door auto-locked at 20:06:40. By the time you walked past at 20:07, that box had already been shut."
           },
           "sprite": "determined"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "退相干不会选定结果，看一眼更不会制造伤害。20:05:07 的撞击在开门前已被传感器记下——开门，只是让我看见已经留下的现场。",
-            "en": "Decoherence doesn't pick an outcome, and looking certainly doesn't cause an injury. The 20:05:07 impact was already logged by the sensors before the door opened—opening it only showed me what was already there."
+            "zh": "别拿量子力学吓人了……退相干本来就不会替谁选定结果，我开门看一眼，更不可能把米莉亚弄伤！20:05:07 的那一下撞击，门还没开传感器就已经记下来了——我推开门，只是看见了早就留下的现场。",
+            "en": "Stop hiding behind quantum mechanics... Decoherence doesn't pick an outcome, and opening a door to look certainly didn't hurt Miria! The sensors logged that 20:05:07 impact long before I got there—opening the door only showed me what had already been done."
           },
           "sprite": "determined"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "按记录，伤害窗口在 20:04:30 到 20:06:30 之间。",
-            "en": "Per the logs, the injury window runs from 20:04:30 to 20:06:30."
+            "zh": "照记录来看，米莉亚受伤的时间就在 20:04:30 到 20:06:30 之间。",
+            "en": "Going by the logs, Miria was injured sometime between 20:04:30 and 20:06:30."
           },
           "sprite": "amused"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "……那也可能是奈叶香。",
-            "en": "...It could still be Nanoka."
+            "zh": "……就算这样，也还是有可能是奈叶香啊。",
+            "en": "...Even so, it could still have been Nanoka."
           },
           "sprite": "defensive"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "19:50 到 20:04 奈叶香一直和我在图书室，20:05 到 20:07 她在杂物间。20:02 刷练习卡、20:02:40 按门铃的人不可能是她。",
-            "en": "Nanoka was upstairs in the library with me from 19:50 to 20:04, and in storage from 20:05 to 20:07. She couldn't have swiped the card at 20:02 or rung the bell at 20:02:40."
+            "zh": "19:50 到 20:04 奈叶香一直跟我在图书室，20:05 到 20:07 她又在杂物间里。20:02 刷练习卡、20:02:40 按门铃的人，根本不可能是她！",
+            "en": "Nanoka was upstairs in the library with me from 19:50 to 20:04, and in storage from 20:05 to 20:07. Whoever swiped that card at 20:02 and rang the bell at 20:02:40—it couldn't possibly have been her!"
           },
           "sprite": "determined"
         }
@@ -3842,30 +3842,30 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "就算我去过门外，米莉亚的印记也不是我拿的。我身上只有自己的外壳——壳上印着我的名字。",
-            "en": "Even if I was outside, I didn't take Miria's seal. All I have is my own shell—my name's right on it."
+            "zh": "就算我去过封存室门外，米莉亚的印记也不是我拿的！我身上只有自己的外壳——壳上还印着我的名字呢。",
+            "en": "Even if I was outside the vault, I didn't take Miria's seal! All I have on me is my own shell—my name's printed right on it."
           },
           "sprite": "nervous"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "典狱长说过不搜身，你们也拿不出我动过她印记的证据。别光凭猜测就往我头上扣帽子！",
-            "en": "The Warden said he doesn't search pockets, and you have no proof I touched her seal. Stop pinning this on guesswork!"
+            "zh": "典狱长说过不搜身的，你们也拿不出我碰过她印记的证据……别光靠瞎猜就把罪名往我头上扣！",
+            "en": "The Warden said he doesn't search pockets, and you don't have a shred of proof I touched her seal... Stop trying to pin this on me with nothing but guesses!"
           },
           "sprite": "defensive"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "典狱长把外壳防拆记录推到桌中央。",
-            "en": "The Warden slid the shell tamper log across the table."
+            "zh": "典狱长不紧不慢地把外壳防拆记录推到了桌中央。",
+            "en": "Unbothered, the Warden slid the shell tamper log into the middle of the table."
           }
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "你的壳，在 20:05:50 被撬开过一次。",
+            "zh": "你的外壳，在 20:05:50 被撬开过一次。",
             "en": "Your shell was pried open at 20:05:50."
           },
           "sprite": "determined"
@@ -3873,40 +3873,40 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "……那是我自己换电池。",
-            "en": "...I was just changing the battery."
+            "zh": "……那、那是我自己在换电池。",
+            "en": "...Th-that was just me changing the battery."
           },
           "sprite": "panic"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "换电池，需要撬断防拆封条？",
-            "en": "Changing a battery requires snapping the tamper seal?"
+            "zh": "哦？换个电池，还得把防拆封条给撬断吗？",
+            "en": "Oh? Changing a battery requires snapping the tamper seal now?"
           },
           "sprite": "smug"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "娱乐室的记录我也顺手调了。19:56:20，ANAN-02，练习卡 #2，胜率 74.9%。",
-            "en": "I pulled the recreation log as well. 19:56:20, ANAN-02, practice card #2, 74.9%."
+            "zh": "顺带一提，娱乐室的记录我也一并调出来了。19:56:20，ANAN-02，练习卡 #2，胜率 74.9%。",
+            "en": "By the way, I pulled the recreation room log while I was at it. 19:56:20, ANAN-02, practice card #2—74.9%."
           },
           "sprite": "amused"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "你提前练过。",
-            "en": "You practiced ahead of time."
+            "zh": "安安……你提前去练过。",
+            "en": "Anan... you went and practiced ahead of time."
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "……我只是随便玩玩。",
-            "en": "...I was just messing around."
+            "zh": "……我只是无聊随便玩玩而已。",
+            "en": "...I was just bored and messing around."
           },
           "sprite": "panic"
         }
@@ -3933,8 +3933,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "20:02 我在自己房间，根本没碰过门禁。",
-            "en": "At 20:02 I was in my room. I never touched the gate."
+            "zh": "20:02 我一直待在自己房间里，根本没碰过门禁。",
+            "en": "At 20:02 I was in my own room. I never touched the gate."
           },
           "highlights": [
             {
@@ -3948,8 +3948,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "我连门禁长什么样都快忘了。",
-                    "en": "I barely even remember what the gate looks like."
+                    "zh": "那门禁长什么样我都快记不清了。",
+                    "en": "I barely even remember what that gate looks like."
                   },
                   "sprite": "nervous"
                 }
@@ -3958,8 +3958,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要推翻“根本没碰过门禁”，得拿门禁日志或娱乐室日志。）",
-                    "en": "(No... to disprove \"never touched the gate,\" I need the gate log or the recreation log.)"
+                    "zh": "（不对……要推翻“根本没碰过门禁”，得拿出 20:02 的门禁日志，或者娱乐室日志。）",
+                    "en": "(No... to disprove \"never touched the gate,\" I need the 20:02 gate log or the recreation log.)"
                   },
                   "sprite": "worried"
                 }
@@ -3980,8 +3980,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "练习卡谁都能拿。我打完就放回去了。",
-            "en": "Anyone can grab a practice card. I put it back when I was done."
+            "zh": "练习卡谁都可以拿啊。我打完就放回去了。",
+            "en": "Anyone can pick up a practice card. I put it back when I was done."
           },
           "highlights": [
             {
@@ -3995,8 +3995,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "我练完就回房了。",
-                    "en": "I finished and went straight back to my room."
+                    "zh": "我练完就直接回房间了呀。",
+                    "en": "I finished playing and went straight back to my room."
                   },
                   "sprite": "nervous"
                 }
@@ -4005,8 +4005,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（不对……要推翻“打完就放回去了”，得拿练习卡 #2 失踪记录或 20:02 的门禁日志。）",
-                    "en": "(No... to disprove \"put it back when I was done,\" I need Practice Card #2 or the 20:02 gate log.)"
+                    "zh": "（不对……她说自己打完就放回去了，得拿出失踪的练习卡 #2，或者 20:02 的门禁日志！）",
+                    "en": "(No... she says she put it right back—I need the missing Practice Card #2 or the 20:02 gate log!)"
                   },
                   "sprite": "determined"
                 }
@@ -4027,8 +4027,8 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "就算我练过，也不能说明我去刷了门。",
-            "en": "Even if I practiced, that doesn't prove I used it on the gate."
+            "zh": "就算我练过，也不能说明我去刷了门吧。",
+            "en": "Even if I did practice, that doesn't prove I used it on the gate."
           },
           "highlights": [
             {
@@ -4042,8 +4042,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "……",
-                    "en": "..."
+                    "zh": "……唔……",
+                    "en": "...Ugh..."
                   },
                   "sprite": "neutral"
                 }
@@ -4052,8 +4052,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（这句是缺口，不是矛盾。下一步得靠清点。）",
-                    "en": "(That's the gap, not a contradiction. The census comes next.)"
+                    "zh": "（可恶……确实还差最后这一环。这句不是矛盾，得等下一步做完清点才行。）",
+                    "en": "(Damn... that's the one gap I still have to close. This isn't a contradiction yet—we need the census first.)"
                   },
                   "sprite": "determined"
                 }
@@ -4066,7 +4066,7 @@
           "speaker": "anan",
           "sprite": "defensive",
           "text": {
-            "zh": "你们没有证据证明我拿了米莉亚的印记。",
+            "zh": "你们根本没有证据证明我拿了米莉亚的印记。",
             "en": "You have no proof that I took Miria's seal."
           },
           "highlights": [
@@ -4081,8 +4081,8 @@
                 {
                   "speaker": "anan",
                   "text": {
-                    "zh": "你们就会合伙欺负我。",
-                    "en": "You're all just ganging up on me."
+                    "zh": "你们就会合起伙来欺负我……",
+                    "en": "You're all just ganging up on me..."
                   },
                   "sprite": "crying"
                 }
@@ -4091,8 +4091,8 @@
                 {
                   "speaker": "ema",
                   "text": {
-                    "zh": "（清点还没做。）",
-                    "en": "(The census hasn't run yet.)"
+                    "zh": "（现在还没做印记清点呢，还拿不出直接证据……）",
+                    "en": "(We haven't run the seal census yet—I can't prove it directly right now...)"
                   },
                   "sprite": "neutral"
                 }
@@ -4109,8 +4109,8 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "（不对……这份记录推翻不了刚才指出的那句话。换一条针对这句证词的证据。）",
-            "en": "(No... that record doesn't refute the claim I just objected to. Pick evidence that targets this specific statement.)"
+            "zh": "（唔……不对，拿这份东西好像推翻不了她刚才说的那句话。得找真正能打中这句证词的证据！）",
+            "en": "(Ugh... no, this doesn't disprove what she just said. I need something that actually hits this statement!)"
           },
           "sprite": "worried"
         }
@@ -4147,38 +4147,38 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "读取器“滴”了一声。屏幕上跳出四个应答。",
-            "en": "The reader beeped. Four responses lit up on the screen."
+            "zh": "读取器轻轻“滴”了一声，屏幕上立刻跳出四个应答。",
+            "en": "The reader let out a soft beep, and four responses lit up across the screen."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "EMA-01。NANOKA-03。ANAN-02，裸在安安口袋里。MIRIA-04……在安安的外壳 S-02 里。",
-            "en": "EMA-01. NANOKA-03. ANAN-02, bare in Anan's pocket. MIRIA-04... inside Anan's shell, S-02."
+            "zh": "EMA-01。NANOKA-03。ANAN-02——裸着装在安安口袋里。而 MIRIA-04……就在安安的外壳 S-02 里面。",
+            "en": "EMA-01. NANOKA-03. ANAN-02—sitting bare in Anan's pocket. And MIRIA-04... right inside Anan's shell, S-02."
           }
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "米莉亚的外壳是空的。她的印记，在你身上。",
-            "en": "Miria's shell is empty. Her seal is on you."
+            "zh": "米莉亚的外壳是空的。而她的印记，就在你身上呢。",
+            "en": "Miria's shell is empty. And her seal is sitting right on you."
           },
           "sprite": "smug"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "……不是我放进去的！肯定是有人撬开我的壳塞进去嫁祸我！",
-            "en": "...I didn't put it there! Someone must've pried my shell open and slipped it inside to frame me!"
+            "zh": "……不、不是我放进去的！一定是有人撬开我的壳，偷偷塞进去陷害我！",
+            "en": "...I-I didn't put it in there! Someone must've pried my shell open and slipped it inside to frame me!"
           },
           "sprite": "panic"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "（壳是你的。可外壳证明不了里面装着谁的印记。）",
-            "en": "(The shell is yours. But a shell can't prove whose seal is inside it.)"
+            "zh": "（壳子上是你的名字没错……可一个外壳，怎么能证明里面装着的就是你的印记呢？）",
+            "en": "(Sure, your name's printed on the outside... but a shell can't prove whose seal is actually inside it.)"
           },
           "sprite": "determined"
         }
@@ -4280,8 +4280,8 @@
         }
       ],
       "resultText": {
-        "zh": "外壳可以换，日志可以复制；而未知量子态无法完美克隆，C-04 通过多比特秘密基校验，高可信度确认就是米莉亚的原件。",
-        "en": "A shell can be swapped and a log can be copied, but an unknown quantum state cannot be perfectly cloned—C-04's multi-qubit secret-basis check gives high-confidence proof it is Miria's original."
+        "zh": "外壳随时能换，日志也能随便复制；可未知的量子态没法完美克隆。C-04 通过了多比特秘密基校验，可以高度确信这就是米莉亚的原件。",
+        "en": "A shell can be swapped and a log can be copied, but an unknown quantum state can't be perfectly cloned. C-04 passed the multi-qubit secret-basis check, giving overwhelming confidence that it's Miria's genuine original."
       },
       "unlockEvidence": [
         "ev_receipt"
@@ -4299,16 +4299,16 @@
         {
           "speaker": "anan",
           "text": {
-            "zh": "就算不能完美克隆，瞎猜偏振基也有机会蒙对吧？要是只验 1 个量子比特，蒙混过去的概率也有 75%——凭什么说这枚就是米莉亚的原件？",
-            "en": "Even without perfect cloning, you could still guess the basis! On a single qubit, a fake passes 75% of the time—how does that prove this one's Miria's original?"
+            "zh": "那、那就算没法完美复制，瞎猜偏振基也有机会蒙对吧？要是只验 1 个量子比特，蒙过去的概率还有 75% 呢……凭什么一口咬定这枚就是米莉亚的原件！",
+            "en": "W-well, even if you can't copy it perfectly, you could still get lucky guessing the basis, right? On a single qubit, a fake still slips past 75% of the time—how can you be so sure this one's Miria's original?!"
           },
           "sprite": "panic"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "单比特确实有 3/4 的蒙混概率。但站里印记用的是 100 个独立量子比特的秘密基校验。",
-            "en": "For one qubit, blind guessing does pass 3/4 of the time. Station seals, however, run secret-basis checks across 100 independent qubits."
+            "zh": "只验一个比特的话，确实有 3/4 的机会蒙混过关。不过很遗憾——站里的印记，是用 100 个独立量子比特来做秘密基校验的。",
+            "en": "On a single qubit, yes—blind guessing really does slip through 3/4 of the time. Unfortunately for you, station seals run secret-basis checks across 100 independent qubits."
           },
           "sprite": "amused"
         }
@@ -4335,8 +4335,8 @@
             {
               "speaker": "ema",
               "text": {
-                "zh": "不对。100 个比特必须全部通过，只要错一个就会被拦下，所以各比特的通过概率要连乘，不是取平均。",
-                "en": "No. All 100 qubits have to pass—a single mismatch flags a forgery—so the probabilities multiply instead of averaging."
+                "zh": "不对。100 个量子比特必须全部通过，只要错了一个就会露馅——所以概率是一个一个乘起来的，不是取平均。",
+                "en": "No—all 100 qubits have to pass, and a single miss gives the fake away. The odds multiply together; they don't average out."
               },
               "sprite": "determined"
             }
@@ -4362,8 +4362,8 @@
             {
               "speaker": "warden",
               "text": {
-                "zh": "不可克隆禁止的是“完美复制未知量子态”，不是把瞎猜概率归零。单比特仍有 3/4 蒙混机会，防伪靠的是多比特把伪造通过率指数压低到趋近于零。",
-                "en": "No-cloning forbids perfectly copying an unknown state—it doesn't make blind guessing literally 0%. Each qubit still has a 3/4 chance; security comes from scaling the odds down exponentially with many qubits."
+                "zh": "不可克隆禁止的是“完美复制未知量子态”，可没说瞎猜的概率会直接归零哦。单个比特仍有 3/4 的机会蒙对；真正防伪的，是把比特数叠上去，让伪造品过关的概率指数级往下掉，掉到几乎为零。",
+                "en": "No-cloning forbids perfectly copying an unknown state—it doesn't turn blind guessing into literally 0%. Each qubit still has a 3/4 chance; security comes from stacking enough qubits that a fake's odds collapse exponentially toward zero."
               },
               "sprite": "smug"
             }
@@ -4379,48 +4379,48 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "外壳只是普通硬件，谁都能撬开换芯。可印记受不可克隆定理约束，C-04 通过了多比特秘密基校验——高可信度身份验证指向它就是米莉亚的原件。",
-            "en": "A shell is just hardware—anyone can pry it open and swap cores. Seals are bound by no-cloning, and C-04 passed the multi-qubit secret-basis check—high-confidence authentication that it's Miria's original."
+            "zh": "外壳只是块普通壳子，谁都能撬开把里面的芯换掉。可印记受不可克隆定理限制，C-04 刚刚通过了多比特秘密基校验——伪造品几乎不可能蒙混过关，这枚就是米莉亚的原件！",
+            "en": "The shell is just a piece of hardware—anyone can pry it open and swap what's inside. The seal's bound by no-cloning, and C-04 just cleared the multi-qubit secret-basis check. A fake has virtually no chance of getting past that—this is Miria's original!"
           },
           "sprite": "determined"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "20:02:10 刷的是你刚用过的练习卡，20:02:40 按门铃时艾玛与奈叶香都在图书室。20:05:31 与 20:05:50，两枚外壳相隔十九秒被撬开。",
-            "en": "Practice card #2—the one you'd just used—hit the gate at 20:02:10. During the 20:02:40 bell, Ema and Nanoka were logged in the library. Then at 20:05:31 and 20:05:50, both shells were pried open nineteen seconds apart."
+            "zh": "20:02:10 刷门禁的，正是你刚用过的二号练习卡；20:02:40 按门铃的时候，艾玛和奈叶香都在图书室。紧接着 20:05:31 和 20:05:50，两枚外壳前后只隔了十九秒就被撬开。",
+            "en": "At 20:02:10, the card used on the gate was the exact practice card you'd just been playing with; during the 20:02:40 doorbell, Ema and Nanoka were both logged in the library. Then at 20:05:31 and 20:05:50, both shells were pried open nineteen seconds apart."
           },
           "sprite": "smug"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "20:04:12 门打开时，门外能走进去的人只有你。两枚外壳，是在封存室里被你亲手换掉的。",
-            "en": "When that door opened at 20:04:12, you were the only one outside to walk in. You swapped both shells in that vault yourself."
+            "zh": "20:04:12 门打开的时候，站在门外、能走进封存室的人只有你。那两枚外壳，就是在里面被你亲手换掉的……对不对，安安？",
+            "en": "When that door opened at 20:04:12, you were the only one outside who could walk in. You swapped both shells in that vault yourself... didn't you, Anan?"
           },
           "sprite": "determined"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "……是她自己开的门。我进去，只是想再求她一次……",
-            "en": "...She opened it herself. I only went in to ask her one more time..."
+            "zh": "……是她自己拉开的门。我走进去……真的只是想再求她一次……",
+            "en": "...She opened it herself. When I went in... I really just wanted to ask her one more time..."
           },
           "sprite": "panic"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "她不肯给，还抓住我的手腕不放……我慌了。",
-            "en": "She said no, and she grabbed my wrist and wouldn't let go... I panicked."
+            "zh": "可她还是不肯给，还一直紧紧抓着我的手腕不放……我、我一下子就慌了……",
+            "en": "She still wouldn't give it to me, and she grabbed my wrist and wouldn't let go... I just panicked..."
           },
           "sprite": "crying"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "我只是不想被留下。",
-            "en": "I just didn't want to be left behind."
+            "zh": "我只是……不想一个人被留下来。",
+            "en": "I just... didn't want to be left behind."
           },
           "sprite": "crying"
         }
@@ -4435,8 +4435,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "20:55。医务室的警报突然响了。典狱长出去一趟，很快回来。",
-            "en": "20:55. The infirmary alarm went off. The Warden stepped out, and came back a minute later."
+            "zh": "20:55，医务室的警报突然刺耳地响了起来。典狱长推门出去了一趟，没过一会儿又走了回来。",
+            "en": "At 20:55, the infirmary alarm suddenly cut through the room. The Warden stepped out, and came back a minute later."
           }
         },
         {
@@ -4450,8 +4450,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "审判庭静了下去。墙上的监护仪没了声音。",
-            "en": "The room went still. On the wall, the monitor had gone silent."
+            "zh": "审判庭瞬间安静了下来。墙上的监护仪，再也没有了声音。",
+            "en": "The room went dead quiet. On the wall, the monitor wasn't beeping anymore."
           }
         },
         {
@@ -4465,8 +4465,8 @@
         {
           "speaker": "warden",
           "text": {
-            "zh": "按规程，表决。",
-            "en": "Per protocol—vote."
+            "zh": "那么，按规程——请各位表决吧。",
+            "en": "Well then. Per protocol—time to vote."
           },
           "sprite": "amused"
         }
@@ -4507,39 +4507,39 @@
         {
           "speaker": "warden",
           "text": {
-            "zh": "夏目安安，对佐伯米莉亚之死负全责。印记没收。",
-            "en": "Anan Natsume—found responsible for Miria Saeki's death. Seal forfeited."
+            "zh": "夏目安安，对佐伯米莉亚之死负全部责任。按规程，没收印记。",
+            "en": "Anan Natsume—found responsible for the death of Miria Saeki. Per protocol, your seal is forfeited."
           },
           "sprite": "smug"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "我真的没想杀她……模块砸下去的时候，我吓傻了。",
-            "en": "I really didn't mean to kill her... When the module hit, I just froze."
+            "zh": "我真的没想杀她……模块砸下去的那一下，我整个人都吓傻了……",
+            "en": "I really didn't mean to kill her... When the module hit, I just froze..."
           },
           "sprite": "crying"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "你本来可以问我们的。",
-            "en": "You could've asked us."
+            "zh": "……你明明可以来跟我们商量的。",
+            "en": "...You could've just talked to us."
           },
           "sprite": "sad"
         },
         {
           "speaker": "anan",
           "text": {
-            "zh": "我问了。19:35，我问了。",
-            "en": "I did. At 19:35, I asked."
+            "zh": "我问过了。19:35，我问过了。",
+            "en": "I tried. At 19:35, I asked."
           },
           "sprite": "crying"
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "把她带进员工胶囊。",
+            "zh": "把她带去员工胶囊吧。",
             "en": "Take her to the staff capsule."
           },
           "sprite": "amused"
@@ -4555,15 +4555,15 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "员工胶囊停在栈桥边。隔着玻璃，安安没有再看艾玛。",
-            "en": "The staff capsule waited by the pier. Behind the glass, Anan didn't look at Ema again."
+            "zh": "员工胶囊静静停在栈桥边。隔着玻璃，安安再也没有看艾玛一眼。",
+            "en": "The staff capsule waited silently by the pier. Behind the glass, Anan didn't look back at Ema once."
           }
         },
         {
           "speaker": "warden",
           "text": {
-            "zh": "我不是法官。我只是个按规程办事的看守。",
-            "en": "I'm no judge. Just a keeper following protocol."
+            "zh": "我可不是什么法官哦，只不过是个按规程办事的看守罢了。",
+            "en": "I'm no judge, you know. Just a keeper following protocol."
           },
           "sprite": "amused"
         },
@@ -4578,16 +4578,16 @@
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "还有二十分钟。",
-            "en": "Twenty minutes left."
+            "zh": "……还有二十分钟。",
+            "en": "...Twenty minutes left."
           },
           "sprite": "cold"
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "艾玛低头，手里是典狱长刚才递过来的那台终端。",
-            "en": "Ema looked down at the terminal the Warden had just handed her."
+            "zh": "艾玛低下头，看着手里那台终端——那是典狱长刚才顺手递给她的。",
+            "en": "Ema looked down at the terminal in her hands—the one the Warden had just passed to her."
           }
         }
       ],
@@ -4601,8 +4601,8 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "她点开草稿。这次，她看到了全文。",
-            "en": "She opened the draft. This time, the whole message was there."
+            "zh": "她点开了那份草稿。这一次，屏幕上显示出了全文。",
+            "en": "She opened the draft. This time, the whole message appeared on screen."
           }
         },
         {
@@ -4616,32 +4616,32 @@
         {
           "speaker": "miria",
           "text": {
-            "zh": "安安刚才在门外，又来要我的印记。我没给。她说我不开门她就不走。她只是怕被留下，你别恨她。",
-            "en": "Anan was outside just now, asking for my seal again. I said no. She said she won't leave until I open up. She's just scared of being left behind, so don't hate her."
+            "zh": "安安刚才又来门外了，问我要印记。我没给。她说我不开门她就不走。……她只是太怕被留下来了，艾玛，你别恨她。",
+            "en": "Anan came by the door again just now, asking for my seal. I told her no. She said she's not leaving until I open up. ...She's just terrified of being left behind, Ema, so don't hate her."
           },
           "sprite": "smile"
         },
         {
           "speaker": "miria",
           "text": {
-            "zh": "奈叶香在楼上，别折腾她跑这一趟了。",
-            "en": "Nanoka's upstairs—don't make her come all the way down here."
+            "zh": "奈叶香在楼上忙着呢，就别折腾她跑下来一趟啦。",
+            "en": "Nanoka's busy upstairs, so don't drag her all the way down here, okay?"
           },
           "sprite": "smile"
         },
         {
           "speaker": "miria",
           "text": {
-            "zh": "我没事。你 20:00 来的时候按门铃就行，我听见就开。",
-            "en": "I'm okay. Just ring when you get here at 20:00—I'll hear you and open up."
+            "zh": "我没事的。你 20:00 过来的时候按一下门铃就行，我听见就给你开。",
+            "en": "I'm fine, really. Just ring the bell when you get here at 20:00—I'll open up as soon as I hear you."
           },
           "sprite": "smile"
         },
         {
           "speaker": "miria",
           "text": {
-            "zh": "如果最后真只剩两个位置，你和奈叶香走。别回头。",
-            "en": "If it really comes down to two seats, you and Nanoka go. Don't look back."
+            "zh": "要是最后真只剩两个位置，你就跟奈叶香一起走吧。别回头。",
+            "en": "And if it really does come down to just two seats... you go with Nanoka. Don't look back."
           },
           "sprite": "sad"
         },
@@ -4656,7 +4656,7 @@
         {
           "speaker": "ema",
           "text": {
-            "zh": "……笨蛋。",
+            "zh": "……大笨蛋。",
             "en": "...Idiot."
           },
           "sprite": "sad"
@@ -4664,16 +4664,16 @@
         {
           "speaker": "nanoka",
           "text": {
-            "zh": "她在等你。",
-            "en": "She was waiting for you."
+            "zh": "……她一直在等你。",
+            "en": "...She was waiting for you."
           },
           "sprite": "cold"
         },
         {
           "speaker": "ema",
           "text": {
-            "zh": "我知道。",
-            "en": "I know."
+            "zh": "……嗯，我知道。",
+            "en": "...Yeah. I know."
           },
           "sprite": "sad"
         }
@@ -4688,15 +4688,15 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "21:20。渡舱舱门滑开，里面只有两个座位。",
-            "en": "21:20. The pod hatch slid open. Two seats."
+            "zh": "21:20，渡舱的舱门缓缓滑开，里面只有两个座位。",
+            "en": "At 21:20, the pod hatch slid open. Inside, there were only two seats."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "艾玛和奈叶香各插进一枚印记。指示灯由红转绿。",
-            "en": "Ema and Nanoka each slotted in a seal. The indicator turned from red to green."
+            "zh": "艾玛和奈叶香各自插进一枚印记。指示灯由红转绿。",
+            "en": "Ema and Nanoka each slotted in a seal. The indicator shifted from red to green."
           }
         },
         {
@@ -4718,14 +4718,14 @@
         {
           "speaker": "narrator",
           "text": {
-            "zh": "渡舱驶离中继站，灯塔的光束扫过淹没的 B1F。封存室里，终端屏幕还亮着那个“未发送”的小图标。",
-            "en": "The pod pulled away from the relay station as the beacon swept over the flooded B1F. Down in the vault, the terminal screen still held that tiny \"unsent\" icon."
+            "zh": "渡舱缓缓驶离中继站，灯塔的光束扫过已经被淹没的 B1F。而在水下的封存室里，那台终端的屏幕上，还亮着那个“未发送”的小图标。",
+            "en": "The pod pulled away from the relay station as the beacon swept across the flooded B1F. Down in the submerged vault, the terminal screen still held that tiny \"unsent\" icon."
           }
         },
         {
           "speaker": "narrator",
           "text": {
-            "zh": "黑屏上浮出一行字：19:40 · 未送达。",
+            "zh": "漆黑的屏幕上浮出一行字：19:40 · 未送达。",
             "en": "Across the dark screen, one line appeared: 19:40 · Never arrived."
           }
         }
