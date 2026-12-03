@@ -211,3 +211,90 @@ Upgrade `cross_examination` to match the inline phrase-targeting style of *Magic
 ### 6. Save Safety & Verification
 - Invalidate any `localStorage` save whose version `< 5.0.0`.
 - Verify live `EN / 中文` switching works cleanly across map rooms, 5-tap chat bubble, highlighted courtroom phrases, multi-line feedback exchanges, 3-tab Witch Handbook, and the final recap card.
+
+---
+
+Commit [`b090e0087e0b0e72200203a985aebda0a87cef36`](https://github.com/VivoWalker/CCST-9077-final-project/commit/b090e0087e0b0e72200203a985aebda0a87cef36) was created with AI assistance.
+
+## Prompts
+
+### Prompt 1
+
+````markdown
+Inspect `app.js` and `story.json` in this repo.
+
+### Bug to Fix
+In `cross_examination` scenes (`trial_r1_ce`, `trial_r2_ce`, `trial_r3_ce`, `trial_r4_ce`), `story.json` defines per-highlight `acceptedItemIds` on every contradiction highlight (`highlight.acceptedItemIds`), totaling 14 valid `(highlight, itemId)` pairs across the 4 rounds.
+However, the current presentation check in `app.js` still checks against `scene.acceptedItemIds` instead of `highlight.acceptedItemIds`, causing 27 pairs to pass (13 false positives, including presenting `ev_library_log` against `r2_h1` "门开了").
+
+### Required Changes in `app.js`
+1. **Use highlight-level `acceptedItemIds` first** when validating a presented item in `cross_examination`:
+
+   ```js
+   const validItemIds =
+     Array.isArray(highlight?.acceptedItemIds) && highlight.acceptedItemIds.length > 0
+       ? highlight.acceptedItemIds
+       : (scene.acceptedItemIds || []);
+
+   const isValidEvidence = Boolean(highlight?.isContradiction) && validItemIds.includes(itemId);
+   ```
+````
+
+### Prompt 2
+
+````markdown
+Inspect `app.js` and `story.json` in this repo.
+
+### Bug to Fix
+In `cross_examination` scenes, per-highlight `acceptedItemIds` validation already works, but the Present Evidence modal prompt and wrong-evidence retry dialogue still read only scene-level `scene.presentPrompt` and `scene.wrongEvidenceDialogue`.
+As a result, when a player objects to `r2_h1` ("门开了") and presents `ev_library_log`, it is correctly rejected, but the hint does not adapt to the currently selected highlight.
+
+### Required Changes in `app.js`
+1. **Use highlight-level `presentPrompt` first** when rendering the Present Evidence modal for a selected contradiction highlight:
+
+   ```js
+   const promptText = highlight?.presentPrompt || scene.presentPrompt;
+   ```
+
+2. **Use highlight-level `wrongObjectionDialogue` first** when the player presents an invalid item against a contradiction highlight (`highlight.isContradiction === true` and `itemId` is not in `validItemIds`):
+
+   JavaScript
+
+   ```javascript
+   const wrongDialogue =
+     Array.isArray(highlight?.wrongObjectionDialogue) && highlight.wrongObjectionDialogue.length > 0
+       ? highlight.wrongObjectionDialogue
+       : scene.wrongEvidenceDialogue;
+   ```
+3. Keep live `EN / 中文` switching working for both prompts and retry dialogues, and do NOT modify `story.json`.
+
+### Verification
+
+Verify in Node or browser against `story.json`:
+
+- Selecting `r2_h1` ("门开了") shows `r2_h1.presentPrompt` ("出示能证明 20:02 门禁根本没打开的记录").
+- Presenting `ev_library_log` on `r2_h1` is rejected and shows `r2_h1.wrongObjectionDialogue` ("要推翻“门开了”，得直接出示 20:02 的门禁日志"), NOT a generic 3-item list.
+- All 14 valid pairs still pass and all 13 invalid cross-pairs are still rejected.
+````
+
+### Prompt 3
+
+````markdown
+Inspect `app.js` and `index.html` in this repo (do NOT modify `story.json`).
+
+### Two Presentation Fixes
+1. **Replace leftover "phone" UI labels in Round 4 classification (`trial_r4_classify`)**:
+   - Search `app.js` and `index.html` for `"核验两部手机"`, `"手机"`, `"验机"`, `"Verify Both Phones"`, `"phone"`, or `"phones"` in UI button/header strings.
+   - Change the Round 4 verification button label to:
+     - `zh`: `"核验外壳与印记"`
+     - `en`: `"Verify Shell & Seal"`
+   - Also check any nearby verification modal/section title or status copy so it refers to **外壳与印记 / Shell & Seal** rather than phones.
+
+2. **Preserve scrambled order in `trial_r3_timeline`**:
+   - Confirm that the `timeline` evidence task renders `scene.events` directly in the array order provided by `story.json` (which is now pre-scrambled: `['close', 'impact', 'override', 'open', 'gate', 'shell']`) and does NOT sort them by timestamp or `scene.order` before rendering.
+
+### Verification
+- Run a quick search confirming zero leftover `"手机"` or `"Verify Both Phones"` strings remain in `app.js` / `index.html`.
+- Open Round 3 (`trial_r3_timeline`) and verify the first rendered event is `20:06:40 内门自动上锁`, NOT `20:02:10`.
+- Open Round 4 (`trial_r4_classify`) and verify the button reads `核验外壳与印记` in Chinese and `Verify Shell & Seal` in English.
+````
