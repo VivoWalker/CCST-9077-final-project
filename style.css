@@ -1076,7 +1076,7 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
 .recap-section:last-child h3 { color: #ffb8d2; border-color: #ffb4d14f; }
 .recap-entry { margin-top: 14px; }
 .recap-entry h4 { margin: 0 0 4px; font-size: .96rem; font-weight: 700; }
-.recap-entry p { color: var(--quiet); font-size: .88rem; }
+.recap-entry p { color: var(--quiet); font-size: .88rem; white-space: pre-line; }
 
 .overlay {
     width: min(43rem, calc(100vw - 24px));

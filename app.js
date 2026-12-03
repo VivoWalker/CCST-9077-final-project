@@ -1200,7 +1200,7 @@
         const comparison = node("div", "recap-grid");
         for (const [key, itemTitle] of [["realScience", "concept"], ["creativeLicense", "item"]]) {
             const section = node("section", "recap-section");
-            section.append(node("h3", "", t(key)));
+            section.append(node("h3", "", storyText(scene.sectionTitles?.[key]) || t(key)));
             for (const entry of scene[key]) {
                 const item = node("article", "recap-entry");
                 item.append(node("h4", "", storyText(entry[itemTitle])), node("p", "", storyText(entry.detail)));
