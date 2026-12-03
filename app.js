@@ -20,11 +20,11 @@
     // Interface labels only. Narrative, records, choices and routes live in story.json.
     const labels = {
         language: ["Language", "语言"],
-        loading: ["Loading the case…", "正在载入案件…"],
+        loading: ["Loading…", "正在载入…"],
         loadError: ["The case couldn’t load", "无法载入案件"],
-        fileHint: ["Open this folder with a local web server so the game can read story.json.", "请通过本地网页服务器打开此文件夹，以便游戏读取 story.json。"],
+        fileHint: ["Run a local server to load story.json.", "请用本地服务器加载 story.json。"],
         serverHint: ["Check that story.json is in the same folder as index.html and is served as valid JSON.", "请确认 story.json 与 index.html 在同一文件夹，且服务器能读取有效的 JSON。"],
-        serverAddress: ["Then open http://localhost:8000 in your browser.", "然后在浏览器打开 http://localhost:8000。"],
+        serverAddress: ["Open http://localhost:8000.", "打开 http://localhost:8000。"],
         start: ["Start Case", "开始调查"],
         continueCase: ["Continue", "继续游戏"],
         prologue: ["Prologue", "序章"],
@@ -32,36 +32,35 @@
         trial: ["Tribunal", "裁定"],
         epilogue: ["Epilogue", "尾声"],
         backlog: ["Backlog", "对话记录"],
-        backlogEmpty: ["Dialogue appears here as you play.", "游玩过程中，对话会记录在这里。"],
+        backlogEmpty: ["No dialogue yet.", "暂无对话。"],
         mute: ["Mute SFX", "关闭音效"],
         unmute: ["Unmute SFX", "开启音效"],
-        handbook: ["Facility Handbook", "设施手册"],
+        handbook: ["Handbook", "手册"],
         evidence: ["Case Evidence", "案件证物"],
         quantumFiles: ["Quantum Files", "量子档案"],
         profiles: ["Profiles", "人物档案"],
         personality: ["Personality", "性格"],
         trait: ["Trait", "特征"],
         profileUpdated: ["Updated", "已更新"],
-        handbookEmpty: ["No records unlocked here yet.", "这里还没有解锁的记录。"],
-        updated: ["Facility Handbook Updated", "设施手册已更新"],
+        handbookEmpty: ["No unlocked records.", "暂无已解锁的记录。"],
+        updated: ["Handbook updated", "手册已更新"],
         new: ["New", "新增"],
         unread: ["unread", "条未读"],
-        disclaimer: ["Disclaimer", "Disclaimer"],
+        disclaimer: ["Disclaimer", "演示声明"],
         restart: ["Restart", "重新开始"],
-        restartPrompt: ["Start the case over? This replaces your current progress.", "要从头调查吗？当前进度将被覆盖。"],
+        restartPrompt: ["This replaces your current progress.", "当前进度将被覆盖。"],
         cancel: ["Cancel", "取消"],
         close: ["Close", "关闭"],
         next: ["Next line", "下一句"],
         reveal: ["Reveal line", "显示完整对话"],
         visited: ["Investigated", "已调查"],
         leads: ["leads investigated", "条线索已调查"],
-        proceed: ["Proceed to the Tribunal", "进入裁定"],
-        prisonBlueprint: ["Facility Blueprint Map", "设施平面图"],
+        proceed: ["Enter Tribunal", "进入裁定"],
+        prisonBlueprint: ["Map", "地图"],
         mapFloors: ["Floors", "楼层"],
         roomsRemaining: ["left to investigate", "个待调查房间"],
-        roomNew: ["NEW", "待调查"],
-        roomChecked: ["✓ Checked", "✓ 已调查"],
-        midnightTrial: ["Proceed to the Tribunal", "前往裁定"],
+        roomNew: ["New", "待调查"],
+        roomChecked: ["Checked", "已调查"],
         tried: ["Tried", "已尝试"],
         correct: ["Correct", "正确"],
         statement: ["Statement", "证词"],
@@ -70,7 +69,7 @@
         press: ["Press", "追问"],
         object: ["Object!", "反对"],
         backToTestimony: ["Back to Testimony", "返回证词"],
-        present: ["Present from the Handbook", "出示手册档案"],
+        present: ["Present Evidence", "出示证据"],
         objectionSustained: ["OBJECTION!", "我反对！"],
         diagnosticUnlocked: ["Diagnostic Mode Unlocked", "隐藏光子诊断页已开启"],
         photonDiagnosticUnlocked: ["Photon Diagnostic Unlocked", "光子诊断页已开启"],
@@ -78,11 +77,10 @@
         checkSamples: ["Compare selected samples", "比对所选样本"],
         sampleRow: ["Sample", "样本"],
         selectedSamples: ["Selected", "已选"],
-        awaitingSamples: ["Select the rows to compare", "请选择可以比对的样本"],
         siftAgain: ["Keep every row where the two basis symbols match.", "请选中两端偏振基符号相同的所有样本。"],
         excludedSample: ["Different bases", "偏振基不同"],
         chooseCategory: ["Choose a category", "请选择分类"],
-        checkCategories: ["Verify the phones", "核验两部手机"],
+        checkCategories: ["Verify Shell & Seal", "核验外壳与印记"],
         classifyAgain: ["Review the marked categories and try again.", "请重新检查标出的分类。"],
         timelineOrder: ["Your order", "当前顺序"],
         checkTimeline: ["Check the order", "核对顺序"],
@@ -92,7 +90,6 @@
         realScience: ["Real Science", "真实科学"],
         creativeLicense: ["Creative License", "戏剧设定"],
         replay: ["Replay from Start", "从头重玩"],
-        reviewHandbook: ["Review Facility Handbook", "查看设施手册"],
         photon: ["Photon", "光子"],
         sender: ["Sender", "发送方"],
         eve: ["Eve", "窃听者"],
@@ -148,7 +145,8 @@
     const portrait = byId("portrait");
     const overlay = byId("overlay");
     const overlayBody = byId("overlay-body");
-    const toast = byId("toast");
+    const handbookAnnouncement = byId("handbook-announcement");
+    const unreadBadge = byId("handbook-unread");
     const assetWorkerScript = document.currentScript.src;
     const knownImages = new Map();
     const pendingImages = new Map();
@@ -160,7 +158,7 @@
     let pendingTransition;
     let overlayMode;
     let handbookTab = "evidence";
-    let toastTimer;
+    let handbookTimer;
     let typingFrame;
     let activeText = "";
     let recordingPlayer;
@@ -379,26 +377,31 @@
         renderGame({ animate: true, resetScroll: true });
         if (firstLine?.playRecording) playRecording(firstLine.playRecording);
         if (!overlay.open && !gameScreen.inert) playfield.focus({ preventScroll: true });
-        if (handbookUpdated || updatedOnEntry) showHandbookToast();
+        if (handbookUpdated || updatedOnEntry) announceHandbookUpdate();
         if (overlay.open) renderOverlay();
     }
 
     function beginCase() {
         stopTransition();
         recordingPlayer?.pause();
-        clearTimeout(toastTimer);
-        toast.hidden = true;
+        clearHandbookAnnouncement();
         openedHandbookEntries.clear();
         handbookTab = "evidence";
         progress = firstProgress();
         enterScene(story.meta.startScene);
     }
 
-    function showHandbookToast() {
-        clearTimeout(toastTimer);
-        toast.textContent = t("updated");
-        toast.hidden = false;
-        toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+    function clearHandbookAnnouncement() {
+        clearTimeout(handbookTimer);
+        handbookAnnouncement.textContent = "";
+        unreadBadge.classList.remove("is-updated");
+    }
+
+    function announceHandbookUpdate() {
+        clearTimeout(handbookTimer);
+        handbookAnnouncement.textContent = t("updated");
+        unreadBadge.classList.add("is-updated");
+        handbookTimer = setTimeout(clearHandbookAnnouncement, 2600);
     }
 
     function showScreen(name) {
@@ -419,7 +422,7 @@
                 (Array.isArray(story?.meta.supportedLangs) && !story.meta.supportedLangs.includes(control.dataset.lang));
         }
         byId("loading-label").textContent = t("loading");
-        byId("close-overlay").textContent = t("close");
+        byId("close-overlay").setAttribute("aria-label", t("close"));
         if (story) document.title = storyText(story.meta.title);
     }
 
@@ -427,8 +430,6 @@
         showScreen("title");
         syncLanguage();
         byId("case-title").textContent = storyText(story.meta.title);
-        byId("case-subtitle").textContent = storyText(story.meta.subtitle);
-        byId("case-credits").textContent = storyText(story.meta.credits);
         byId("start-case").textContent = t("start");
         byId("continue-case").textContent = t("continueCase");
         byId("continue-case").hidden = !loadProgress();
@@ -436,9 +437,8 @@
 
     function updateHandbookBadge() {
         const count = Object.values(progress.unread).reduce((sum, ids) => sum + ids.length, 0);
-        const badge = byId("handbook-unread");
-        badge.hidden = count === 0;
-        badge.textContent = count;
+        unreadBadge.hidden = count === 0;
+        unreadBadge.textContent = count;
         byId("handbook-button").setAttribute("aria-label", t("handbook") +
             (count ? " (" + count + " " + t("unread") + ")" : ""));
     }
@@ -450,15 +450,18 @@
     }
 
     function renderHud(scene) {
-        byId("act-label").textContent = typeof scene.act === "string" ? t(scene.act) : storyText(scene.act);
+        const actLabel = byId("act-label");
+        actLabel.textContent = typeof scene.act === "string" ? t(scene.act) : storyText(scene.act);
         const location = story.backgrounds?.[scene.bg];
         const locationLabel = byId("location-label");
         locationLabel.textContent = storyText(location?.label);
-        locationLabel.hidden = !locationLabel.textContent;
+        locationLabel.hidden = !locationLabel.textContent || locationLabel.textContent === actLabel.textContent;
         byId("backlog-button").textContent = t("backlog");
         byId("handbook-label").textContent = t("handbook");
         byId("restart-case").textContent = t("restart");
-        toast.textContent = t("updated");
+        if (handbookAnnouncement.textContent && handbookAnnouncement.textContent !== t("updated")) {
+            handbookAnnouncement.textContent = t("updated");
+        }
         updateMuteButton();
         updateHandbookBadge();
     }
@@ -565,8 +568,8 @@
         const placeholder = byId("portrait-placeholder");
         const expression = line.sprite ?? "neutral";
         const sprite = speaker.sprites?.[expression] ?? speaker.standingSprite ?? speaker.profilePortrait;
-        portrait.classList.toggle("is-profile", Boolean(sprite) && sprite === speaker.profilePortrait);
-        portrait.classList.toggle("is-standing", Boolean(sprite) && sprite === speaker.standingSprite);
+        const defaultCrop = speaker.standingSprite && sprite !== speaker.profilePortrait ? 0.54 : 1;
+        portrait.style.setProperty("--portrait-crop", String(speaker.portraitCrop ?? defaultCrop));
         picture.alt = name;
         placeholder.setAttribute("aria-label", name + ", " + t(expression));
         portrait.style.setProperty("--speaker-color", color(speaker.color, "#9bdce4"));
@@ -732,7 +735,7 @@
         status.id = "investigation-progress";
         footer.append(status);
         if (found === required.length && scene.autoProceedOnComplete !== true) {
-            footer.append(button(t(blueprint ? "midnightTrial" : "proceed"), "button primary", () => {
+            footer.append(button(t("proceed"), "button primary", () => {
                 playSound("click");
                 transitionAfter(scene.onAllCompleteScene);
             }, "proceed-trial"));
@@ -749,14 +752,18 @@
         Object.assign(block.style, {
             left: room.x + "%", top: room.y + "%", width: room.w + "%", height: room.h + "%",
         });
-        block.append(node("span", "room-label", storyText(room.label)));
+        const label = storyText(room.label);
+        block.append(node("span", "room-label", label));
         if (hotspot) {
             block.dataset.hotspot = hotspot.id;
             const checked = progress.flags.includes(hotspot.flag);
             const hint = storyText(room.hint);
             block.classList.add(checked ? "is-checked" : "is-new");
             if (hint) block.append(node("span", "room-hint", hint));
-            block.append(node("span", "room-status", t(checked ? "roomChecked" : "roomNew")));
+            const status = node("span", "room-status", checked ? "✓" : "");
+            status.setAttribute("aria-hidden", "true");
+            block.append(status);
+            block.setAttribute("aria-label", [label, hint, t(checked ? "roomChecked" : "roomNew")].filter(Boolean).join(", "));
         }
         return block;
     }
@@ -791,7 +798,7 @@
             const unread = node("span", "floor-unread", String(remaining));
             if (remaining) unread.classList.add("has-leads");
             unread.setAttribute("aria-hidden", "true");
-            tab.append(node("span", "floor-tab-label", label), unread);
+            tab.append(floor.id, unread);
             tabs.append(tab);
         }
         const floorplan = node("div", "floorplan");
@@ -913,11 +920,15 @@
             const option = options?.find((item) => item.id === reference.choiceId);
             return option?.feedbackDialogue ?? (option?.feedback ? [option.feedback] : []);
         }
-        if (reference.kind === "evidence") {
-            return scene.wrongEvidenceDialogue ?? (scene.wrongEvidenceFeedback ? [scene.wrongEvidenceFeedback] : []);
-        }
         const statement = scene.statements?.find((item) => item.id === reference.statementId);
         const highlight = statement?.highlights?.find((item) => item.id === reference.highlightId);
+        if (reference.kind === "evidence") {
+            const wrongDialogue = highlight?.wrongObjectionDialogue;
+            if (highlight?.isContradiction === true && Array.isArray(wrongDialogue) && wrongDialogue.length > 0) {
+                return wrongDialogue;
+            }
+            return scene.wrongEvidenceDialogue ?? (scene.wrongEvidenceFeedback ? [scene.wrongEvidenceFeedback] : []);
+        }
         if (reference.kind === "press") {
             return highlight?.pressDialogue ?? (statement?.pressFeedback ? [statement.pressFeedback] : []);
         }
@@ -985,12 +996,15 @@
         startFeedback({ kind, statementId: scene.statements[index].id, highlightId });
     }
 
+    function selectedTestimonyClaim(scene, exam) {
+        const statement = scene.statements[exam.index];
+        return statement?.highlights?.find((highlight) => highlight.id === exam.highlightId) ?? statement;
+    }
+
     function objectToStatement(scene) {
         const exam = progress.examination;
         if (pendingTransition || exam.mode !== "testimony" || progress.feedback) return;
-        const statement = scene.statements[exam.index];
-        const target = statement.highlights?.find((highlight) => highlight.id === exam.highlightId) ?? statement;
-        if (!target.isContradiction) {
+        if (!selectedTestimonyClaim(scene, exam)?.isContradiction) {
             playSound("error");
             startTestimonyFeedback(scene, "objection");
             if (!reducedMotion.matches) {
@@ -1058,7 +1072,8 @@
     function renderExamination(scene) {
         const exam = progress.examination;
         const card = sceneCard(storyText(scene.title), "examination-card");
-        card.append(node("p", "", storyText(scene.instruction)));
+        const instruction = storyText(scene.instruction);
+        if (instruction) card.append(node("p", "examination-instruction", instruction));
         const actions = node("div", "button-row testimony-actions");
         if (exam.mode === "rebuttal") {
             card.append(node("h3", "rebuttal-prompt", storyText(scene.rebuttalPrompt)),
@@ -1092,6 +1107,7 @@
         const preview = scene.messagePreview;
         const message = preview ?? scene.tapMessage;
         const card = sceneCard(storyText(scene.prompt), "action-card tap-action-card");
+        card.firstElementChild.id = "tap-instruction";
         const thread = node("div", "tap-thread");
         const participants = preview ? storyText(preview.sender) : [message?.sender, message?.recipient]
             .map((id) => storyText(story.characters?.[id]?.name)).filter(Boolean).join(" → ");
@@ -1136,13 +1152,11 @@
             if (message.timestamp) clock.dateTime = message.timestamp;
             control.append(clock);
         }
-        control.setAttribute("aria-describedby", "tap-hint tap-counter");
+        control.setAttribute("aria-describedby", "tap-instruction tap-counter");
         control.disabled = Boolean(pendingTransition?.kind);
 
         const progressRow = node("div", "tap-progress");
-        const hint = node("span", "tap-hint", storyText(scene.buttonLabel));
-        hint.id = "tap-hint";
-        progressRow.append(hint, counter, dots);
+        progressRow.append(dots, counter);
         updateCounter();
         thread.append(control, progressRow);
         if (pendingTransition?.kind === "diagnostic") {
@@ -1181,7 +1195,8 @@
 
     function renderRecap(scene) {
         const card = sceneCard(storyText(scene.title), "recap-card");
-        card.append(node("p", "", storyText(scene.intro)));
+        const intro = storyText(scene.intro);
+        if (intro) card.append(node("p", "", intro));
         const comparison = node("div", "recap-grid");
         for (const [key, itemTitle] of [["realScience", "concept"], ["creativeLicense", "item"]]) {
             const section = node("section", "recap-section");
@@ -1197,7 +1212,7 @@
         const controls = node("div", "button-row");
         controls.append(
             button(t("replay"), "button primary", () => openOverlay("restart"), "replay-case"),
-            button(t("reviewHandbook"), "button secondary", () => openOverlay("handbook"), "recap-handbook"),
+            button(t("handbook"), "button secondary", () => openOverlay("handbook"), "recap-handbook"),
         );
         card.append(comparison, controls);
         return card;
@@ -1278,11 +1293,11 @@
             const rate = matched.length
                 ? new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 1 }).format(errors / matched.length)
                 : "—";
-            column.append(node("p", "diagnostic-rate", t("errorRate") + " " + rate + " (" + errors + " / " + matched.length + ")"),
-                node("p", "diagnostic-status", storyText(session.status)));
+            column.append(node("p", "diagnostic-rate", t("errorRate") + " " + rate + " (" + errors + " / " + matched.length + ")"));
+            const status = storyText(session.status);
+            if (status) column.append(node("p", "diagnostic-status", status));
         } else {
-            column.append(node("p", "diagnostic-rate", t("selectedSamples") + " " + task.selection.length),
-                node("p", "diagnostic-status", t("awaitingSamples")));
+            column.append(node("p", "diagnostic-rate", t("selectedSamples") + " " + task.selection.length));
         }
         return column;
     }
@@ -1808,8 +1823,13 @@
     function renderPresentation() {
         const scene = currentScene();
         const exam = progress.examination;
+        const claim = selectedTestimonyClaim(scene, exam);
+        const validItemIds = Array.isArray(claim?.acceptedItemIds) && claim.acceptedItemIds.length > 0
+            ? claim.acceptedItemIds
+            : (scene.acceptedItemIds || []);
+        const promptText = claim?.presentPrompt || scene.presentPrompt;
         const body = node("div", "presentation");
-        body.append(node("p", "presentation-prompt", storyText(scene.presentPrompt)));
+        body.append(node("p", "presentation-prompt", storyText(promptText)));
         body.append(renderHandbookTabs(exam.section, (section) => {
             exam.section = section;
             saveProgress();
@@ -1818,10 +1838,11 @@
         for (const [id, entry] of Object.entries(handbookEntries(exam.section))) {
             if (!progress.unlocked[exam.section].includes(id)) continue;
             const control = button(storyText(entry.title), "button secondary present-item", () => {
-                if (scene.acceptedItemIds.includes(id)) resolveObjection(scene);
+                const isValidEvidence = Boolean(claim?.isContradiction) && validItemIds.includes(id);
+                if (isValidEvidence) resolveObjection(scene);
                 else {
                     playSound("error");
-                    startFeedback({ kind: "evidence" });
+                    startTestimonyFeedback(scene, "evidence");
                 }
             });
             control.dataset.presentItem = id;
@@ -1863,7 +1884,9 @@
     }
 
     function renderDisclaimer() {
-        const body = byId("disclaimer-copy").content.cloneNode(true);
+        const copies = byId("disclaimer-copy").content;
+        const copy = copies.querySelector('[lang="' + document.documentElement.lang + '"]') ?? copies.firstElementChild;
+        const body = document.createDocumentFragment();
         const actions = node("div", "button-row");
         actions.append(
             button(t("cancel"), "button secondary", () => overlay.close(), "cancel-disclaimer"),
@@ -1876,7 +1899,7 @@
                 }
             }, "confirm-disclaimer"),
         );
-        body.append(actions);
+        body.append(copy.cloneNode(true), actions);
         return body;
     }
 
@@ -1902,7 +1925,7 @@
     function renderOverlay() {
         const title = byId("overlay-title");
         title.textContent = t(overlayMode);
-        title.lang = overlayMode === "disclaimer" ? "en" : document.documentElement.lang;
+        title.lang = document.documentElement.lang;
         const scroll = overlayBody.scrollTop;
         overlayBody.replaceChildren(overlayRenderers[overlayMode]());
         overlayBody.scrollTop = scroll;

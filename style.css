@@ -125,7 +125,7 @@ img { display: block; max-width: 100%; }
 .title-screen {
     position: relative;
     display: flex;
-    align-items: center;
+    align-items: safe center;
     overflow: auto;
     padding: clamp(26px, 6.5vw, 104px);
     background:
@@ -135,9 +135,19 @@ img { display: block; max-width: 100%; }
         #171320;
 }
 
-.title-content { z-index: 1; width: min(100%, 49rem); }
+.title-language {
+    position: absolute;
+    inset: var(--stage-inset) var(--stage-inset) auto auto;
+    z-index: 2;
+}
+.title-content {
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    gap: clamp(16px, 3.6dvh, 32px);
+    width: min(100%, 49rem);
+}
 .title-content h1 {
-    margin-block: clamp(16px, 3.7dvh, 34px) 16px;
     font-size: clamp(2.6rem, 5.7vw, 5.8rem);
     line-height: 1;
     letter-spacing: -.045em;
@@ -146,9 +156,6 @@ img { display: block; max-width: 100%; }
 }
 
 html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
-.case-subtitle { max-width: 39rem; font-size: clamp(.96rem, 1.65vw, 1.3rem); color: #eebfc2; }
-.case-credits { color: var(--quiet); max-width: 36rem; font-size: .84rem; }
-.title-actions { margin-block: clamp(22px, 4dvh, 42px) clamp(16px, 3dvh, 31px); }
 
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; }
 .button, .hud-button {
@@ -270,6 +277,10 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     font-size: .65rem;
     font-variant-numeric: tabular-nums;
 }
+.unread-badge.is-updated { animation: handbook-update 1.25s ease-out 2; }
+@keyframes handbook-update {
+    35% { box-shadow: 0 0 0 3px #fa9abc55; }
+}
 
 .playfield {
     display: flex;
@@ -290,6 +301,21 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     scrollbar-color: #9f7392 #1b1a2b;
 }
 .playfield[data-type="dialogue"] { justify-content: end; }
+
+.playfield[data-has-portrait="true"] {
+    --portrait-height: min(53dvh, 30rem);
+    display: grid;
+    grid-template:
+        "panel portrait" minmax(0, 1fr)
+        "dialogue dialogue" auto / minmax(0, 1fr) min(41%, 35rem);
+    column-gap: clamp(8px, 2vw, 24px);
+}
+.playfield[data-has-portrait="true"] > .scene-panel { grid-area: panel; }
+.playfield[data-has-portrait="true"] > .dialogue-card {
+    grid-area: dialogue;
+    justify-self: center;
+    margin-top: 0;
+}
 
 .scene-card {
     width: min(100%, 62rem);
@@ -369,7 +395,6 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     background: #243a4c;
     box-shadow: inset 0 -2px 0 #a2d8e7;
 }
-.floor-tab-label { overflow-wrap: anywhere; }
 .floor-unread {
     display: grid;
     place-items: center;
@@ -459,7 +484,6 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     box-shadow: inset 0 0 0 2px #afedf523;
 }
 .map-lead.is-new { animation: blueprint-lead 2.5s ease-in-out infinite; }
-.map-lead.is-new .room-status { color: #effdff; }
 .map-lead.is-new .room-status::before {
     width: .5em;
     height: .5em;
@@ -482,10 +506,10 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
 .investigation-progress { font-variant-numeric: tabular-nums; }
 
 @media (min-width: 651px) {
-    .scene-panel:has(> .blueprint-card) { display: flex; flex-direction: column; overflow: hidden; }
+    .scene-panel:has(> .blueprint-card) { display: flex; flex-direction: column; }
     .blueprint-card {
         display: flex;
-        flex: 1;
+        flex: 1 0 auto;
         flex-direction: column;
         min-height: 0;
         gap: clamp(6px, 1.5dvh, 14px);
@@ -493,45 +517,34 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     }
     .blueprint-card .blueprint-prompt, .floor-switcher, .blueprint-card .scene-foot { margin: 0; }
     .blueprint-card > :not(.floorplan) { flex-shrink: 0; }
-    .floorplan { flex: 1; min-height: 0; height: auto; container-type: size; }
+    .floorplan { flex: 1; min-height: 12rem; height: auto; container-type: size; }
 }
 
 .portrait {
     --speaker-color: var(--ice);
-    z-index: 0;
-    position: absolute;
-    top: 1%;
-    right: clamp(14px, 8vw, 145px);
-    bottom: 3%;
-    width: min(56%, 42rem);
+    --portrait-edge: calc(100% * var(--portrait-crop, 1));
+    grid-area: portrait;
+    position: relative;
+    align-self: end;
+    height: min(100%, var(--portrait-height));
+    min-width: 0;
+    container-type: size;
+    overflow: clip;
     display: grid;
     place-items: center;
     pointer-events: none;
 }
-.portrait img { height: 100%; width: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 44px #0007); }
-.portrait.is-profile img { mask-image: linear-gradient(to bottom, #000 83%, transparent); }
-.portrait.is-standing {
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    overflow: hidden;
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), transparent);
+.portrait img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    max-width: 100%;
+    /* Fit the visible part to this slot while preserving the original image proportions. */
+    max-height: calc(100cqh / var(--portrait-crop, 1));
+    transform: translate(-50%, calc(100% - var(--portrait-edge)));
+    mask-image: linear-gradient(to bottom, #000 calc(var(--portrait-edge) - 8px), transparent var(--portrait-edge));
+    filter: drop-shadow(0 12px 44px #0007);
 }
-.portrait.is-standing img {
-    min-width: 0;
-    min-height: 0;
-    object-position: center top;
-    transform: scale(1.9);
-    transform-origin: center top;
-}
-.playfield[data-type="dialogue"] .portrait.is-standing {
-    position: relative;
-    inset: auto;
-    flex: 1 1 0;
-    min-height: 0;
-    align-self: end;
-    width: min(57%, 42rem);
-    margin: 10px clamp(0px, 4vw, 64px) 0 0;
-}
-.playfield[data-type="dialogue"] .portrait.is-standing ~ .dialogue-card { margin-top: 0; }
 .portrait-placeholder {
     position: relative;
     width: min(100%, 12.5rem);
@@ -644,17 +657,6 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
 }
 
 .playfield[data-type="choice"] .dialogue-card { min-height: 86px; }
-.playfield[data-type="choice"] .portrait {
-    top: auto;
-    bottom: 14%;
-    right: 3%;
-    width: min(15%, 9rem);
-    height: min(40%, 11rem);
-    z-index: 1;
-}
-.playfield[data-type="choice"] .portrait-placeholder { padding: 10px 4px; gap: 4px; }
-.playfield[data-type="choice"] .portrait-initials { width: clamp(35px, 4vw, 53px); font-size: 1.2rem; }
-.playfield[data-type="choice"][data-has-portrait="true"] .scene-card { margin-left: 0; width: min(82%, 62rem); }
 
 .examination-card {
     border-top: 3px solid #e791ad;
@@ -672,6 +674,7 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     gap: 8px;
     margin-block: 20px 14px;
 }
+.examination-card h2 + .testimony-navigation { margin-block-start: 12px; }
 .statement-indicators { display: flex; gap: 5px; }
 .statement-pill {
     min-width: 40px;
@@ -688,18 +691,6 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
 .rebuttal-prompt { margin-top: 20px; color: var(--ice); font-size: clamp(1.1rem, 2vw, 1.45rem); }
 .examination-card .choices { margin-block: 12px; }
 .playfield[data-type="cross_examination"] .dialogue-card { min-height: 100px; }
-.playfield[data-type="cross_examination"] .portrait {
-    top: clamp(32px, 8dvh, 90px);
-    right: 5%;
-    bottom: auto;
-    width: min(17%, 13rem);
-    height: min(65%, 24rem);
-}
-.playfield[data-type="cross_examination"] .portrait-initials { width: clamp(34px, 5vw, 68px); }
-.playfield[data-type="cross_examination"][data-has-portrait="true"] .examination-card {
-    width: min(79%, 62rem);
-    margin-inline-start: 0;
-}
 
 .objection-banner {
     position: absolute;
@@ -726,23 +717,6 @@ html[lang="zh-Hans"] h1 { line-height: 1.15; letter-spacing: -.025em; }
     0% { opacity: 0; transform: scale(1.38) rotate(-9deg); }
     52% { opacity: 1; transform: scale(.96) rotate(-4deg); }
 }
-
-.toast {
-    position: absolute;
-    inset: 13px var(--stage-inset) auto auto;
-    z-index: 5;
-    max-width: calc(100% - 2 * var(--stage-inset));
-    padding: 9px 14px;
-    color: #ffe7f4;
-    border: 1px solid #dd8dacaa;
-    border-radius: 4px;
-    background: #372730 url("assets/ui/toast.webp") center / 100% 100% no-repeat;
-    box-shadow: 0 7px 25px #0e0915aa;
-    font-size: .86rem;
-    pointer-events: none;
-    animation: arrive .25s ease-out;
-}
-@keyframes arrive { from { opacity: 0; transform: translateY(-5px); } }
 
 .recording-controls {
     display: flex;
@@ -821,7 +795,8 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
 .diagnostic-row.is-picked { border-inline-start-color: #8edbe0; background: #254349; }
 .diagnostic-row.is-error { border-inline-start-color: #fa9e9c; background: #4a2c39; color: #ffdad2; }
 .sample-error-bit { text-decoration: underline; text-underline-offset: .15em; }
-.diagnostic-column .diagnostic-rate { padding-bottom: 0; color: #b7e5df; font-size: .83rem; font-variant-numeric: tabular-nums; }
+.diagnostic-column .diagnostic-rate { color: #b7e5df; font-size: .83rem; font-variant-numeric: tabular-nums; }
+.diagnostic-column .diagnostic-rate:has(+ .diagnostic-status) { padding-bottom: 0; }
 .diagnostic-column .diagnostic-status { color: #e6edf2; font-size: .82rem; }
 
 .classification-rows {
@@ -1065,10 +1040,9 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
 }
 .tap-message:hover:not(:disabled) { border-color: var(--ice); background: #303f59; }
 .tap-timestamp { display: block; margin-top: 5px; color: #b7cfed; font-size: .75rem; text-align: end; }
-.tap-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
-.tap-hint { color: var(--quiet); font-size: .85rem; text-align: start; }
+.tap-progress { display: flex; justify-content: end; align-items: center; gap: 12px; }
 .tap-counter { color: var(--ice); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tap-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; grid-column: 1 / -1; }
+.tap-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
 .tap-dot { width: 8px; height: 8px; border: 1px solid #95abcf88; border-radius: 50%; }
 .tap-dot.is-filled { border-color: var(--ice); background: var(--ice); box-shadow: 0 0 9px #9bdce46b; }
 .tap-message.is-unlocked { animation: diagnostic-message .4s ease-out; }
@@ -1090,7 +1064,7 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(13px, 2.4vw, 27px);
-    margin-block: 20px;
+    margin-block: 14px 20px;
 }
 .recap-section { background: #1e2030; border: 1px solid var(--line); padding: clamp(14px, 2.5vw, 24px); }
 .recap-section h3 {
@@ -1133,6 +1107,7 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
     padding: 13px clamp(13px, 3vw, 24px);
 }
 .overlay-header h2 { font-size: clamp(1.28rem, 3vw, 1.8rem); line-height: 1.15; }
+#close-overlay { min-width: 34px; padding: 0; line-height: 1; font-size: 1.25rem; }
 .overlay-body {
     min-height: 0;
     overflow: auto;
@@ -1220,7 +1195,19 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
 
 @media (max-aspect-ratio: 5 / 4) {
     .stage { width: 100vw; height: 100dvh; aspect-ratio: auto; }
-    .title-screen { align-items: flex-end; padding-bottom: clamp(32px, 10dvh, 112px); }
+    .playfield[data-has-portrait="true"] {
+        --portrait-height: min(34dvh, 30rem);
+        grid-template:
+            "panel" minmax(0, 1fr)
+            "portrait" minmax(0, 1fr)
+            "dialogue" auto / minmax(0, 1fr);
+    }
+    .playfield[data-type="dialogue"][data-has-portrait="true"] {
+        grid-template:
+            "portrait" minmax(0, 1fr)
+            "dialogue" auto / minmax(0, 1fr);
+    }
+    .title-screen { align-items: safe end; padding-block: 58px clamp(32px, 10dvh, 112px); }
     .title-content h1 { font-size: clamp(2.7rem, 9vw, 5.5rem); }
     .title-screen {
         background-image:
@@ -1241,8 +1228,6 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
     .language-control button { padding-inline: 4px; min-width: 29px; }
     .dialogue-card { padding-right: 27px; }
     .advance-line { right: 4px; bottom: 4px; }
-    .portrait { right: 4%; bottom: 13%; width: 92%; }
-    .playfield[data-type="dialogue"] .portrait.is-standing { width: 100%; margin-inline-end: 0; }
     .portrait-initials { width: 64px; }
     .scene-card { padding: 14px; }
     .leads, .recap-grid { grid-template-columns: 1fr; }
@@ -1251,15 +1236,6 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
     .floor-tab { padding-inline: 5px; font-size: .73rem; }
     .floor-unread { min-width: 15px; height: 15px; padding-inline: 3px; font-size: .65rem; }
     .map-room { gap: 3px; }
-    .playfield[data-type="choice"] .portrait { bottom: 20%; width: 18%; min-width: 54px; }
-    .playfield[data-type="choice"] .portrait-role { font-size: .63rem; }
-    .playfield[data-type="choice"] .portrait-expression { font-size: .60rem; }
-    .playfield[data-type="choice"][data-has-portrait="true"] .scene-card { width: 80%; }
-    .playfield[data-type="cross_examination"] .portrait { right: 2%; width: 18%; }
-    .playfield[data-type="cross_examination"] .portrait-placeholder { padding: 8px 3px; gap: 4px; }
-    .playfield[data-type="cross_examination"] .portrait-initials { font-size: 1rem; }
-    .playfield[data-type="cross_examination"] .portrait-role,
-    .playfield[data-type="cross_examination"] .portrait-expression { font-size: .66rem; }
     .testimony-navigation { gap: 5px; margin-block: 14px 10px; }
     .testimony-navigation .button { min-height: 35px; padding-inline: 6px; font-size: .75rem; }
     .statement-indicators { gap: 3px; }
@@ -1274,31 +1250,29 @@ button.diagnostic-row:focus-visible { outline-offset: -2px; }
     .pipeline-arrow { display: none; }
 }
 
-@media (max-width: 650px) and (max-aspect-ratio: 5 / 4) {
-    .playfield[data-type="cross_examination"] .scene-panel { order: 1; }
-    .playfield[data-type="cross_examination"] .portrait {
-        position: static;
-        order: 2;
-        width: min(100%, 13rem);
-        height: clamp(80px, 21dvh, 170px);
-        flex: none;
-        align-self: center;
-    }
-    .playfield[data-type="cross_examination"] .dialogue-card { order: 3; }
-    .playfield[data-type="cross_examination"][data-has-portrait="true"] .examination-card { width: 100%; }
-}
-
 @media (max-height: 480px) and (min-aspect-ratio: 5 / 4) {
-    .title-screen { padding-block: 15px; }
-    .title-content h1 { margin-block: 12px 8px; font-size: clamp(1.9rem, 6vw, 3.4rem); }
-    .title-actions { margin-block: 12px; }
-    .case-credits { font-size: .72rem; }
+    .title-screen { padding-block: 52px 15px; }
+    .title-language { inset-block-start: 8px; }
+    .title-content { gap: 12px; }
+    .title-content h1 { font-size: clamp(1.9rem, 6vw, 3.4rem); }
     .hud { padding-block: 4px; }
     .dialogue-card { min-height: 77px; padding-block: 16px; }
     .line-text { font-size: .95rem; }
-    .portrait { bottom: 40%; top: 2%; }
+    .playfield[data-has-portrait="true"] .scene-card h2 { font-size: clamp(1.15rem, 2.35vw, 1.4rem); }
+    .examination-card { padding: 12px; }
+    .testimony-navigation { gap: 5px; margin-block: 10px 8px; }
+    .testimony-navigation .button { min-height: 35px; padding-inline: 8px; font-size: .8rem; }
+    .statement-pill { min-width: 30px; }
+    .testimony-actions { margin-top: 8px; }
     .portrait-placeholder { padding: 6px; gap: 4px; }
     .portrait-initials { width: 40px; font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .blueprint-card { padding-inline: 10px; }
+    .map-room { padding: 2px 1px; gap: 2px; }
+    .room-label { font-size: .7rem; }
+    .room-hint { font-size: .625rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
